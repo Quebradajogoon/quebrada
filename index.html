@@ -313,7 +313,41 @@ small.est{text-align:center;margin-top:6px}
 tr.z-alta td:first-child{box-shadow:inset 3px 0 0 var(--good);padding-left:7px}
 tr.z-baixa td:first-child{box-shadow:inset 3px 0 0 var(--bad);padding-left:7px}
 .pen{display:inline}
-</style></head><body>
+
+/* material, troféus e rede social */
+.matl{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #ffffff14}
+.matl .grow{min-width:0}
+.matl .grow b,.matl .grow small{display:block}
+.matl strong{min-width:18px;text-align:center;font-size:18px}
+#box .matl button.passo{width:40px;min-width:40px;height:40px;margin:0;padding:0;font-size:22px;line-height:1;text-align:center;flex:none;position:static}
+.espolio{display:flex;align-items:center;gap:8px;margin:6px 0;padding:7px 10px;border-radius:10px;background:#ffffff0d;border-left:3px solid var(--bad);text-align:left}
+.espolio.bom{border-left-color:var(--good)}
+.post{margin:10px 0;text-align:left}
+.post>small{display:block;margin-bottom:4px}
+.post p{margin:6px 0 0;font-size:13px}
+.foto{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #ffffff22;margin-top:6px}
+.arqmat{display:flex;justify-content:center;align-items:flex-end;gap:6px;margin:4px 0}
+.arqmat span{display:block;transform-origin:50% 100%;animation:balanca 1.6s ease-in-out infinite}
+.arqmat .haste:nth-child(odd){animation-delay:-.5s}
+@keyframes balanca{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+
+/* caminhada e metrô */
+.cortejo{display:block;width:100%;height:auto;aspect-ratio:400/260;border-radius:12px;background:#1b1f29;margin:4px 0}
+.vagao{display:block;width:100%;height:auto;border-radius:12px;margin:4px 0}
+.vagao .passa{animation:passa .5s linear infinite}
+.vagao .pulo{animation:pulo .5s ease-in-out infinite}
+@keyframes passa{from{transform:translateX(26px)}to{transform:translateX(-26px)}}
+@keyframes pulo{50%{translate:0 -7px}}
+.dgm{max-height:150px;overflow:auto;border-radius:10px;background:#0d1015;padding:6px 10px}
+.linhaM{list-style:none;margin:6px 0;padding:0;text-align:left}
+.linhaM li{display:flex;align-items:center;gap:10px;position:relative;padding:4px 0;font-size:14px;color:#c5ccd8}
+.linhaM li i{width:12px;height:12px;border-radius:50%;background:#14161c;border:3px solid var(--l);flex:none;z-index:1}
+.linhaM li:not(:last-child)::after{content:"";position:absolute;left:7px;top:50%;height:100%;width:4px;background:var(--l);opacity:.75}
+.linhaM li.ja{color:#7c8596}
+.linhaM li.ja i{background:var(--l)}
+.linhaM li.aqui{color:#fff;font-weight:800}
+.linhaM li.aqui i{background:#ffcc29;border-color:#fff}
+@media (prefers-reduced-motion:reduce){.vagao .passa,.vagao .pulo,.arqmat span{animation:none}}</style></head><body>
 <div id="app">
 <header><div class="top"><div id="escudo"></div><div class="who"><b id="nome"></b><small id="dia"></small></div><button id="som" class="ib"></button><button id="menu" class="ib" aria-label="Menu"></button></div><div id="season" aria-hidden="true"></div><div class="stats" id="stats"></div></header>
 <div id="mapwrap"><svg id="map" aria-label="Mapa da Grande São Paulo"></svg><div id="coach" hidden></div><div id="legend"><span><i style="border:1px dashed var(--acc)"></i>ao alcance</span><span><i style="background:var(--me)"></i>sua torcida</span><span><i style="background:var(--bad)"></i>ataque</span><span><i style="border:1px dashed #fff"></i>rota rival</span></div><div id="zoom"><button id="zi" aria-label="Aproximar">+</button><button id="zo" aria-label="Afastar">−</button><button id="zc" aria-label="Ir para a sede"></button><button id="zt" aria-label="Trilhos: rotas e emboscadas"></button><button id="za" aria-label="Ver a Grande São Paulo ou só a capital"></button></div></div>
@@ -373,7 +407,7 @@ function criaLuta({meus,galera,nRival,forcaRival,venceu,policia,corA,corB,nomeBa
    if(!f.alvo||f.alvo.caiu||f.alvo.fora||f.alvo.foge||f.pensa<=0){f.pensa=.5;let m=1e9;f.alvo=null;for(const g of L.times[1-f.time]){if(g.caiu||g.fora||g.foge)continue;const d=distLuta(f,g)+Math.random()*.08;if(d<m){m=d;f.alvo=g}}}
    const g=f.alvo;if(!g){continue}
    const d=distLuta(f,g);
-   if(d>.15){const v=PASSO*.46/d;f.x+=(g.x-f.x)*v;f.z+=(g.z-f.z)*v;f.fase+=PASSO*16}
+   if(d>.175){const v=PASSO*.46/d;f.x+=(g.x-f.x)*v;f.z+=(g.z-f.z)*v;f.fase+=PASSO*16}
    else if((f.cd-=PASSO)<=0){
     f.cd=sorte(.55,.95);f.soco=.24;
     const lado=f.time===W?(folga<.16?1.45:1):(folga<.16?.65:1),dano=f.atk*sorte(.7,1.3)*lado;
@@ -383,7 +417,7 @@ function criaLuta({meus,galera,nRival,forcaRival,venceu,policia,corA,corB,nomeBa
     if(g.hp<=0){if(g.time===W&&L.dePe(W)<=1)g.hp=1;else derruba(g)}}}
   for(let i=0;i<todos.length;i++){const a=todos[i];if(a.caiu||a.fora)continue;
    for(let j=i+1;j<todos.length;j++){const b=todos[j];if(b.caiu||b.fora)continue;const d=distLuta(a,b);
-    if(d<.11){const dx=(a.x-b.x)||sorte(-.01,.01),dz=a.z-b.z,p=(.11-d)/.11*.012;a.x+=Math.sign(dx)*p;b.x-=Math.sign(dx)*p;a.z+=Math.sign(dz)*p*.4;b.z-=Math.sign(dz)*p*.4}}
+    if(d<.14){const dx=(a.x-b.x)||sorte(-.01,.01),dz=a.z-b.z,p=(.14-d)/.14*.022;a.x+=Math.sign(dx)*p;b.x-=Math.sign(dx)*p;a.z+=Math.sign(dz)*p*.55;b.z-=Math.sign(dz)*p*.55}}
    a.x=Math.max(-.92,Math.min(.92,a.x))}
   if(!L.times[perdedor].some(f=>!f.fora))L.fim="debandou";
  };
@@ -447,7 +481,7 @@ function desenhaBoneco(g,f,t){
  g.fillStyle="#0005";g.beginPath();g.ellipse(0,0,10,4,0,0,7);g.fill();
  if(!f.caiu){g.strokeStyle=f.time?"#ff6b5e":"#5ab0ff";g.lineWidth=1.600;g.beginPath();g.ellipse(0,0,11.500,4.800,0,0,7);g.stroke()}
  if(f.caiu){g.globalAlpha=Math.max(0,1-(f.caiu-.55)*1.8);g.translate(0,-4);g.rotate((f.x<0?-1:1)*Math.min(1.5,f.caiu*7))}
- const andando=f.alvo&&distLuta(f,f.alvo)>.15||f.foge,passada=andando?Math.sin(f.fase)*3.5:0;
+ const andando=f.alvo&&distLuta(f,f.alvo)>.175||f.foge,passada=andando?Math.sin(f.fase)*3.5:0;
  cx(-5,-11+Math.min(0,passada),4,11-Math.abs(Math.min(0,passada)),"#232733");cx(1,-11-Math.max(0,passada),4,11,"#232733");
  cx(-6,-2+Math.min(0,passada),5,3,"#e9e9ee");cx(1,-2-Math.max(0,passada),5,3,"#e9e9ee");
  g.fillStyle=f.cor;g.beginPath();g.roundRect(-7.500,-24,15,14,4);g.fill();g.strokeStyle="#0009";g.lineWidth=1;g.stroke();
@@ -508,21 +542,23 @@ const Luta3D=(()=>{
  const VS=`#version 300 es
  layout(location=0) in vec3 aP;layout(location=1) in vec3 aN;layout(location=2) in vec2 aUV;layout(location=3) in vec3 aC;
  layout(location=4) in vec3 iX;layout(location=5) in vec3 iY;layout(location=6) in vec3 iZ;layout(location=7) in vec3 iT;layout(location=8) in vec4 iC;
- uniform mat4 uVP,uLuz;out vec3 vN,vW,vC;out vec2 vUV;out vec4 vS;out float vA;
- void main(){vec3 w=mat3(iX,iY,iZ)*aP+iT;vW=w;vN=mat3(iX/dot(iX,iX),iY/dot(iY,iY),iZ/dot(iZ,iZ))*aN;vUV=aUV;
+ uniform mat4 uVP,uLuz;uniform float uG;out vec3 vN,vW,vC;out vec2 vUV;out vec4 vS;out float vA;
+ void main(){vec3 w=mat3(iX,iY,iZ)*aP+iT;vN=mat3(iX/dot(iX,iX),iY/dot(iY,iY),iZ/dot(iZ,iZ))*aN;if(uG>0.)w+=normalize(vN)*uG;vW=w;vUV=aUV;
   vC=aC.r>1.5?aC:(iC.r>1.5?aC*(iC.rgb-2.)+2.:aC*iC.rgb);vA=iC.a;vS=uLuz*vec4(w+normalize(vN)*.03,1.);gl_Position=uVP*vec4(w,1.);}`;
  const FS=`#version 300 es
  precision highp float;precision highp sampler2DShadow;
  in vec3 vN,vW,vC;in vec2 vUV;in vec4 vS;in float vA;
- uniform sampler2D uT;uniform sampler2DShadow uSombra;uniform vec3 uDir,uSol,uCeu,uChao,uNevoa,uCam;uniform vec2 uFog;out vec4 cor;
+ uniform sampler2D uT;uniform sampler2DShadow uSombra;uniform vec3 uDir,uSol,uCeu,uChao,uNevoa,uCam;uniform vec2 uFog;uniform float uToon;out vec4 cor;
  void main(){
   if(vA<.99&&fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00583))))>vA)discard;
+  if(uToon>1.5){float k=clamp((length(uCam-vW)-uFog.x)/(uFog.y-uFog.x),0.,1.);cor=vec4(mix(vec3(.08,.06,.1),uNevoa,k*.9),1.);return;}
   vec4 t=texture(uT,vUV);vec3 v=normalize(uCam-vW),n=normalize(vN);if(dot(n,v)<0.)n=-n;vec3 c;
   if(vC.r>1.5)c=t.rgb*(vC-2.);
   else{vec3 base=t.rgb*vC,s=vS.xyz/vS.w*.5+.5;float sh=1.;
    if(s.x>0.&&s.x<1.&&s.y>0.&&s.y<1.&&s.z<1.){sh=0.;for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++)sh+=texture(uSombra,vec3(s.xy+vec2(i,j)/1400.,s.z-.0016));sh/=9.;}
    float dif=max(dot(n,uDir),0.),esp=pow(max(dot(n,normalize(uDir+v)),0.),24.)*.12,borda=pow(1.-max(dot(n,v),0.),3.)*.18*(1.-abs(n.y));
-   c=base*(mix(uChao,uCeu,n.y*.5+.5)+uSol*dif*sh)+uSol*esp*sh+uCeu*borda;}
+   if(uToon>.5){dif=smoothstep(.08,.22,dif)*.62;c=base*(mix(uChao,uCeu,.75)+uSol*dif*(.55+.45*sh)+.06);}
+   else c=base*(mix(uChao,uCeu,n.y*.5+.5)+uSol*dif*sh)+uSol*esp*sh+uCeu*borda;}
   float f=clamp((length(uCam-vW)-uFog.x)/(uFog.y-uFog.x),0.,1.);c=mix(c,uNevoa,f*.9);
   cor=vec4(c,1.);}`;
  const VS2=VS,FS2=`#version 300 es
@@ -542,7 +578,7 @@ const Luta3D=(()=>{
   caixa:caixaUnit(),
   bola:torno(arco(8,-Math.PI/2,Math.PI/2),12),
   meia:torno(arco(5,0,Math.PI/2),12),
-  membro:torno([[0,.07],[.33,.045],[.48,0],[.5,-.15],[.45,-.45],[.37,-.85],[.33,-1],[.2,-1.04],[0,-1.05]],9),
+  membro:torno([[0,-1.05],[.2,-1.04],[.33,-1],[.37,-.85],[.45,-.45],[.5,-.15],[.48,0],[.33,.045],[0,.07]],9),
   tronco:torno([[0,0],[.34,.01],[.36,.16],[.39,.38],[.47,.62],[.5,.78],[.46,.9],[.28,.98],[0,1.01]],12),
   cano:torno([[0,-.5],[.5,-.5],[.5,.5],[0,.5]],12),
   anel:torno([[.5,0],[.43,0]],20)});
@@ -554,14 +590,14 @@ const Luta3D=(()=>{
    tela=document.createElement("canvas");tela.width=LW*2;tela.height=LH*2;
    gl=tela.getContext("webgl2",{antialias:true,alpha:true});if(!gl)throw new Error("sem WebGL2");
    prog=programa(VS,FS);progS=programa(VS2,FS2);
-   U={};for(const n of["uVP","uLuz","uT","uSombra","uDir","uSol","uCeu","uChao","uNevoa","uCam","uFog"])U[n]=gl.getUniformLocation(prog,n);
+   U={};for(const n of["uVP","uLuz","uG","uToon","uT","uSombra","uDir","uSol","uCeu","uChao","uNevoa","uCam","uFog"])U[n]=gl.getUniformLocation(prog,n);
    US={uVP:gl.getUniformLocation(progS,"uVP"),uLuz:gl.getUniformLocation(progS,"uLuz")};
    texSombra=gl.createTexture();gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,texSombra);
    gl.texImage2D(gl.TEXTURE_2D,0,gl.DEPTH_COMPONENT24,1536,1536,0,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,null);
    for(const[k,x]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE]])gl.texParameteri(gl.TEXTURE_2D,k,x);
    fbSombra=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fbSombra);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,texSombra,0);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
    malhas={};for(const[k,v]of Object.entries(FORMAS()))malhas[k]=monte(v,true);
-   atlas=null;cena=null;return true;
+   atlas=null;cena=null;pano=null;return true;
   }catch(e){console.warn("Briga em 2D:",e.message);falhou=true;gl=null;return false}
  }
  function monte(dados,instanciado){
@@ -573,7 +609,7 @@ const Luta3D=(()=>{
   gl.bindVertexArray(null);return o}
 
  /* ---------- texturas pintadas (um atlas só) ---------- */
- function pintaAtlas(local,tipo,corA,corB){
+ function pintaAtlas(local,tipo,corA,corB,extra){
   const c=document.createElement("canvas");c.width=c.height=2048;const g=c.getContext("2d"),R={};
   let px=0,py=0,alt=0,semente=5;const r=(a,b)=>{semente=(semente*48271)%2147483647;return a+(semente%10000)/10000*(b-a)};
   const reg=(nome,w,h,f)=>{if(px+w>2048){px=0;py+=alt+8;alt=0}g.save();g.translate(px,py);g.beginPath();g.rect(0,0,w,h);g.clip();f(w,h);g.restore();R[nome]=[(px+1.5)/2048,(py+1.5)/2048,(px+w-1.5)/2048,(py+h-1.5)/2048];px+=w+8;alt=Math.max(alt,h)};
@@ -615,6 +651,11 @@ const Luta3D=(()=>{
   reg("posto",512,128,(w,h)=>{ret(0,0,w,h,"#e9e9ee");ret(0,0,w,28,"#1f7a4a");ret(0,h-22,w,22,"#f2b52d");txt("POSTO DA SERRA",w/2,66,50,"#14361f",w-40)});
   reg("onibus",512,160,(w,h)=>{ret(0,0,w,h,"#eceef1");ret(0,96,w,h-96,"#c8332e");ret(0,88,w,8,"#2a2d35");for(let i=0;i<7;i++){ret(14+i*68,22,58,58,"#2b3a55");ret(14+i*68,22,58,10,"#ffffff30")}ret(300,4,190,16,"#14161a");txt("477P  TERMINAL",395,13,15,"#ffb02e");txt("CIRCULAR 2 184",110,130,22,"#fff")});
   reg("trem",512,128,(w,h)=>{ret(0,0,w,h,"#d5d9df");ret(0,8,w,12,"#8d949f");for(let i=0;i<8;i++){ret(12+i*63,30,48,46,"#1f2d47");ret(12+i*63,30,48,8,"#ffffff2e")}ret(0,86,w,16,"#1f4e9a");ret(0,102,w,4,"#e0352b")});
+  if(tipo==="metro")pintaMetro(reg,ret,txt,ruido,estacaoDe(local));
+  if(extra){const tc=clara(corA)?"#15171b":"#ffffff";
+   reg("faixa",1024,160,(w,h)=>{ret(0,0,w,h,corA);ret(0,0,w,10,tc);ret(0,h-10,w,10,tc);txt(extra.nome.toUpperCase(),w/2,h/2+4,86,tc,w-60,clara(corA)?"#fff":"#15161c")});
+   reg("bandeira",384,256,(w,h)=>{ret(0,0,w,h,corA);ret(0,26,w,34,tc);ret(0,h-60,w,34,tc);txt(extra.sigla,w/2,h/2+4,104,tc,w-60,clara(corA)?"#fff":"#15161c")});
+   reg("bandeirao",640,448,(w,h)=>{ret(0,0,w,h,corA);for(let x=0;x<w;x+=160)ret(x,0,52,h,clara(corA)?"#0000001c":"#ffffff22");g.fillStyle=tc;g.beginPath();g.arc(w/2,h/2,150,0,7);g.fill();txt(extra.sigla,w/2,h/2+6,128,corA,250);txt(extra.nome.toUpperCase(),w/2,h-42,52,tc,w-40,clara(corA)?"#fff":"#15161c");ret(0,0,w,14,tc)})}
   const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.generateMipmap(gl.TEXTURE_2D);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
   const an=gl.getExtension("EXT_texture_filter_anisotropic");if(an)gl.texParameterf(gl.TEXTURE_2D,an.TEXTURE_MAX_ANISOTROPY_EXT,8);
@@ -623,12 +664,12 @@ const Luta3D=(()=>{
  /* ---------- cenário fixo. x = lado, y = altura, d = distância da frente da rua (z = -d) ---------- */
  const CLIMAS={
   rua:{ceu:["#3f5592","#d9906f","#ffd9a0"],sol:[1.02,.82,.58],amb:[.52,.54,.68],chao:[.36,.29,.25],nevoa:"#e3ab8a",fog:[22,70],dir:[.55,.62,.5]},
-  estacao:{ceu:["#78838f","#a3acb6","#c9ced3"],sol:[.5,.52,.56],amb:[.74,.77,.82],chao:[.4,.39,.38],nevoa:"#bcc2c8",fog:[18,58],dir:[.3,.85,.4],garoa:true},
+  metro:{ceu:["#17181d","#24262d","#33353e"],sol:[.46,.47,.5],amb:[.72,.73,.78],chao:[.44,.43,.42],nevoa:"#2b2d35",fog:[24,62],dir:[.18,.93,.32],fechado:true},
   estadio:{ceu:["#05081a","#141d45","#38406e"],sol:[.82,.84,.95],amb:[.4,.43,.6],chao:[.22,.19,.2],nevoa:"#252d55",fog:[24,70],dir:[-.35,.8,.48],noite:true},
   serra:{ceu:["#86b1d4","#c3d9e6","#eef1e4"],sol:[.98,.92,.8],amb:[.56,.62,.7],chao:[.3,.32,.24],nevoa:"#d3dee2",fog:[16,52],dir:[-.5,.68,.45]}};
- function montaCena(local,corA,corB){
-  const tipo=/^Estação/.test(local)?"estacao":/estádio/i.test(local)?"estadio":/Posto/.test(local)?"serra":"rua";
-  if(atlas)gl.deleteTexture(atlas.tex);atlas=pintaAtlas(local,tipo,corA,corB);
+ function montaCena(local,corA,corB,extra){
+  const tipo=/^Estação/.test(local)?"metro":/estádio/i.test(local)?"estadio":/Posto/.test(local)?"serra":"rua";
+  if(atlas)gl.deleteTexture(atlas.tex);atlas=pintaAtlas(local,tipo,corA,corB,extra);
   if(cena){gl.deleteBuffer(cena.malha.buf);gl.deleteVertexArray(cena.malha.vao)}
   const R=atlas.R,v=[],clima=CLIMAS[tipo];let s=17;const r=(a,b)=>{s=(s*48271)%2147483647;return a+(s%10000)/10000*(b-a)};
   const P=(x,y,d)=>[x,y,-d];
@@ -643,9 +684,10 @@ const Luta3D=(()=>{
   const esf=(x,y,d,rx,ry,rd,cor,meia,seg=10)=>{const lat=meia?3:6;for(let i=0;i<lat;i++){const a=(meia?0:-Math.PI/2)+i*(meia?Math.PI/2:Math.PI)/lat,b=(meia?0:-Math.PI/2)+(i+1)*(meia?Math.PI/2:Math.PI)/lat;for(let j=0;j<seg;j++){const c=j/seg*TAU,e=(j+1)/seg*TAU,q=(la,lo)=>P(x+Math.cos(la)*Math.cos(lo)*rx,y+Math.sin(la)*ry,d+Math.cos(la)*Math.sin(lo)*rd);quad(q(b,e),q(b,c),q(a,c),q(a,e),"branco",cor)}}};
   const chapa=(x0,x1,d0,d1,y,reg,cor)=>quad(P(x0,y,d1),P(x1,y,d1),P(x1,y,d0),P(x0,y,d0),reg,cor);
   const luz=c=>acende(rgb(c));
+  if(tipo==="metro"){montaMetro({P,quad,caixa,cil,chapa,luz,r},estacaoDe(local));cena={chave:local+"|"+corA+"|"+corB,tipo,clima,est:estacaoDe(local),malha:monte(new Float32Array(v),false)};return}
   /* chão */
   chapa(-70,70,-6,90,-.05,"branco",tipo==="serra"?"#4d6b3c":"#4b4a4e");
-  for(let d=-4;d<18;d+=2.6)for(let x=-3.9;x<3.8;x+=2.6)chapa(x,x+2.6,d,d+2.6,0,"asfalto",tipo==="estacao"?"#b9bec8":"#fff");
+  for(let d=-4;d<18;d+=2.6)for(let x=-3.9;x<3.8;x+=2.6)chapa(x,x+2.6,d,d+2.6,0,"asfalto","#fff");
   for(const lado of [-1,1]){for(let d=-4;d<18;d+=1.5){const a=lado*3.9,b=lado*5.4;chapa(Math.min(a,b),Math.max(a,b),d,d+1.5,.13,"calcada","#fff");caixa(lado*3.95,0,d+.75,.14,.15,1.44,"#a9a59c")}}
   for(let d=-2;d<11.6;d+=1.7)for(const x of [-.11,.11])chapa(x-.05,x+.05,d,d+1,.006,"branco","#d9ab2b");
   for(let x=-3.5;x<3.6;x+=.85)chapa(x,x+.45,11.9,13.4,.008,"branco","#d8d6cf");
@@ -665,7 +707,7 @@ const Luta3D=(()=>{
   /* postes, transformador e fios */
   const postes=[-.5,6.2,12.8];
   for(const lado of [-1,1]){for(const d of postes){const x=lado*4.25;cil(x,0,d,.15,.11,6.2,"#9b978d",8);for(const h of [5.6,5.95])caixa(x,h,d,1.1,.09,.09,"#6d685f");
-     if(clima.noite||tipo==="estacao"){caixa(x-lado*.5,5.2,d,.9,.05,.05,"#555");caixa(x-lado*.95,5.08,d,.3,.14,.3,clima.noite?luz("#ffe9a8"):"#ccc")}}
+     if(clima.noite){caixa(x-lado*.5,5.2,d,.9,.05,.05,"#555");caixa(x-lado*.95,5.08,d,.3,.14,.3,luz("#ffe9a8"))}}
     for(let i=0;i<postes.length-1;i++)for(const[h,o]of[[6.05,-.45],[6.05,.45],[5.7,0],[5.2,.2]]){const a=postes[i],b=postes[i+1];for(let k=0;k<8;k++){const t0=k/8,t1=(k+1)/8,q=t=>[lado*4.25+o*.9,h-.45*4*t*(1-t),a+(b-a)*t],p=q(t0),n=q(t1);quad(P(p[0],p[1]+.022,p[2]),P(n[0],n[1]+.022,n[2]),P(n[0],n[1],n[2]),P(p[0],p[1],p[2]),"branco","#1d1a1f")}}}
   cil(-4.25,4.1,6.2,.34,.34,.85,"#7d8288");cil(-4.25,4.95,6.2,.2,.2,.12,"#5c6066");
   /* placa azul de rua, orelhão e lixo */
@@ -684,10 +726,6 @@ const Luta3D=(()=>{
     else{caixa(x+l/2,0,20.1,l-.05,h,2,paredes[i%6]);quad(P(x,3.3,19),P(x+l-.05,3.3,19),P(x+l-.05,0,19),P(x,0,19),f,"#fff");caixa(x+l/2,h,20.1,l+.1,.18,2.2,"#b5563b");if(i%2)cil(x+l/2,h+.18,20.1,.55,.6,.85,"#2f74c9")}
     x+=l});
    for(let i=-12;i<=12;i+=4)cil(i,0,23,.35,.35,5,"#a8a49b",8);caixa(0,5,23,28,.45,1.6,"#b7b2a9");caixa(0,5.45,22.3,28,.35,.14,"#8f8a82")}
-  if(tipo==="estacao"){chapa(-14,14,14.2,18.4,.13,"calcada","#fff");quad(P(-8.5,3.5,18.5),P(8.5,3.5,18.5),P(8.5,0,18.5),P(-8.5,0,18.5),"estacao","#fff");
-   for(let i=-8;i<=8;i+=4){cil(i,.13,17.6,.16,.16,3.9,"#e0352b",8)}caixa(0,3.9,18.2,18,.22,2.6,"#6f7580");caixa(0,4.12,19.4,30,.5,2,"#9aa0a8");
-   for(let x=-4;x<=4;x+=1.3){cil(x,.13,15.6,.05,.05,1,"#8a8f99",6)}caixa(0,1,15.6,8.2,.07,.07,"#8a8f99");
-   for(const lado of [-1,1]){const x=lado*5.2;quad(P(x-1.1,4.6,13.9),P(x+1.1,4.6,13.9),P(x+1.1,3.9,13.9),P(x-1.1,3.9,13.9),"placa","#fff");cil(x,0,14,.06,.06,3.9,"#777",6)}}
   if(tipo==="estadio"){chapa(-14,14,14.2,20,.004,"calcada","#cfcfd6");quad(P(-11,7.6,20),P(11,7.6,20),P(11,0,20),P(-11,0,20),"estadio",clima.noite?"#d9d9e2":"#fff");caixa(0,7.6,21,23,.5,2,"#777a84");
    for(const x of [-9.5,9.5]){cil(x,0,21.5,.25,.18,12.5,"#7c808a",8);for(let i=-2;i<=2;i++)for(let j=0;j<3;j++)esf(x+i*.42,12.6+j*.42,21.3,.19,.19,.12,luz("#fff6d8"),false,6)}
    for(let x=-3.6;x<=3.6;x+=1.2)caixa(x,0,14.6,.9,1,.12,"#d9dbe0",{frente:["branco","#c9ccd3"]})}
@@ -711,79 +749,89 @@ const Luta3D=(()=>{
   d[k]=M[0]*sx;d[k+1]=M[1]*sx;d[k+2]=M[2]*sx;d[k+3]=M[3]*sy;d[k+4]=M[4]*sy;d[k+5]=M[5]*sy;d[k+6]=M[6]*sz;d[k+7]=M[7]*sz;d[k+8]=M[8]*sz;d[k+9]=M[9];d[k+10]=M[10];d[k+11]=M[11];d[k+12]=c[0];d[k+13]=c[1];d[k+14]=c[2];d[k+15]=a}
  const JEANS=["#2b3a58","#1e222b","#4a5a7c","#5a4a38","#343a46","#6b7488"],TENIS=["#eceef2","#17181c","#eceef2","#b3262c"];
  const giro=(de,para,k)=>{let d=(para-de)%TAU;if(d>Math.PI)d-=TAU;if(d<-Math.PI)d+=TAU;return de+d*k};
- function boneco(f,t,dt,branco,festa){
-  let e=f.e3d;if(!e){const h=Math.floor(Math.random()*1e6);e=f.e3d={alt:1.06+(h%13)/100,larg:.92+((h>>3)%18)/100,jeans:JEANS[h%6],curto:(h>>5)%4===0,tenis:TENIS[(h>>7)%4],listra:(h>>9)%3,fase:(h%100)/16,yaw:f.time?0:Math.PI,px:f.x,pz:f.z,anda:0,soco:0,tipo:0}}
+ /* boneco de desenho: cabeção, corpo curto, olho de bolinha e traço preto em volta (o mesmo jeito dos retratos do jogo).
+    marcha = vai andando no cortejo, sem aro no chão */
+ function boneco(f,t,dt,branco,festa,marcha){
+  let e=f.e3d;if(!e){const h=Math.floor(Math.random()*1e6);e=f.e3d={alt:.97+(h%11)/100,larg:.92+((h>>3)%14)/100,jeans:JEANS[h%6],curto:(h>>5)%3===0,tenis:TENIS[(h>>7)%4],listra:(h>>9)%3,fase:(h%100)/16,yaw:f.time?0:Math.PI,px:f.x,pz:f.z,anda:0,soco:0,tipo:0}}
   const wx=f.x*EX,wz=-f.z*EZ,vel=Math.hypot((f.x-e.px)*EX,(f.z-e.pz)*EZ)/Math.max(dt,1e-3);e.px=f.x;e.pz=f.z;
-  if(dt>0)e.anda+=((vel>.35?Math.min(1.35,vel/1.8):0)-e.anda)*Math.min(1,dt*12);
+  if(marcha)e.anda=calmo?0:.75;else if(dt>0)e.anda+=((vel>.35?Math.min(1.35,vel/1.8):0)-e.anda)*Math.min(1,dt*12);
   let alvoYaw=f.time?0:Math.PI;
   if(f.foge)alvoYaw=f.time?Math.PI:0;else if(f.alvo&&!f.alvo.fora)alvoYaw=Math.atan2((f.alvo.x-f.x)*EX,-(f.alvo.z-f.z)*EZ);
   if(!f.caiu&&dt>0)e.yaw=giro(e.yaw,alvoYaw,Math.min(1,dt*11));
   if(f.soco>e.soco+.01)e.tipo=[0,1,0,1,2][Math.floor(Math.random()*5)];e.soco=f.soco;
-  if(dt>0)e.fase+=dt*(2+e.anda*8);
-  const flash=Math.max(0,f.dor/.16),mix=h=>{const c=rgb(h);return flash?[c[0]+(1-c[0])*flash*.5,c[1]+(1-c[1])*flash*.45,c[2]+(1-c[2])*flash*.4]:c};
-  const camisa=mix(branco?"#eef0f4":f.cor),outra=mix(branco?f.cor:clara(f.cor)?"#181b22":"#f1f3f5"),pele=mix(f.v.pele),jeans=mix(e.jeans),tenis=mix(e.tenis),cabelo=mix(f.v.cabelo);
+  if(dt>0)e.fase+=dt*(marcha?6.5:2+e.anda*8);
+  const flash=Math.max(0,f.dor/.16),mix=h=>{const c=rgb(h);return flash?[c[0]+(1-c[0])*flash*.6,c[1]+(1-c[1])*flash*.55,c[2]+(1-c[2])*flash*.5]:c};
+  const camisa=mix(branco?"#eef0f4":f.cor),outra=mix(branco?f.cor:clara(f.cor)?"#181b22":"#f4f5f7"),pele=mix(f.v.pele),jeans=mix(e.jeans),tenis=mix(e.tenis),cabelo=mix(f.v.cabelo),preto=mix("#15131a");
   const fall=f.caiu?Math.min(1,f.caiu*3.6):0,a=f.caiu>.65?Math.max(0,1-(f.caiu-.65)/.45):1;
   const p=f.soco>0?Math.sin((1-f.soco/.24)*Math.PI):0,chute=e.tipo===2?p:0,murro=e.tipo===2?0:p,braco=e.tipo===1?1:0;
-  const and=e.anda,passo=Math.sin(e.fase),briga=1-Math.min(1,and),quica=f.caiu?0:festa?Math.abs(Math.sin(t*7+e.fase))*.16:Math.sin(t*7+e.fase*.3)*.018*briga+Math.abs(Math.cos(e.fase))*.045*and;
-  const agacha=f.caiu?0:.06*briga,hy=.93-agacha+quica;
-  const M=m(T(wx,(f.caiu?fall*.12:0)+.0,wz),RY(e.yaw),RX(-fall*fall*1.5),[e.alt*e.larg,0,0,0,e.alt,0,0,0,e.alt*e.larg,0,0,0]);
-  /* pernas */
+  const and=e.anda,passo=Math.sin(e.fase),briga=marcha?0:1-Math.min(1,and),pula=f.caiu?0:festa?Math.abs(Math.sin(t*7+e.fase))*(calmo?.04:.2):marcha?Math.abs(Math.cos(e.fase))*(calmo?0:.07):Math.sin(t*7+e.fase*.3)*.025*briga+Math.abs(Math.cos(e.fase))*.06*and;
+  const hy=.6-(f.caiu?0:.035*briga)+pula;
+  /* amassa e estica um pouco quando apanha */
+  const amassa=1-.1*flash,M=m(T(wx,f.caiu?fall*.2:0,wz),RY(e.yaw),RX(-fall*fall*1.5),[e.alt*e.larg/amassa,0,0,0,e.alt*amassa,0,0,0,e.alt*e.larg/amassa,0,0,0]);
+  /* pernas curtas e tênis grandes */
   for(let i=0;i<2;i++){const lado=i?1:-1,onda=Math.sin(e.fase+i*Math.PI);
-   let coxa=-onda*.72*and+(i?-.34:.16)*briga,joelho=Math.max(0,Math.cos(e.fase+i*Math.PI))*1.15*and+.32*briga;
-   if(chute&&i===1){coxa=coxa*(1-chute)-1.55*chute;joelho=joelho*(1-chute)+.1*chute}
-   if(f.caiu){coxa=-.35*i*fall;joelho=.6*i*fall}
-   const J=m(M,T(lado*.105,hy,0),RZ(lado*.07*briga),RX(coxa));poe("membro",J,.175,.45,.175,e.curto?mix(e.jeans):jeans,a);
-   const K=m(J,T(0,-.45,0),RX(joelho));poe("membro",K,e.curto?.12:.14,.43,e.curto?.12:.14,e.curto?pele:jeans,a);
-   const pe=m(K,T(0,-.45,.05),RX(-(coxa+joelho)*.8));poe("caixa",pe,.125,.085,.25,tenis,a);poe("bola",m(pe,T(0,0,.11)),.125,.09,.11,tenis,a)}
+   let coxa=-onda*.78*and+(i?-.3:.18)*briga,joelho=Math.max(0,Math.cos(e.fase+i*Math.PI))*1.1*and+.28*briga;
+   if(chute&&i===1){coxa=coxa*(1-chute)-1.6*chute;joelho=joelho*(1-chute)+.1*chute}
+   if(f.caiu){coxa=-.45*i*fall;joelho=.5*i*fall}
+   const J=m(M,T(lado*.135,hy,0),RZ(lado*.08*briga),RX(coxa));poe("membro",J,.23,.28,.23,e.curto?mix(e.jeans):jeans,a);
+   const K=m(J,T(0,-.27,0),RX(joelho));poe("membro",K,e.curto?.17:.19,.25,e.curto?.17:.19,e.curto?pele:jeans,a);
+   const pe=m(K,T(0,-.27,.05),RX(-(coxa+joelho)*.8));poe("bola",m(pe,T(0,0,.035)),.22,.16,.33,tenis,a);poe("caixa",m(pe,T(0,-.06,.035)),.19,.045,.3,mix("#f4f5f7"),a)}
   /* tronco */
-  const tomba=f.dor>0?-.38*flash:0,incl=.12*briga+.24*and+(f.foge?.18:0)+.2*murro-.34*chute+tomba,torce=(braco?1:-1)*murro*.55+passo*.14*and;
+  const tomba=f.dor>0?-.34*flash:0,incl=.1*briga+.16*and+(f.foge?.18:0)+.28*murro-.34*chute+tomba,torce=(braco?1:-1)*murro*.6+passo*.14*and;
   const tr=m(M,T(0,hy-.02,0),RY(torce),RX(incl));
-  poe("tronco",m(tr,T(0,-.1,0)),.33,.24,.235,e.curto?mix(e.jeans):jeans,a);
-  poe("tronco",m(tr,T(0,.02,0)),.44,.55,.27,camisa,a);
-  if(e.listra===0)poe("cano",m(tr,T(0,.3,0)),.425,.085,.262,outra,a);
-  else if(e.listra===1)for(const x of [-.09,.09])poe("caixa",m(tr,T(x,.33,0)),.055,.34,.262,outra,a);
-  else poe("cano",m(tr,T(0,.5,0)),.415,.05,.26,outra,a);
-  poe("cano",m(tr,T(0,.075,0)),.335,.045,.225,mix("#191a1f"),a);
-  /* cabeça */
-  poe("cano",m(tr,T(0,.59,0)),.105,.11,.105,pele,a);
-  const cb=m(tr,T(0,.73,.01),RX(-incl*.75+tomba*.9),RY(-torce*.8));
-  poe("bola",cb,.215,.265,.23,pele,a);poe("bola",m(cb,T(0,-.052,.028)),.155,.13,.17,pele,a);
-  for(const x of [-.108,.108])poe("bola",m(cb,T(x,0,-.005)),.035,.065,.045,pele,a);
-  poe("bola",m(cb,T(0,-.012,.118)),.038,.06,.045,pele,a);
-  for(const x of [-.044,.044]){poe("bola",m(cb,T(x,.022,.104)),.042,.022,.022,mix("#efeae2"),a);poe("bola",m(cb,T(x,.022,.115)),.02,.02,.014,mix("#17120f"),a);poe("caixa",m(cb,T(x,.052,.108),RZ(x>0?-.22:.22)),.058,.016,.018,cabelo,a)}
-  poe("caixa",m(cb,T(0,-.062,.108)),.062,f.dor>0||murro?.026:.012,.018,mix("#5b2320"),a);
-  if(f.v.barba){poe("meia",m(cb,T(0,-.048,.022),RX(Math.PI)),.175,.19,.195,cabelo,a)}
-  if(f.v.bone){poe("meia",m(cb,T(0,.048,-.004),RX(-.08)),.234,.2,.248,camisa,a);poe("caixa",m(cb,T(0,.062,.14),RX(.12)),.15,.018,.11,outra,a);poe("bola",m(cb,T(0,-.005,-.04)),.212,.16,.19,cabelo,a)}
-  else if(!f.v.careca){poe("meia",m(cb,T(0,.032,-.012),RX(-.3)),.235,.23,.25,cabelo,a);poe("bola",m(cb,T(0,.015,-.045)),.215,.19,.18,cabelo,a)}
+  poe("tronco",m(tr,T(0,-.09,0)),.48,.26,.36,e.curto?mix(e.jeans):jeans,a);
+  poe("tronco",m(tr,T(0,.02,0)),.6,.56,.43,camisa,a);
+  if(e.listra===0)poe("cano",m(tr,T(0,.27,0)),.545,.11,.394,outra,a);
+  else if(e.listra===1)for(const x of [-.11,.11])poe("caixa",m(tr,T(x,.3,0)),.085,.34,.43,outra,a);
+  else poe("bola",m(tr,T(0,.33,.19)),.17,.17,.07,outra,a);
+  /* cabeção */
+  const cb=m(tr,T(0,.82,.01),RX(-incl*.75+tomba*.9),RY(-torce*.8));
+  poe("bola",cb,.6,.56,.56,pele,a);
+  for(const x of [-.3,.3])poe("bola",m(cb,T(x,-.02,0)),.09,.13,.09,pele,a);
+  const tonto=f.dor>0||f.caiu,bravo=f.time!=null&&!festa&&!marcha;
+  for(const x of [-.105,.105]){
+   if(tonto){for(const g of [.75,-.75])poe("caixa",m(cb,T(x,.005,.268),RZ(g)),.09,.022,.02,preto,a)}
+   else{poe("bola",m(cb,T(x,.005,.262)),.07,.1,.045,preto,a);poe("bola",m(cb,T(x+.014,.028,.284)),.024,.028,.012,mix("#ffffff"),a)}
+   poe("caixa",m(cb,T(x,.092,.262),RZ(bravo?(x>0?.3:-.3):0)),.115,.03,.02,cabelo,a)}
+  if(festa||marcha||f.dor>0||murro)poe("bola",m(cb,T(0,-.115,.25)),.095,.085,.05,mix("#4a1c1c"),a);
+  else poe("caixa",m(cb,T(0,-.11,.264)),.1,.024,.018,mix("#5b2320"),a);
+  for(const x of [-.185,.185])poe("bola",m(cb,T(x,-.075,.215)),.075,.042,.035,mix("#e58a7c"),a);
+  if(f.v.barba){poe("meia",m(cb,T(0,-.13,.005),RX(Math.PI)),.53,.34,.5,cabelo,a)}
+  if(f.v.bone){poe("meia",m(cb,T(0,.11,-.005),RX(-.1)),.63,.44,.61,camisa,a);poe("caixa",m(cb,T(0,.14,.33),RX(.1)),.34,.04,.22,outra,a);poe("bola",m(cb,T(0,.02,-.09)),.57,.34,.45,cabelo,a)}
+  else if(!f.v.careca){poe("meia",m(cb,T(0,.07,-.02),RX(-.32)),.63,.5,.61,cabelo,a);poe("bola",m(cb,T(0,.04,-.1)),.56,.42,.42,cabelo,a)}
   /* braços e arma */
   for(let i=0;i<2;i++){const lado=i?1:-1,age=i===braco?murro:0,onda=Math.sin(e.fase+i*Math.PI);
-   let ombro=(-.55-.1*Math.sin(t*5+e.fase+i*2))*briga+onda*.85*and,cot=-1.85*briga-(.55+.5*and)*and,abre=.22*briga+.1;
-   ombro=ombro*(1-age)-1.62*age;cot=cot*(1-age)-.06*age;abre=abre*(1-age)+.02*age;
+   let ombro=(-.55-.12*Math.sin(t*5+e.fase+i*2))*briga+onda*.85*and,cot=-1.7*briga-(.45+.4*and)*(1-briga),abre=.3*briga+.22;
+   ombro=ombro*(1-age)-1.62*age;cot=cot*(1-age)-.06*age;abre=abre*(1-age)+.03*age;
    if(chute){ombro+=(i?.6:-.2)*chute;abre+=.5*chute}
    if(f.arma&&i===1&&!age){ombro=ombro*.6-.35;cot=cot*.6-.2}
-   if(festa){ombro=-2.75-.25*Math.sin(t*9+e.fase+i*3);cot=-.35;abre=.38}
-   if(f.caiu){ombro=-2.2*fall*(i?1:.6);cot=-.5;abre=.6*fall}
-   const S=m(tr,T(lado*.235,.46,0),RZ(lado*abre),RX(ombro));
-   poe("bola",S,.155,.14,.15,camisa,a);poe("membro",S,.125,.2,.125,camisa,a);poe("cano",m(S,T(0,-.185,0)),.118,.035,.118,outra,a);
-   poe("membro",m(S,T(0,-.17,0)),.098,.13,.098,pele,a);
-   const C=m(S,T(0,-.3,0),RX(cot));poe("membro",C,.1,.26,.1,pele,a);
-   const mao=m(C,T(0,-.29,0));poe("bola",mao,.105,.11,.11,pele,a);
+   if(f.bumbo){ombro=-.55-Math.max(0,Math.sin(t*11+i*Math.PI))*.7;cot=-1.1;abre=.16}
+   if(f.segura){ombro=-.75;cot=-.55;abre=.3}
+   if(f.mastro&&i===1){ombro=-2.6;cot=-.3;abre=.3}
+   if(festa){ombro=-2.75-.25*Math.sin(t*9+e.fase+i*3);cot=-.3;abre=.45}
+   if(f.caiu){ombro=-2.2*fall*(i?1:.6);cot=-.5;abre=.7*fall}
+   const S=m(tr,T(lado*.3,.45,0),RZ(lado*abre),RX(ombro));
+   poe("bola",S,.21,.19,.2,camisa,a);poe("membro",S,.18,.2,.18,camisa,a);poe("cano",m(S,T(0,-.19,0)),.17,.045,.17,outra,a);
+   const C=m(S,T(0,-.21,0),RX(cot));poe("membro",C,.145,.19,.145,pele,a);
+   const mao=m(C,T(0,-.23,0));poe("bola",mao,.2*(1+age*.35),.2*(1+age*.35),.2*(1+age*.35),pele,a);
    if(i===1&&f.arma){
-    if(f.arma==="garrafa"){const g=m(mao,RX(1.35),T(0,.07,0));poe("cano",g,.078,.19,.078,mix("#2c8a52"),a);poe("cano",m(g,T(0,.14,0)),.032,.11,.032,mix("#2c8a52"),a);poe("cano",m(g,T(0,-.01,0)),.081,.07,.081,mix("#e9e2c8"),a)}
-    else if(f.arma==="ripa"){const g=m(mao,RX(1.5-murro*.7),T(0,.3,0));poe("caixa",g,.062,.78,.042,mix("#b07b45"),a);poe("caixa",m(g,T(0,.3,0)),.066,.035,.046,mix("#7d5730"),a)}
-    else for(let k=1;k<8;k++){const q=[mao[9]+Math.sin(t*9+k*.5)*k*.012+Math.sin(e.yaw)*murro*k*.07,mao[10]-k*.062*(1-murro*.75),mao[11]+Math.cos(e.yaw)*murro*k*.07];poe("anel",m(T(...q),RX(Math.PI/2),RY(k%2*1.57)),.085,.085,.085,acende(rgb("#c9ced8")),a)}}
+    if(f.arma==="garrafa"){const g=m(mao,RX(1.35),T(0,.11,0));poe("cano",g,.12,.24,.12,mix("#2c8a52"),a);poe("cano",m(g,T(0,.18,0)),.05,.13,.05,mix("#2c8a52"),a);poe("cano",m(g,T(0,-.01,0)),.125,.09,.125,mix("#e9e2c8"),a)}
+    else if(f.arma==="ripa"){const g=m(mao,RX(1.5-murro*.7),T(0,.32,0));poe("caixa",g,.11,.8,.07,mix("#b07b45"),a);poe("caixa",m(g,T(0,.3,0)),.116,.05,.076,mix("#7d5730"),a)}
+    else for(let k=1;k<7;k++){const q=[mao[9]+Math.sin(t*9+k*.5)*k*.012+Math.sin(e.yaw)*murro*k*.08,mao[10]-k*.075*(1-murro*.75),mao[11]+Math.cos(e.yaw)*murro*k*.08];poe("anel",m(T(...q),RX(Math.PI/2),RY(k%2*1.57)),.12,.12,.12,acende(rgb("#c9ced8")),a)}}
   }
+  if(f.bumbo){const g=m(tr,T(0,.08,.36),RX(.35));poe("cano",g,.46,.34,.46,camisa,a);poe("cano",m(g,T(0,.18,0)),.47,.04,.47,mix("#f4f5f7"),a);poe("cano",m(g,T(0,-.18,0)),.48,.04,.48,outra,a)}
   /* aro da torcida no chão */
-  if(!f.caiu){poe("anel",T(wx,.022,wz),.72,1,.72,rgb(f.time?"#ff6a5c":"#55aaff"));}
+  if(!f.caiu&&!marcha){poe("anel",T(wx,.022,wz),.86,1,.86,rgb(f.time?"#ff6a5c":"#55aaff"));}
  }
  function transito(t){
   const R=atlas.R;
-  if(cena.tipo==="rua"||cena.tipo==="estacao"){const y=cena.tipo==="rua"?5.45:4.62,d=cena.tipo==="rua"?23:19.4,x=((t*7.5)%60)-30;
+  if(cena.tipo==="metro")return tremMetro(t,cena.est);
+  if(cena.tipo==="rua"){const y=5.45,d=23,x=((t*7.5)%60)-30;
    for(let v=0;v<4;v++){const vx=x+v*4.35;poe("caixa",T(vx,y+.85,-d),4.2,1.5,1.2,rgb("#cfd4dc"));poe("caixa",T(vx,y+1.05,-d+.62),3.9,.55,.04,rgb("#22324f"));poe("caixa",T(vx,y+.52,-d+.62),4.22,.16,.05,rgb("#2a5cab"));poe("caixa",T(vx,y+1.66,-d),4,.1,1,rgb("#8d949f"));
     for(let j=-2;j<=2;j++)poe("caixa",T(vx+j*.78,y+1.05,-d+.63),.09,.6,.05,rgb("#cfd4dc"));for(const o of [-1.4,1.4])poe("cano",m(T(vx+o,y+.12,-d+.45),RX(Math.PI/2)),.42,.2,.42,rgb("#23242a"))}}
-  if(cena.tipo!=="serra"&&cena.tipo!=="estadio"){const x=26-((t*4.2+9)%52),d=cena.tipo==="rua"?15.9:16.4;if(cena.tipo==="rua"){
+  if(cena.tipo==="rua"){const x=26-((t*4.2+9)%52),d=15.9;
     poe("caixa",T(x,1.25,-d),5.2,1.7,1.5,rgb("#eceef1"));poe("caixa",T(x,.85,-d+.77),5.22,.85,.04,rgb("#c8332e"));poe("caixa",T(x,1.65,-d+.77),4.7,.62,.04,rgb("#2b3a55"));for(let j=-3;j<=3;j++)poe("caixa",T(x+j*.67,1.65,-d+.79),.07,.66,.04,rgb("#eceef1"));
-    poe("caixa",T(x-2.3,2.0,-d+.8),.5,.16,.04,acende(rgb("#ffb02e")));poe("caixa",T(x,2.16,-d),4.6,.14,1.3,rgb("#c9ccd2"));for(const o of [-1.75,1.6])poe("cano",m(T(x+o,.42,-d+.72),RX(Math.PI/2)),.82,.24,.82,rgb("#17171b"))}}
+    poe("caixa",T(x-2.3,2.0,-d+.8),.5,.16,.04,acende(rgb("#ffb02e")));poe("caixa",T(x,2.16,-d),4.6,.14,1.3,rgb("#c9ccd2"));for(const o of [-1.75,1.6])poe("cano",m(T(x+o,.42,-d+.72),RX(Math.PI/2)),.82,.24,.82,rgb("#17171b"))}
  }
  function viatura(k,t){
   const d=17-7.2*(1-(1-k)*(1-k)),x=1.15,pisca=Math.floor(t*5)%2;
@@ -794,7 +842,135 @@ const Luta3D=(()=>{
   poe("caixa",m(M,T(.1,.645,.66)),.6,.14,.01,rgb("#2a4aa8"));
  }
 
+
+ /* ---------- estação de metrô de São Paulo: plataforma, via dos dois lados, trem, faixa amarela e placas ---------- */
+ function estacaoDe(local){
+  const nome=local.replace(/^Estação /,""),id=REDE[nome]?.l[0],l=LINHAS.find(x=>x.id===id)||LINHAS[0],num=+l.id.slice(1);
+  return{nome,linha:`Linha ${num}-${l.n}`,cor:l.cor,num,metro:num<=5||num===15,lados:(REDE[nome]?.v||[]).slice(0,2)};
+ }
+ function pintaMetro(reg,ret,txt,ruido,est){
+  const tinta2=clara(est.cor)?"#15171b":"#fff";
+  /* piso de granito */
+  reg("piso",384,384,(w,h)=>{ret(0,0,w,h,"#b9bbbd");ruido(w,h,4200,["#cfd1d3","#9fa1a5","#86888d","#d9d6cf"],4);for(let i=0;i<=4;i++){ret(i*96-1,0,3,h,"#8b8d92");ret(0,i*96-1,w,3,"#8b8d92")}});
+  /* parede de azulejos com a faixa da linha */
+  reg("azulejo",512,256,(w,h)=>{ret(0,0,w,h,"#e9e7e0");for(let x=0;x<w;x+=32)ret(x,0,2,h,"#c3c1ba");for(let y=0;y<h;y+=32)ret(0,y,w,2,"#c3c1ba");ret(0,64,w,44,est.cor);ret(0,112,w,6,"#2a2d35");ret(0,h-46,w,46,"#6e7178")});
+  /* placa da estação */
+  reg("nome",1024,176,(w,h)=>{ret(0,0,w,h,"#14161c");ret(0,h-26,w,26,est.cor);ret(26,30,96,96,est.cor);txt(String(est.num),74,80,70,tinta2);txt(est.nome.toUpperCase(),(w+130)/2,62,76,"#fff",w-190);txt(`${est.metro?"METRÔ":"TREM METROPOLITANO"} · ${est.linha.toUpperCase()}`,(w+130)/2,124,30,"#b9c0cc",w-190)});
+  reg("saida",512,128,(w,h)=>{ret(0,0,w,h,"#14161c");ret(12,20,88,88,"#f2c230");txt("↑",56,66,72,"#14161c");txt("SAÍDA",310,48,52,"#fff");txt(est.lados.length?`Sentido ${est.lados[0]}`:"Acesso à rua",310,98,30,"#b9c0cc",390)});
+  /* mapa da linha */
+  reg("mapa",512,256,(w,h)=>{ret(0,0,w,h,"#f4f3ee");txt("MAPA DA REDE",w/2,26,28,"#15171b");LINHAS.slice(0,7).forEach((l,i)=>{const y=54+i*28;ret(30,y,w-60,9,l.cor);for(let k=0;k<9;k++){ret(30+k*55,y-3,15,15,"#fff");ret(34+k*55,y+1,7,7,"#333")}})});
+ }
+ function montaMetro(F,est){
+  const{P,quad,caixa,cil,chapa,luz,r}=F;
+  chapa(-30,30,-8,40,-1.5,"branco","#2b2a2e");
+  /* plataforma */
+  for(let d=-4;d<18;d+=2.6)for(let x=-4.2;x<4.1;x+=2.8)chapa(x,x+2.8,d,d+2.6,0,"piso","#fff");
+  for(const lado of [-1,1]){const X=a=>lado*a,faixa=(a,b,y,cor)=>chapa(Math.min(X(a),X(b)),Math.max(X(a),X(b)),-4,17,y,"branco",cor);
+   faixa(3.55,3.95,.008,"#f2c230");faixa(3.95,4.2,.008,"#e9e7e0");
+   for(let d=-4;d<17;d+=.42)for(const a of [3.64,3.82])cil(X(a),.008,d,.055,.045,.022,"#d9a514",6);
+   /* parede da borda, dormentes e trilhos */
+   quad(P(X(4.2),0,-4),P(X(4.2),0,18),P(X(4.2),-1.3,18),P(X(4.2),-1.3,-4),"branco","#55565c");
+   for(let d=-4;d<19;d+=.7)caixa(X(5.6),-1.38,d,2.1,.08,.26,"#4a3b30");
+   for(const a of [4.95,6.25])caixa(X(a),-1.3,7,.1,.14,24,"#a7adb8");
+   caixa(X(6.95),-1.3,7,.16,.3,24,"#d9a514");
+   /* parede do outro lado da via */
+   for(let d=-4;d<17;d+=7)quad(P(X(7.5),4,lado<0?d:d+7),P(X(7.5),4,lado<0?d+7:d),P(X(7.5),-1.3,lado<0?d+7:d),P(X(7.5),-1.3,lado<0?d:d+7),"azulejo","#fff");
+   for(const d of [3.4,10.4]){const a=lado<0?d-1.9:d+1.9,b=lado<0?d+1.9:d-1.9;quad(P(X(7.44),2.55,a),P(X(7.44),2.55,b),P(X(7.44),1.9,b),P(X(7.44),1.9,a),"nome","#fff")}
+   /* colunas na beira da plataforma */
+   for(const d of [1.2,6.4,11.6]){cil(X(4.02),0,d,.16,.16,3.6,"#cfd2d8",12);cil(X(4.02),.9,d,.175,.175,.42,est.cor,12)}
+   /* bancos e lixeiras */
+   for(const d of [8.6]){caixa(X(3.3),.34,d,.42,.08,1.5,"#3a5f9e");caixa(X(3.5),.34,d,.08,.55,1.5,"#3a5f9e");for(const k of [-.6,.6])caixa(X(3.3),0,d+k,.3,.34,.08,"#7d828c")}
+   cil(X(3.35),0,13,.22,.24,.7,"#2a7a4c",12)}
+  /* fundo: parede, mapa, escada fixa e escada rolante */
+  chapa(-4.2,4.2,13.6,18,.01,"piso","#cfcfd6");
+  quad(P(-7.5,4.6,18.2),P(7.5,4.6,18.2),P(7.5,0,18.2),P(-7.5,0,18.2),"azulejo","#fff");
+  /* laje da estacao acima da parede, com vigas e luz */
+  quad(P(-7.5,11,18.3),P(7.5,11,18.3),P(7.5,4.6,18.3),P(-7.5,4.6,18.3),"branco","#8c8a86");
+  caixa(0,4.6,18,15,.3,.4,"#5f5d5a");for(const x of [-6,-3,0,3,6])caixa(x,4.9,18.1,.35,3,.25,"#6f6d69");
+  for(const x of [-4.5,-1.5,1.5,4.5])caixa(x,5.7,17.9,1.6,.12,.12,luz("#f4f8ff"));
+  quad(P(-3.3,4.35,17.9),P(3.3,4.35,17.9),P(3.3,3.2,17.9),P(-3.3,3.2,17.9),"nome","#fff");
+  quad(P(-.95,2.5,18.1),P(.95,2.5,18.1),P(.95,1.1,18.1),P(-.95,1.1,18.1),"mapa","#fff");
+  for(const[x,cor] of [[-2.7,"#9a9ca2"],[2.7,"#55585f"]]){for(let i=0;i<9;i++)caixa(x,i*.2,15.2+i*.3,1.7,.2,.3,i%2?cor:"#b9bbc0");for(const o of [-.95,.95])for(let i=0;i<9;i++)caixa(x+o,i*.2,15.2+i*.3,.12,.8,.3,"#2a2d35")}
+  /* catraca de placas penduradas e luminárias */
+  quad(P(-2.9,4.05,13.2),P(-.3,4.05,13.2),P(-.3,3.4,13.2),P(-2.9,3.4,13.2),"saida","#fff");for(const x of [-2.6,-.6])cil(x,4.05,13.2,.025,.025,1.6,"#555",6);
+  quad(P(.5,4.05,13.2),P(3.1,4.05,13.2),P(3.1,3.4,13.2),P(.5,3.4,13.2),"saida","#fff");for(const x of [.8,2.8])cil(x,4.05,13.2,.025,.025,1.6,"#555",6);
+  for(let d=0;d<=12;d+=4)for(const x of [-4.02,4.02])caixa(x,3.6,d,.34,.08,1.7,luz("#f4f8ff"));
+  for(let i=0;i<60;i++){const x=r(-3.4,3.4),d=r(-1,13);chapa(x,x+r(.03,.1),d,d+r(.02,.06),.012,"branco",["#e9e4d4","#7b7d83","#c9c9d2","#9a6a3a"][i%4])}
+ }
+ /* os trens: um parado de portas abertas, outro que chega, para e segue */
+ function tremMetro(t,est){
+  const carro=(x,d,aberto,cor)=>{const lado=x>0?-1:1,f=x+lado*1.02;
+   poe("caixa",T(x,.45,-d),2,2.15,5.7,rgb("#d9dde3"));poe("caixa",T(x,2.64,-d),1.8,.22,5.5,rgb("#9aa1ad"));poe("caixa",T(f,.82,-d),.04,.22,5.72,rgb(cor));
+   for(const k of [-1.55,1.55]){poe("caixa",T(f,1.62,-d+k),.05,1.55,1.05,rgb(aberto?"#14161c":"#8d949f"));for(const o of aberto?[-.62,.62]:[-.02,.02])poe("caixa",T(f+lado*.02,1.62,-d+k+o),.05,1.55,.2,rgb("#b9bfc9"))}
+   for(const k of [-2.45,-.4,.4,2.45])poe("caixa",T(f,1.85,-d+k),.05,.72,.62,rgb("#22324f"))};
+  for(let v=0;v<3;v++)carro(-5.55,1.2+v*5.9,true,est.cor);
+  const c=calmo?7:t%14,desl=c<4?(1-c/4)**2*30:c<9?0:-(((c-9)/5)**2)*40;
+  for(let v=0;v<3;v++)carro(5.55,2+v*5.9+desl,c>=4.6&&c<8.6,est.cor);
+ }
+
+ /* ---------- cortejo: a torcida caminhando com a faixa, as bandeiras, o bandeirão e a bateria ---------- */
+ let turma=null,pano=null;
+ function montaTurma(o){
+  const l=[],n=o.n,col=7,add=(x,z,extra)=>l.push(Object.assign({x,z,z0:z,time:1,cor:o.cor,v:visual(o.nome+"c"+l.length),alvo:null,caiu:0,dor:0,soco:0},extra));
+  const temFaixa=o.leva.faixa>0;
+  for(let i=0;i<n;i++){const fila=Math.floor(i/col),x=-.8+1.6*(i%col)/(col-1)+(fila%2?.07:-.05),z=.13+fila*.115;
+   add(x,z,{segura:fila===0&&temFaixa&&(i===0||i===col-1||i===3),bumbo:fila===1&&i%2===1,festa:fila>1&&i%3===0})}
+  for(let i=0;i<Math.min(6,o.leva.bandeira);i++){const f=l[Math.min(l.length-1,col*(1+Math.floor(i/2))+(i%2?col-1:0))];if(f){f.mastro=true;f.festa=false;f.bumbo=false}}
+  if(o.escolta)for(const x of [-1.02,1.02])for(const z of [.16,.5])add(x,z,{cor:"#5b6478",v:{pele:PELES[2],cabelo:"#17120f",bone:true,barba:false,careca:false}});
+  return l;
+ }
+ /* panos: malha refeita a cada quadro, com a textura do atlas */
+ function ondula(v,reg,cols,linhas,ponto){
+  const R=atlas.R[reg]||atlas.R.branco,vert=(p,n,u,w)=>v.push(p[0],p[1],p[2],n[0],n[1],n[2],R[0]+(R[2]-R[0])*u,R[1]+(R[3]-R[1])*w,1,1,1);
+  for(let i=0;i<cols;i++)for(let j=0;j<linhas;j++){const u0=i/cols,u1=(i+1)/cols,w0=j/linhas,w1=(j+1)/linhas,a=ponto(u0,w0),b=ponto(u1,w0),c=ponto(u1,w1),d=ponto(u0,w1),n=v3.norm(v3.cruz(v3.sub(d,b),v3.sub(c,a)));
+   vert(a,n,u0,w0);vert(b,n,u1,w0);vert(c,n,u1,w1);vert(a,n,u0,w0);vert(c,n,u1,w1);vert(d,n,u0,w1)}
+ }
+ function cortejo(g,o,t){
+  if(!liga())return false;
+  const local=o.local||"Caminhada",chave=local+"|"+o.cor+"|"+o.nome;
+  if(!cena||cena.chave!==chave){montaCena(local,o.cor,o.cor,o);cena.chave=chave}
+  const assina=[o.n,o.leva.faixa,o.leva.bandeira,o.leva.bandeirao,o.escolta,o.trecho].join();
+  if(!turma||turma.a!==assina||t===0)turma={a:assina,l:montaTurma(o),t:0};
+  const dt=Math.max(0,Math.min(.1,t-turma.t));turma.t=t;
+  const C=cena.clima,chega=calmo?0:Math.max(0,.3-t*.045);
+  for(const x of Object.values(malhas))x.qt=0;
+  const panos=[],quica=calmo?0:1;
+  turma.l.forEach(f=>{f.z=f.z0+chega;boneco(f,t,dt,false,f.festa,true)});
+  const d0=(.13+chega)*EZ;
+  if(o.leva.faixa>0)ondula(panos,"faixa",18,1,(u,w)=>[-3+6*u,1.02-w*.78+Math.sin(t*6+u*9)*.035*quica,-(d0-.62)+Math.sin(t*4+u*11)*.08*quica]);
+  if(o.leva.faixa>1)ondula(panos,"faixa",14,1,(u,w)=>[-2.4+4.8*u,3.1-w*.62+Math.sin(t*5+u*7)*.05*quica,-(d0+5.6)]);
+  turma.l.filter(f=>f.mastro).forEach((f,k)=>{const x=f.x*EX+.34,z=-f.z*EZ+.1,lado=k%2?1:-1;
+   poe("cano",T(x,2.3,z),.07,2.5,.07,rgb("#e2e4e9"));
+   ondula(panos,"bandeira",9,4,(u,w)=>{const s=lado>0?u:1-u;return[x+lado*s*1.55,3.55-w*1-s*.12+Math.sin(t*7+s*5+k)*.09*s*quica,z+Math.sin(t*6+s*6+k*2)*.28*s*quica]})});
+  for(let k=0;k<Math.min(2,o.leva.bandeirao);k++){const d1=(.13+chega)*EZ+1.9+k*3.2;
+   ondula(panos,"bandeirao",12,8,(u,w)=>[-2.7+5.4*u,3.5-w*1.35+Math.sin(t*3.4+u*7+w*4+k)*.16*quica,-(d1+3*(1-w))])}
+  const olho=[0,5.2,4.2],mira=[0,1.2,-4],VP=m4mul(persp(46*Math.PI/180,400/260,.5,120),olha(olho,mira));
+  const W=800,H=520;quadro3d(VP,olho,C,W,H,panos);
+  const fundo=g.createLinearGradient(0,0,0,130);fundo.addColorStop(0,C.ceu[0]);fundo.addColorStop(.6,C.ceu[1]);fundo.addColorStop(1,C.ceu[2]);g.fillStyle=fundo;g.fillRect(0,0,400,260);
+  g.drawImage(tela,0,tela.height-H,W,H,0,0,400,260);
+  if(o.fumaca){const a=rgb(o.cor).map(x=>Math.round(x*255));for(let i=0;i<26;i++){const k=calmo?((i*7)%10)/10:(t*.22+i*.137)%1,x=(i%2?70:330)+Math.sin(i*2.3)*75+Math.sin(t+i)*9,y=185-k*150;g.fillStyle=`rgba(${a[0]},${a[1]},${a[2]},${.3*(1-k)})`;g.beginPath();g.arc(x,y,9+k*30,0,7);g.fill()}}
+  if(!calmo){const cores=[o.cor,"#ffffff","#ffcc29"];for(let i=0;i<46;i++){const x=(i*89+t*(12+i%7))%400,y=(i*47+t*(34+i%23))%260;g.fillStyle=cores[i%3];g.save();g.translate(x,y);g.rotate(t*3+i);g.fillRect(-2,-1,4,2.400);g.restore()}}
+  return true;
+ }
+
  /* ---------- quadro ---------- */
+ function quadro3d(VP,olho,C,W,H,panos){
+  const dir=v3.norm(C.dir),centro=[0,0,-7],LUZ=m4mul(orto(13,1,60),olha([centro[0]+dir[0]*28,dir[1]*28,centro[2]+dir[2]*28],centro));
+  gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
+  for(const o of Object.values(malhas))if(o.qt){gl.bindBuffer(gl.ARRAY_BUFFER,o.ibuf);gl.bufferSubData(gl.ARRAY_BUFFER,0,o.inst,0,o.qt*16)}
+  if(panos&&panos.length){if(!pano)pano=monte(new Float32Array(panos),false);else{gl.bindBuffer(gl.ARRAY_BUFFER,pano.buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(panos),gl.DYNAMIC_DRAW)}pano.n=panos.length/11}
+  const solto=()=>{gl.vertexAttrib3f(4,1,0,0);gl.vertexAttrib3f(5,0,1,0);gl.vertexAttrib3f(6,0,0,1);gl.vertexAttrib3f(7,0,0,0);gl.vertexAttrib4f(8,1,1,1,1)};
+  const fixos=()=>{solto();gl.bindVertexArray(cena.malha.vao);gl.drawArrays(gl.TRIANGLES,0,cena.malha.n);if(panos&&panos.length){gl.bindVertexArray(pano.vao);gl.drawArrays(gl.TRIANGLES,0,pano.n)}};
+  const moveis=semAro=>{for(const[nome,o]of Object.entries(malhas))if(o.qt&&!(semAro&&nome==="anel")){gl.bindVertexArray(o.vao);gl.drawArraysInstanced(gl.TRIANGLES,0,o.n,o.qt)}gl.bindVertexArray(null)};
+  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,null);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,fbSombra);gl.viewport(0,0,1536,1536);gl.clear(gl.DEPTH_BUFFER_BIT);gl.useProgram(progS);gl.uniformMatrix4fv(US.uVP,false,LUZ);gl.uniformMatrix4fv(US.uLuz,false,LUZ);fixos();moveis(true);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,W,H);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.useProgram(prog);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,texSombra);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,atlas.tex);
+  gl.uniform1i(U.uT,0);gl.uniform1i(U.uSombra,1);gl.uniformMatrix4fv(U.uVP,false,VP);gl.uniformMatrix4fv(U.uLuz,false,LUZ);gl.uniform3fv(U.uDir,dir);gl.uniform3fv(U.uSol,C.sol);gl.uniform3fv(U.uCeu,C.amb);gl.uniform3fv(U.uChao,C.chao);gl.uniform3fv(U.uNevoa,rgb(C.nevoa));gl.uniform3fv(U.uCam,olho);gl.uniform2fv(U.uFog,C.fog);
+  gl.uniform1f(U.uG,0);gl.uniform1f(U.uToon,0);fixos();
+  gl.uniform1f(U.uToon,1);solto();moveis(false);
+  gl.enable(gl.CULL_FACE);gl.cullFace(gl.FRONT);gl.uniform1f(U.uToon,2);gl.uniform1f(U.uG,.024);solto();moveis(true);gl.disable(gl.CULL_FACE);gl.uniform1f(U.uG,0);
+ }
  function desenha(g,L,relogio){
   if(!liga())return false;
   const local=L.local||"Rua",corA=L.times[0][0]?.cor||"#3b82f6",corB=L.times[1][0]?.cor||"#ef4444";
@@ -813,27 +989,15 @@ const Luta3D=(()=>{
   const abre=calmo?0:Math.max(0,1-relogio/1.6)**2,tx=(Math.random()-.5)*cam.tremor,ty=(Math.random()-.5)*cam.tremor;
   const olho=[tx+abre*1.6,7.5+abre*2.2+ty,4.8-cam.z+abre*2],mira=[tx,olho[1]-10*.41-abre*.6,olho[2]-10];
   const VP=m4mul(persp(61*Math.PI/180,LW/LH,.5,120),olha(olho,mira));
-  const dir=v3.norm(C.dir),centro=[0,0,-7],LUZ=m4mul(orto(13,1,60),olha([centro[0]+dir[0]*28,dir[1]*28,centro[2]+dir[2]*28],centro));
-  gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
-  for(const o of Object.values(malhas))if(o.qt){gl.bindBuffer(gl.ARRAY_BUFFER,o.ibuf);gl.bufferSubData(gl.ARRAY_BUFFER,0,o.inst,0,o.qt*16)}
-  const tudo=()=>{gl.vertexAttrib3f(4,1,0,0);gl.vertexAttrib3f(5,0,1,0);gl.vertexAttrib3f(6,0,0,1);gl.vertexAttrib3f(7,0,0,0);gl.vertexAttrib4f(8,1,1,1,1);
-   gl.bindVertexArray(cena.malha.vao);gl.drawArrays(gl.TRIANGLES,0,cena.malha.n);
-   for(const[nome,o]of Object.entries(malhas))if(o.qt&&!(sombra&&nome==="anel")){gl.bindVertexArray(o.vao);gl.drawArraysInstanced(gl.TRIANGLES,0,o.n,o.qt)}gl.bindVertexArray(null)};
-  let sombra=true;
-  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,null);
-  gl.bindFramebuffer(gl.FRAMEBUFFER,fbSombra);gl.viewport(0,0,1536,1536);gl.clear(gl.DEPTH_BUFFER_BIT);gl.useProgram(progS);gl.uniformMatrix4fv(US.uVP,false,LUZ);gl.uniformMatrix4fv(US.uLuz,false,LUZ);tudo();
-  sombra=false;gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,tela.width,tela.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-  gl.useProgram(prog);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,texSombra);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,atlas.tex);
-  gl.uniform1i(U.uT,0);gl.uniform1i(U.uSombra,1);gl.uniformMatrix4fv(U.uVP,false,VP);gl.uniformMatrix4fv(U.uLuz,false,LUZ);gl.uniform3fv(U.uDir,dir);gl.uniform3fv(U.uSol,C.sol);gl.uniform3fv(U.uCeu,C.amb);gl.uniform3fv(U.uChao,C.chao);gl.uniform3fv(U.uNevoa,rgb(C.nevoa));gl.uniform3fv(U.uCam,olho);gl.uniform2fv(U.uFog,C.fog);tudo();
+  quadro3d(VP,olho,C,tela.width,tela.height);
   /* céu, imagem 3D e informações por cima */
   const tela2d=(x,y,d)=>{const z=-d,w=VP[3]*x+VP[7]*y+VP[11]*z+VP[15];return{X:((VP[0]*x+VP[4]*y+VP[8]*z+VP[12])/w*.5+.5)*LW,Y:(.5-(VP[1]*x+VP[5]*y+VP[9]*z+VP[13])/w*.5)*LH,s:12/w}};
   const ceu=g.createLinearGradient(0,0,0,LH*.24);ceu.addColorStop(0,C.ceu[0]);ceu.addColorStop(.6,C.ceu[1]);ceu.addColorStop(1,C.ceu[2]);g.fillStyle=ceu;g.fillRect(0,0,LW,LH);
   if(C.noite){g.fillStyle="#fff";for(let i=0;i<50;i++){g.globalAlpha=.25+(i%5)/9;g.fillRect((i*97)%LW,(i*53)%90,1,1)}g.globalAlpha=1}
-  else if(cena.tipo!=="estacao"){const s=g.createRadialGradient(312,52,2,312,52,48);s.addColorStop(0,"#fff3d0");s.addColorStop(.3,"#ffd58fcc");s.addColorStop(1,"#ffd58f00");g.fillStyle=s;g.fillRect(264,4,96,96)}
-  g.fillStyle=C.noite?"#3a4070":"#ffffff";for(let i=0;i<5;i++){const x=((i*131+relogio*(3+i%3))%(LW+140))-70,y=18+(i*29)%62;g.globalAlpha=.22;for(const[dx,dy,rr]of[[0,0,14],[16,-4,18],[34,1,12]]){g.beginPath();g.ellipse(x+dx,y+dy,rr*1.5,rr*.55,0,0,7);g.fill()}}g.globalAlpha=1;
+  else if(!C.fechado){const s=g.createRadialGradient(312,52,2,312,52,48);s.addColorStop(0,"#fff3d0");s.addColorStop(.3,"#ffd58fcc");s.addColorStop(1,"#ffd58f00");g.fillStyle=s;g.fillRect(264,4,96,96)}
+  g.fillStyle=C.noite?"#3a4070":"#ffffff";for(let i=0;i<(C.fechado?0:5);i++){const x=((i*131+relogio*(3+i%3))%(LW+140))-70,y=18+(i*29)%62;g.globalAlpha=.22;for(const[dx,dy,rr]of[[0,0,14],[16,-4,18],[34,1,12]]){g.beginPath();g.ellipse(x+dx,y+dy,rr*1.5,rr*.55,0,0,7);g.fill()}}g.globalAlpha=1;
   g.drawImage(tela,0,0,LW,LH);
-  if(C.garoa&&!calmo){g.strokeStyle="#e8eef655";g.lineWidth=.7;g.beginPath();for(let i=0;i<110;i++){const x=(i*73+relogio*40)%LW,y=(i*151+relogio*520)%LH;g.moveTo(x,y);g.lineTo(x-2,y+9)}g.stroke()}
-  for(const f of vivos){if(f.caiu||(f.hp>=f.max&&!f.lv))continue;const p=tela2d(f.x*EX,2.05*(f.e3d?.alt||1),f.z*EZ),w=18*p.s;
+    for(const f of vivos){if(f.caiu||(f.hp>=f.max&&!f.lv))continue;const p=tela2d(f.x*EX,1.98*(f.e3d?.alt||1),f.z*EZ),w=18*p.s;
    if(f.hp<f.max){g.fillStyle="#000b";g.fillRect(p.X-w/2-1,p.Y-1,w+2,4);g.fillStyle=f.time?"#ff5a4f":"#4aa3ff";g.fillRect(p.X-w/2,p.Y,w*Math.max(0,f.hp/f.max),2)}
    if(f.lv){const y=p.Y-(f.hp<f.max?4:0);g.font="700 8px Bahnschrift,Arial Narrow,sans-serif";g.textAlign="center";g.textBaseline="alphabetic";g.fillStyle="#131c3ecc";g.fillRect(p.X-9,y-10,18,9);g.fillStyle="#fff";g.fillText("Nv "+f.lv,p.X,y-3)}}
   for(const e of L.fx){const k=e.t/.45,golpe=e.tipo==="golpe",p=tela2d(e.x*EX,golpe?1.4:.15,e.z*EZ);g.globalAlpha=Math.max(0,1-k);
@@ -844,7 +1008,7 @@ const Luta3D=(()=>{
   const v=g.createRadialGradient(LW/2,LH*.55,LH*.3,LW/2,LH*.55,LH*.66);v.addColorStop(0,"#0000");v.addColorStop(1,"#0006");g.fillStyle=v;g.fillRect(0,0,LW,LH);
   return true;
  }
- return{desenha};
+ return{desenha,cortejo};
 })();
 
 /* modo Fundar: começar do zero com a própria torcida */
@@ -992,7 +1156,7 @@ function fundou(f){
 
 function proximaTemporada(){
  S.fund.temp++;S.fund.fimTemp=false;S.fund.cd={};
- Object.assign(S,{dia:1,ac:4,fim:false,ataques:[],faixa:S.faixa||null});
+ Object.assign(S,{dia:1,ac:4,fim:false,ataques:[]});
  S.crew.forEach(c=>delete c.v);novoCampeonato();
  passando=false;visto=null;S.bonde=S.emb=null;gerarViagens();news(`Temporada ${S.fund.temp} começou.`);save();tudo();
 }
@@ -1175,7 +1339,7 @@ function irDeTrem(para){
   const aperto=r.slice(1).find(n=>{const o=S.d[ESTACOES[n].d].o;return o>=0&&!amigo(o)});
   if(aperto&&diaDeTrilho()&&!semEmboscada()&&rnd(1,100)<=(olheiro()?8:20)){const t=S.d[ESTACOES[aperto].d].o;
    avisa(`${TNr(t)} emboscou o bonde na estação ${aperto}.`);
-   return briga({rival:t,local:`Estação ${aperto}`,enemy:Math.round(75+Math.min(S.riv[t].m,2500)/25+tempo()*.7)},v=>{if(v)S.bonde=para;else toast("O bonde voltou para casa.");save();tudo()})}
+   return briga({rival:t,emboscada:true,local:`Estação ${aperto}`,enemy:Math.round(75+Math.min(S.riv[t].m,2500)/25+tempo()*.7)},v=>{if(v)S.bonde=para;else toast("O bonde voltou para casa.");save();tudo()})}
   S.bonde=para;toast(`O bonde chegou em ${para}: ${r.length-1} parada(s).`)});
 }
 
@@ -1200,7 +1364,7 @@ function resolveEmboscada(e,passo){
  const alvos=passamRivais(n).filter(v=>e.t==null||v.t===e.t);
  if(!alvos.length||rnd(1,100)>(olheiro()?85:65)){S.mo=clamp(S.mo-2);avisa(`${e.t==null?"Ninguém":TNr(e.t)+" não"} passou pela estação ${n}. O bonde voltou.`);save();return passo()}
  const t=pick(alvos).t,d=S.d[ESTACOES[n].d];
- briga({rival:t,local:`Estação ${n}`,enemy:Math.round((75+Math.min(S.riv[t].m,2500)/25+tempo()*.7)*.8),ataque:venceu=>{
+ briga({rival:t,emboscada:true,jogo:{leva:nada(),eles:rivalLeva(t)},local:`Estação ${n}`,enemy:Math.round((75+Math.min(S.riv[t].m,2500)/25+tempo()*.7)*.8),ataque:venceu=>{
   S.h=clamp(S.h+8);if(!venceu)return;
   S.st.emboscadas=(S.st.emboscadas||0)+1;S.riv[t].m=Math.max(40,S.riv[t].m-25);S.r=clamp(S.r+2);
   perde(d,t,15);ganha(d,S.eu,10);
@@ -1253,6 +1417,295 @@ function desenhaBonde(px){
   const s=el("g",{transform:"translate(-8 -8) scale(.667)",fill:"none",stroke:tinta(cor),"stroke-width":2.4,"stroke-linecap":"round"},g);s.innerHTML=ICO[icone]};
  marca(ondeBonde(),COR(S.eu),"trem",0);
  if(S.emb)marca(S.emb.est,"#ff6b5e","swords",20);
+}
+
+/* material da torcida (faixa, bandeira e bandeirão), confecção, troféus de guerra e a rede social */
+const MAT={
+ faixa:{n:"Faixa",art:"a faixa",preco:350,pequena:120,dias:2,festa:8,risco:6,max:4},
+ bandeira:{n:"Bandeira",art:"a bandeira",preco:150,pequena:60,dias:1,festa:5,risco:3,max:6},
+ bandeirao:{n:"Bandeirão",art:"o bandeirão",preco:900,pequena:300,dias:5,festa:14,risco:9,max:2}};
+const TIPOS=Object.keys(MAT);
+const matInicial=()=>({mat:{faixa:1,bandeira:1,bandeirao:1},conf:[],trofeus:[],perdas:[],feed:[],leva:{faixa:1,bandeira:1,bandeirao:0},rvSem:{},odio:{},raiva:0});
+const faixaHTML=(i=S.eu)=>`<div class="pano" style="background:${COR(i)};color:${tinta(COR(i))}">${TN(i)}</div>`;
+
+/* ---------- ícones ---------- */
+function iconeMat(t,cor,s=34){
+ const d=t==="camisa"?`<path d="M12 4l-9 5 3 7 4-1v17h20V15l4 1 3-7-9-5c-1 3-4 5-8 5s-7-2-8-5z" fill="${cor}"/>`
+  :t==="faixa"?`<path d="M2 11h36v14H2z" fill="${cor}"/><path d="M8 18h24" stroke="${tinta(cor)}" stroke-width="3"/><path d="M2 8v20M38 8v20" stroke="#c9ced8"/>`
+  :t==="bandeira"?`<path d="M8 4v32" stroke="#c9ced8"/><path d="M9 5c8-3 14 5 27 1v17c-13 4-19-4-27-1z" fill="${cor}"/>`
+  :`<path d="M3 6c11 4 23-4 34 0v26c-11-4-23 4-34 0z" fill="${cor}"/><path d="M3 15c11 4 23-4 34 0M3 24c11 4 23-4 34 0" stroke="${tinta(cor)}" stroke-width="3" fill="none"/>`;
+ return`<svg width="${s}" height="${s}" viewBox="0 0 40 40" aria-hidden="true" stroke="#000a" stroke-width="1.6" stroke-linejoin="round" style="flex:none">${d}</svg>`;
+}
+const nomeItem=p=>p.t==="camisa"?`camisa${p.dono?` do ${p.dono}`:""}`:MAT[p.t].n.toLowerCase();
+
+/* ---------- confecção ---------- */
+const precoMat=t=>preco(MAT[t].preco,MAT[t].pequena);
+const fazendo=t=>S.conf.filter(c=>c.t===t).length;
+function confeccionar(t){
+ const p=precoMat(t);if(S.fim||S.cx<p||S.mat[t]+fazendo(t)>=MAT[t].max)return;
+ S.cx-=p;S.conf.push({t,d:MAT[t].dias});SOM.acao();avisa(`${MAT[t].n} em confecção: fica pronta em ${MAT[t].dias} dia(s).`);save();tudo();
+}
+/* toda noite: o que está na costura anda um dia e os rivais refazem o que perderam */
+function diaMaterial(){
+ S.conf=S.conf.filter(c=>{if(--c.d>0)return true;S.mat[c.t]++;avisa(`${MAT[c.t].n} nova pronta na sede.`);return false});
+ for(const t in S.rvSem)for(const k in S.rvSem[t])if(--S.rvSem[t][k]<=0)delete S.rvSem[t][k];
+ if(S.raiva&&rnd(1,100)<=20)S.raiva--;
+}
+
+/* ---------- o que vai para o jogo ---------- */
+const nada=()=>({faixa:0,bandeira:0,bandeirao:0});
+const levaPadrao=()=>Object.fromEntries(TIPOS.map(t=>[t,Math.min(S.leva[t]||0,S.mat[t])]));
+const temItens=l=>!!l&&TIPOS.some(t=>l[t]>0);
+const riscoMat=l=>TIPOS.reduce((a,t)=>a+MAT[t].risco*(l[t]||0),0);
+const festaMat=l=>Math.min(30,TIPOS.reduce((a,t)=>a+MAT[t].festa*(l[t]||0),0));
+const listaItens=l=>TIPOS.filter(t=>l[t]>0).map(t=>`${l[t]>1?l[t]+"× ":""}${MAT[t].n.toLowerCase()}`).join(", ")||"nenhum material";
+const nivelPerigo=p=>p<=12?["Baixo","good"]:p<=28?["Médio","acc"]:p<=45?["Alto","bad"]:["Muito alto","bad"];
+const perigoHTML=p=>{const[n,c]=nivelPerigo(p);return`Perigo: <b style="color:var(--${c})">${n}</b>`};
+/* caixa de escolha; muda(leva) é chamada a cada toque */
+function seletorMat(E,leva,muda){
+ const des=()=>{E.innerHTML="";TIPOS.forEach(t=>{const d=document.createElement("div");d.className="matl";
+   d.innerHTML=`${iconeMat(t,COR(S.eu))}<div class="grow"><b>${MAT[t].n}</b><small>tem ${S.mat[t]} · festa +${MAT[t].festa} · perigo +${MAT[t].risco}</small></div>`;
+   const b=(txt,n,off,rotulo)=>botao(d,txt,"",()=>{leva[t]=n;des()},off,"passo").setAttribute("aria-label",rotulo);
+   b("−",leva[t]-1,leva[t]<=0,`Levar menos ${MAT[t].n}`);d.insertAdjacentHTML("beforeend",`<strong>${leva[t]}</strong>`);b("+",leva[t]+1,leva[t]>=S.mat[t],`Levar mais ${MAT[t].n}`);
+   E.append(d)});muda&&muda(leva)};
+ des();
+}
+
+/* ---------- perder e tomar ---------- */
+const comRival=rv=>S.perdas.some(p=>p.por===rv&&p.t!=="camisa");
+/* o rival só leva material em dia de jogo, e não o que acabou de perder */
+function rivalLeva(rv){
+ const l=nada();if(rv==null)return l;const sem=S.rvSem[rv]||{};
+ if(!sem.faixa&&rnd(1,100)<=40)l.faixa=1;
+ if(!sem.bandeira&&rnd(1,100)<=40)l.bandeira=1;
+ return l;
+}
+function curtidas(){return Math.round(120+S.r*9+rnd(0,400))}
+function publica(p){S.feed.unshift({...p,dia:S.dia,likes:curtidas()});S.feed.length=Math.min(S.feed.length,12)}
+/* derrota com material na rua: eles levam uma faixa ou uma bandeira */
+function tomaMaterial(rv,onde,leva){
+ const op=["faixa","bandeira"].filter(t=>leva[t]>0&&S.mat[t]>0);if(!op.length)return null;
+ const t=pick(op),p={t,por:rv,onde,dia:S.dia};leva[t]--;S.mat[t]--;S.perdas.push(p);
+ S.r=clamp(S.r-(t==="faixa"?10:6));S.mo=clamp(S.mo-(t==="faixa"?8:5));
+ publica({de:rv,vitima:S.eu,t,onde});news(`${TNr(rv)} levou ${MAT[t].art} de vocês em ${onde}.`);return p;
+}
+/* derrota em emboscada: alguém do bonde pode voltar sem a camisa */
+function tomaCamisa(rv,onde,dono){
+ const p={t:"camisa",por:rv,onde,dono,dia:S.dia};S.perdas.push(p);S.r=clamp(S.r-4);S.mo=clamp(S.mo-4);
+ publica({de:rv,vitima:S.eu,t:"camisa",onde,dono});news(`${TNr(rv)} ficou com a camisa do ${dono}.`);return p;
+}
+/* quem sai correndo com material na mão pode deixar alguma coisa para trás */
+function correria(rv,onde,leva){const p=temItens(leva)&&rnd(1,100)<=35?tomaMaterial(rv,onde,leva):null;if(p)toast(`Na correria, levaram ${nomeItem(p)} de vocês.`);return p}
+/* vitória contra quem está com algo seu: volta um item por vez, o mais importante primeiro */
+function recupera(rv){
+ const k=["faixa","bandeira","camisa"].map(t=>S.perdas.findIndex(p=>p.por===rv&&p.t===t)).find(i=>i>=0);if(k===undefined)return null;
+ const p=S.perdas.splice(k,1)[0];
+ if(p.t!=="camisa"){S.mat[p.t]++;S.st.faixas=(S.st.faixas||0)+1}
+ S.r=clamp(S.r+(p.t==="faixa"?12:p.t==="bandeira"?8:5));S.mo=clamp(S.mo+6);SOM.bom();news(`Voltou para casa: ${nomeItem(p)}, das mãos de ${TNr(rv)}.`);return p;
+}
+/* vitória: o que o rival trouxe vira troféu de guerra */
+function captura(rv,eles,onde,emboscada){
+ const novos=[],junta=t=>{const p={t,de:rv,onde,dia:S.dia,postado:false};S.trofeus.unshift(p);novos.push(p);S.st.trofeus=(S.st.trofeus||0)+1};
+ const op=["faixa","bandeira"].filter(t=>eles[t]>0);
+ if(op.length){const t=pick(op);junta(t);eles[t]=0;(S.rvSem[rv]=S.rvSem[rv]||{})[t]=12}
+ if(emboscada&&rnd(1,100)<=30)junta("camisa");
+ return novos;
+}
+
+/* ---------- a foto ---------- */
+function gente2D(x,y,cor,i,s=1){
+ const v=visual("foto"+i);
+ return`<g transform="translate(${x} ${y}) scale(${s})" stroke="#000b" stroke-width="2" stroke-linejoin="round"><path d="M-20 62c0-24 8-38 20-38s20 14 20 38z" fill="${cor}"/><circle cy="10" r="16" fill="${v.pele}"/>${v.bone?`<path d="M-17 7c0-22 34-22 34 0z" fill="${cor}"/><path d="M-18 7h36" stroke-width="4"/>`:v.careca?"":`<path d="M-16 9c-2-24 34-24 32 0-4-9-10-9-16-9s-12 0-16 9z" fill="${v.cabelo}"/>`}${v.barba?`<path d="M-13 15c1 16 25 16 26 0-5 6-8 3-13 3s-8 3-13-3z" fill="${v.cabelo}"/>`:""}<g stroke="none" fill="#111"><circle cx="-5.5" cy="11" r="2.4"/><circle cx="5.5" cy="11" r="2.4"/></g></g>`;
+}
+/* p = {de: quem posa, vitima: dono do item, t: faixa|bandeira|camisa}. O item sai de cabeça para baixo */
+function fotoSVG(p){
+ const c=COR(p.de),cv=COR(p.vitima),tv=tinta(cv),nome=esc(TNr(p.vitima).toUpperCase()),sg=esc(TS(p.vitima));
+ const fonte='font-family="Bahnschrift,Arial Narrow,sans-serif" font-weight="800" text-anchor="middle"';
+ let item;
+ if(p.t==="faixa")item=`<g transform="rotate(180 160 148)" stroke="#fff" stroke-width="3"><rect x="34" y="124" width="252" height="48" fill="${cv}"/><text x="160" y="156" ${fonte} font-size="22" fill="${tv}" stroke="none" textLength="${Math.min(232,nome.length*12)}" lengthAdjust="spacingAndGlyphs">${nome}</text></g>`;
+ else if(p.t==="bandeira")item=`<g stroke="#c9ced8" stroke-width="4"><path d="M88 106v78M232 106v78"/></g><g transform="rotate(180 160 145)" stroke="#000b" stroke-width="2"><rect x="88" y="106" width="144" height="78" fill="${cv}"/><path d="M88 135h144" stroke="${tv}" stroke-width="10"/><text x="160" y="172" ${fonte} font-size="30" fill="${tv}" stroke="none">${sg}</text><path d="M160 108l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="${tv}"/></g>`;
+ else item=`<g transform="rotate(180 160 148)"><path d="M130 106l-34 18 11 26 15-5v55h76v-55l15 5 11-26-34-18c-4 11-15 18-30 18s-26-7-30-18z" fill="${cv}" stroke="#000b" stroke-width="3"/><text x="160" y="170" ${fonte} font-size="28" fill="${tv}">${sg}</text></g>`;
+ const maos=p.t==="faixa"?[36,284]:p.t==="bandeira"?[88,232]:[108,212],pele=i=>visual("foto"+i).pele;
+ return`<svg class="foto" viewBox="0 0 320 214" role="img" aria-label="Foto: ${esc(TNr(p.de))} com ${p.t==="camisa"?"a camisa":MAT[p.t].art} de ${esc(TNr(p.vitima))} de cabeça para baixo"><rect width="320" height="214" fill="#c9bfae"/><g stroke="#0002">${[20,46,72,98,124,150].map(y=>`<path d="M0 ${y}h320"/>`).join("")}</g><rect y="168" width="320" height="46" fill="#55565c"/><g opacity=".85" fill="${c}"><ellipse cx="54" cy="44" rx="40" ry="22"/><ellipse cx="268" cy="36" rx="34" ry="18"/></g><text x="160" y="34" ${fonte} font-size="26" fill="#15161c" opacity=".8">${esc(TS(p.de))}</text>${[46,103,160,217,274].map((x,i)=>gente2D(x,58+(i%2)*9,c,i)).join("")}${item}${maos.map((x,i)=>`<circle cx="${x}" cy="${p.t==="faixa"?126:p.t==="bandeira"?148:146}" r="8" fill="${pele(i)}" stroke="#000b" stroke-width="2"/>`).join("")}</svg>`;
+}
+const legendaPost=p=>p.de===S.eu?`${p.t==="camisa"?"A camisa":MAT[p.t].n} de ${TN(p.vitima)} agora é nossa. De cabeça pra baixo, como manda a arquibancada.`:`Olha o que ficou pra trás em ${esc(p.onde)}: ${p.t==="camisa"?`a camisa${p.dono?` do ${esc(p.dono)}`:""}`:MAT[p.t].art} de vocês.`;
+const postHTML=p=>`<div class="post"><div class="row">${brasao(p.de,30)}<div class="grow"><b>${TN(p.de)}</b><small>dia ${p.dia} · ${p.likes.toLocaleString("pt-BR")} curtidas</small></div></div>${fotoSVG(p)}<p>${legendaPost(p)}</p></div>`;
+/* posta o troféu: rende respeito e moral, e deixa o dono com raiva */
+function postar(tr){
+ if(tr.postado)return null;tr.postado=true;
+ const ganho=tr.t==="faixa"?6:tr.t==="bandeira"?4:2;S.r=clamp(S.r+ganho);S.mo=clamp(S.mo+4);S.h=clamp(S.h+4);
+ const novos=Math.round(S.m*(tr.t==="faixa"?.02:.01))+rnd(2,8);S.m+=novos;S.raiva=Math.min(4,S.raiva+1);S.odio[tr.de]=1;
+ publica({de:S.eu,vitima:tr.de,t:tr.t,onde:tr.onde});SOM.bom();news(`Foto postada: ${nomeItem(tr)} de ${TNr(tr.de)} de cabeça para baixo. +${novos} sócios.`);
+ conquistas();save();tudo();return{ganho,novos,post:S.feed[0]};
+}
+function mostraPost(r,depois){
+ modal("Foto postada",`${postHTML(r.post)}<p style="text-align:center">Respeito +${r.ganho} · Moral +4 · Sócios +${r.novos} · Calor +4</p><p><small>Eles vão querer troco: fique de olho em ataques e emboscadas.</small></p>`,[["Continuar",depois]]);
+ confete();
+}
+
+const comRivais=()=>S.perdas||[];
+/* o que mudou de mão na briga */
+function espolio(perdidos,ganhos,voltou){
+ const linha=(t,cor,txt,cls)=>`<div class="espolio ${cls}">${iconeMat(t,cor,34)}<span>${txt}</span></div>`;
+ let h="";
+ if(voltou)h+=linha(voltou.t,COR(S.eu),`Voltou para casa: <b>${esc(nomeItem(voltou))}</b>`,"bom");
+ ganhos.forEach(g=>h+=linha(g.t,COR(g.de),`Troféu de guerra: <b>${g.t==="camisa"?"camisa":MAT[g.t].n.toLowerCase()} de ${TN(g.de)}</b>`,"bom"));
+ perdidos.forEach(p=>h+=linha(p.t,COR(S.eu),`${TN(p.por)} ficou com <b>${esc(nomeItem(p))}</b>`,"mau"));
+ const p=perdidos[0];
+ if(p)h+=`<div class="post"><small>Eles já postaram:</small>${fotoSVG({de:p.por,vitima:S.eu,t:p.t})}</div>`;
+ return h;
+}
+function botoesEspolio(ganhos,segue){
+ if(!ganhos.length)return[["Continuar",segue]];
+ return[["📸 Postar a foto de cabeça pra baixo",()=>{const r=postar(ganhos[0]);r?mostraPost(r,segue):segue()},"respeito, moral e sócios · calor +4"],["Guardar na sede",segue]];
+}
+
+/* ---------- aba Grupo ---------- */
+function telaMaterial(card,tit){
+ tit("Material da torcida");
+ TIPOS.forEach(t=>{const m=MAT[t],fila=S.conf.filter(c=>c.t===t),p=precoMat(t),cheio=S.mat[t]+fila.length>=m.max;
+  const e=card(`<div class="row">${iconeMat(t,COR(S.eu),40)}<div class="grow"><b>${m.n}: ${S.mat[t]}</b><small>${fila.length?`Na costura: ${fila.map(c=>`pronta em ${c.d} dia(s)`).join(", ")}`:`Confecção leva ${m.dias} dia(s)`}</small></div></div>`);
+  botao(e,cheio?`Limite de ${m.max}`:`Confeccionar ${m.n.toLowerCase()}`,cheio?"":din(p),()=>confeccionar(t),cheio||S.cx<p||S.fim)});
+ if(S.mat.faixa)card(faixaHTML());
+ tit("Troféus de guerra");
+ if(!S.trofeus.length)card(`<small>Nada na parede ainda. Vença quem estiver levando faixa ou bandeira em dia de jogo, ou ganhe uma emboscada.</small>`);
+ S.trofeus.slice(0,8).forEach(tr=>{const e=card(`<div class="row">${iconeMat(tr.t,COR(tr.de),40)}<div class="grow"><b>${tr.t==="camisa"?"Camisa":MAT[tr.t].n} · ${TN(tr.de)}</b><small>Dia ${tr.dia}, em ${esc(tr.onde)}${tr.postado?" · foto já postada":""}</small></div></div>`);
+  if(!tr.postado)botao(e,"Postar foto de cabeça pra baixo","respeito, moral e sócios · calor +4",()=>{const r=postar(tr);if(r)mostraPost(r)},S.fim)});
+ if(S.perdas.length){tit("Na mão dos rivais");
+  S.perdas.forEach(p=>card(`<div class="row">${iconeMat(p.t,COR(S.eu),40)}<div class="grow"><b style="color:var(--bad)">${esc(nomeItem(p))}</b><small>Com ${TN(p.por)}, desde o dia ${p.dia}, em ${esc(p.onde)}. Vença essa torcida para pegar de volta.</small></div></div>`))}
+}
+function telaRede(card,tit){
+ tit("Rede social");
+ card(S.feed.length?S.feed.slice(0,6).map(postHTML).join(""):"<small>Sem fotos por enquanto. Os troféus postados aparecem aqui, os seus e os dos rivais.</small>");
+}
+
+/* a caminhada da torcida e a viagem de metrô em dia de jogo.
+   J é o dia de jogo (de caravana.js): {topo, rv, leva, calmo, encontro, gente, soma, conta} */
+
+const ajusta=o=>{for(const k in o||{})S[k]=k==="cx"||k==="m"?Math.max(0,S[k]+o[k]):clamp(S[k]+o[k])};
+const opcoes=(id,lista,atual)=>`<div class="opc" id="${id}">${lista.map(([v,t,s])=>`<button type="button" data-v="${v}" aria-pressed="${v===atual}">${t}<small>${s}</small></button>`).join("")}</div>`;
+const ligaOpcoes=(id,fn)=>document.querySelectorAll(`#${id} button`).forEach(b=>b.onclick=()=>{document.querySelectorAll(`#${id} button`).forEach(x=>x.setAttribute("aria-pressed",x===b));fn(b.dataset.v)});
+
+/* ---------- o cortejo desenhado: em 3D, ou chapado se não houver WebGL2 ---------- */
+const telaCortejo=`<canvas id="cortejo" class="cortejo" width="800" height="520" aria-label="A torcida caminhando com faixa e bandeiras"></canvas>`;
+function animaCortejo(o){
+ const cv=$("#cortejo");if(!cv)return;const g=cv.getContext("2d");g.scale(2,2);const t0=performance.now();
+ const desenha=t=>{if(!Luta3D.cortejo(g,o,t))cortejo2D(g,o,t)};
+ const quadro=agora=>{if(!cv.isConnected||!aberto())return;desenha((agora-t0)/1000);requestAnimationFrame(quadro)};
+ desenha(0);requestAnimationFrame(quadro);
+}
+function cortejo2D(g,o,t){
+ const W=400,H=260;g.fillStyle="#d9a98a";g.fillRect(0,0,W,H);g.fillStyle="#55565c";g.fillRect(0,120,W,H-120);
+ for(let i=0;i<8;i++){g.fillStyle=["#e08a4a","#6fae8f","#d9c25a","#c9695f"][i%4];g.fillRect(i*52-6,50+(i%3)*10,50,70-(i%3)*10)}
+ const n=Math.min(27,o.n);for(let i=n-1;i>=0;i--){const col=i%9,fila=Math.floor(i/9),x=40+col*40+(fila%2)*14,y=196-fila*28+Math.abs(Math.sin(t*6+i))*-4;
+  g.fillStyle=o.cor;g.beginPath();g.roundRect(x-11,y-8,22,30,8);g.fill();g.fillStyle=PELES[i%5];g.beginPath();g.arc(x,y-18,11,0,7);g.fill();g.fillStyle="#111";g.fillRect(x-5,y-19,3,3);g.fillRect(x+2,y-19,3,3)}
+ for(let i=0;i<o.leva.bandeira;i++){const x=40+i*64,a=Math.sin(t*3+i)*6;g.strokeStyle="#ddd";g.lineWidth=2;g.beginPath();g.moveTo(x,170);g.lineTo(x,60);g.stroke();g.fillStyle=o.cor;g.fillRect(x,60+a/3,46,30)}
+ if(o.leva.faixa){g.fillStyle=o.cor;g.fillRect(40,200,320,36);g.strokeStyle="#fff";g.lineWidth=2;g.strokeRect(40,200,320,36);g.fillStyle=tinta(o.cor);g.font="800 18px Bahnschrift,Arial Narrow,sans-serif";g.textAlign="center";g.fillText(o.nome.toUpperCase(),200,224,300)}
+}
+
+/* ---------- caminhada ---------- */
+const PONTOS={sede:{n:"Sede da torcida",trechos:3,risco:30,festa:14},praca:{n:"Praça do bairro",trechos:2,risco:22,festa:9},porta:{n:"Saída do metrô",trechos:1,risco:14,festa:4}};
+/* [título, o que acontece, [[rótulo, efeito, festa, animação, perigo, relato, legenda, custo de gente]]] */
+const PASSEATA=[
+ ["Puxa o grito!","A bateria olha para o puxador.",[["Canto do clube",{mo:2},4,14,0,"O canto do clube tomou a avenida.","animação +14"],["Música de provocação",{h:5},6,22,10,"A provocação ecoou no bairro inteiro.","animação +22 · calor +5 · perigo sobe"]]],
+ ["Moradores na janela","Gente desce dos prédios e das lojas para ver.",[["Chamar para ir junto",{m:6},3,8,0,"Moradores entraram na caminhada.","+6 sócios · mais gente",.15],["Seguir o passo",{},0,3,-4,"A caminhada seguiu firme.","perigo desce"]]],
+ ["A avenida apertou","O trânsito está parado dos dois lados.",[["Fechar a rua toda",{h:7,r:2},7,12,0,"A rua foi da torcida.","respeito +2 · calor +7"],["Ir pela calçada",{h:-3},-2,-4,-4,"Fomos pela calçada, sem atrapalhar.","calor −3"]]],
+ ["Fumaça no ar","O tenente pede para apagar os sinalizadores.",[["Apagar",{h:-4},-2,-6,0,"Apagamos e seguimos cantando.","calor −4"],["Deixar queimar",{h:8},6,16,0,"A fumaça na cor da torcida cobriu a rua.","animação +16 · calor +8"]]],
+ ["Parada na padaria","Um comerciante oferece água para a rapaziada.",[["Parar e agradecer",{mo:3},0,4,5,"Água, foto e aperto de mão.","moral +3"],["Passar direto",{},0,0,0,"Ninguém quebrou o passo.",""]]],
+ ["A molecada quer a bandeira","Crianças do bairro pedem para segurar.",[["Deixar segurar",{r:3,mo:2},2,6,0,"A molecada foi na frente com a gente.","respeito +3 · moral +2"],["Melhor não",{},0,0,-3,"Material só na mão da diretoria.","perigo desce"]]],
+ ["Começou a chover","Pingo grosso no meio do caminho.",[["Cantar na chuva",{mo:5},5,12,0,"Ninguém arredou na chuva.","moral +5"],["Se abrigar no posto",{},-4,-10,0,"Esperamos a chuva passar.","animação −10"]]],
+ ["Olheiro no rádio","“Tem bonde rival na rua de trás.”",[["Desviar o caminho",{},-3,-4,-14,"Desviamos pela rua de cima.","perigo desce bem"],["Manter o caminho",{r:3},3,8,12,"Passamos de cabeça erguida.","respeito +3 · perigo sobe"]]]];
+
+function caminhada(J,depois,destino){
+ let ponto="sede",escolta="nao",fumaca="nao";
+ const cena=(extra={})=>({cor:COR(S.eu),nome:TNr(S.eu),sigla:TS(S.eu),n:Math.max(10,Math.min(44,Math.round(J.gente/6))),leva:J.leva,local:"Caminhada",...extra});
+ const perigo=()=>Math.max(0,Math.round((PONTOS[ponto].risco+riscoMat(J.leva)+(fumaca==="sim"?4:0))*(escolta==="sim"?.4:1)));
+ const concentra=()=>{
+  modal("Concentração",`${J.topo(1)}${telaCortejo}<p><small>A torcida junta no ponto de encontro e vai cantando até ${destino}. Levando: <b>${listaItens(J.leva)}</b>.</small></p>
+  <label>De onde sai</label>${opcoes("cp",Object.entries(PONTOS).map(([k,p])=>[k,p.n,`${p.trechos} trecho(s)`]),ponto)}
+  <label>Escolta da PM</label>${opcoes("ce",[["nao","Por conta própria","festa livre"],["sim","Com escolta","menos perigo, −3 festa"]],escolta)}
+  <label>Fumaça na cor da torcida</label>${opcoes("cf",[["nao","Sem","de graça"],["sim","Com fumaça",din(80)]],fumaca)}
+  <p id="cr"></p>`,[["Sair em caminhada",sai],["Voltar",J.voltar]]);
+  $("#box").classList.add("largo");
+  const des=()=>{$("#cr").innerHTML=J.calmo()?"Sem perigo: eles ainda não mexem com a turma":perigoHTML(perigo());$("#box>button.p").disabled=fumaca==="sim"&&S.cx<80};
+  ligaOpcoes("cp",v=>{ponto=v;des()});ligaOpcoes("ce",v=>{escolta=v;des()});ligaOpcoes("cf",v=>{fumaca=v;des()});des();
+  animaCortejo(cena());
+ };
+ const sai=()=>{
+  const P=PONTOS[ponto],eventos=embaralha(PASSEATA).slice(0,P.trechos);
+  let animo=40,risco=perigo(),n=0;
+  if(fumaca==="sim"){S.cx-=80;animo+=12;J.soma(6)}
+  J.soma(P.festa-(escolta==="sim"?3:0));S.st.caminhadas=(S.st.caminhadas||0)+1;tudo();SOM.apito();
+  const trecho=()=>{
+   const[t,txt,ops]=eventos[n];
+   modal(t,`${J.topo(1)}${telaCortejo}<div class="rotaL"><b>${P.n}</b><span class="trajeto"><i style="width:${n/P.trechos*100}%"></i></span><b>Estádio</b></div><div class="rotaL"><small>Animação</small><div class="bar grow"><i style="width:${animo}%;background:var(--acc)"></i></div><small><b>${J.gente}</b> na rua</small></div><p>${txt}</p>`,
+    ops.map(([rotulo,o,festa,anima,pg,relato,sub,chama])=>[rotulo,()=>{
+     ajusta(o);J.soma(festa);J.conta(relato);animo=Math.max(0,Math.min(100,animo+anima));risco=Math.max(0,risco+(escolta==="sim"?Math.round(pg*.4):pg));
+     if(chama)J.gente=Math.round(J.gente*(1+chama));
+     for(let i=0;i<3;i++)setTimeout(()=>SOM.d0(),i*220);tudo();++n<eventos.length?trecho():fimDoTrajeto(animo,risco)},sub]));
+   $("#box").classList.add("largo");animaCortejo(cena({trecho:n,fumaca:fumaca==="sim",escolta:escolta==="sim"}));
+  };
+  trecho();
+ };
+ const fimDoTrajeto=(animo,risco)=>{
+  const chega=()=>{const bonus=Math.round(animo/8);J.soma(bonus);
+   modal("Chegada da caminhada",`${J.topo(2)}${telaCortejo}<p style="text-align:center"><b>${J.gente} pessoas</b> chegaram cantando. Animação ${animo}% · festa +${bonus}</p>`,[["Entrar no estádio",depois]]);
+   $("#box").classList.add("largo");animaCortejo(cena({fumaca:true,trecho:3,local:"Portão do estádio"}))};
+  if(!J.calmo()&&rnd(1,100)<=risco)return J.encontro(2,"Emboscada na caminhada!","cortou o caminho do cortejo.",`Rua do cortejo, perto de ${destino}`,chega,"Proteger o material e desviar");
+  chega();
+ };
+ concentra();
+}
+
+/* ---------- metrô ---------- */
+/* sai da estação da sede; se ela for colada no estádio, a torcida concentra algumas paradas antes */
+function origemMetro(para){
+ const casa=casaE(S.eu);if(rota(casa,para).length>=4)return casa;
+ const nivel={[para]:0},fila=[para];while(fila.length){const n=fila.shift();if(nivel[n]>=6)continue;for(const v of REDE[n].v)if(!(v in nivel)){nivel[v]=nivel[n]+1;fila.push(v)}}
+ const op=Object.keys(nivel).filter(n=>nivel[n]>=4);
+ return op.sort((a,b)=>(parte(ESTACOES[b].d,S.eu)-parte(ESTACOES[a].d,S.eu))||distE(a,idx(T[S.eu].casa))-distE(b,idx(T[S.eu].casa)))[0]||casa;
+}
+const linhaDe=(a,b)=>LINHAS.find(l=>{const i=l.e.indexOf(a),j=l.e.indexOf(b);return i>=0&&j>=0&&Math.abs(i-j)===1})||LINHAS.find(l=>l.e.includes(b));
+const nomeLinha=l=>`Linha ${l.id.slice(1)}-${l.n}`;
+const diagrama=(r,k,marcas)=>`<ol class="linhaM">${r.map((n,i)=>{const l=linhaDe(r[Math.max(0,i-1)]===n?r[i+1]||n:r[Math.max(0,i-1)],n)||LINHAS[0];return`<li class="${i===k?"aqui":i<k?"ja":""}" style="--l:${i?l.cor:(linhaDe(n,r[1]||n)||l).cor}"><i></i>${n}${marcas.has(n)?` <span class="tag bad">rival</span>`:""}</li>`}).join("")}</ol>`;
+function vagao(estacao,cor,cantando){
+ const c=COR(S.eu);
+ return`<svg class="vagao" viewBox="0 0 320 170" role="img" aria-label="Dentro do vagão, chegando em ${estacao}"><rect width="320" height="170" fill="#cfd4da"/><rect y="0" width="320" height="26" fill="#e8ebef"/><rect y="26" width="320" height="6" fill="${cor}"/>${[14,116,218].map(x=>`<rect x="${x}" y="42" width="88" height="58" rx="10" fill="#1b2433" stroke="#8b95a5" stroke-width="4"/><g class="passa" stroke="#ffd98a" stroke-width="3" opacity=".8"><path d="M${x+10} 58h20M${x+52} 78h24"/></g>`).join("")}<rect x="90" y="6" width="140" height="17" rx="4" fill="#14161c"/><text id="est" x="160" y="19" text-anchor="middle" font-family="Bahnschrift,Arial Narrow,sans-serif" font-weight="800" font-size="12" fill="#ffcc29">${estacao}</text><rect y="150" width="320" height="20" fill="#6d7280"/>${[34,86,138,190,242,292].map((x,i)=>`<g class="${cantando?"pulo":""}" style="animation-delay:${i*.09}s">${gente2D(x,90+(i%2)*6,c,i)}</g>`).join("")}${[60,160,260].map(x=>`<path d="M${x} 32v118" stroke="#f2b52d" stroke-width="4"/>`).join("")}</svg>`;
+}
+function metroJogo(J,depois,clube){
+ const para=destinoDe(clube),de=origemMetro(para),r=rota(de,para);
+ const bondes=(S.viagens||[]).filter(v=>!amigo(v.t)&&v.rota.some(n=>r.includes(n))),marcas=new Set(bondes.flatMap(v=>v.rota.filter(n=>r.includes(n)&&n!==de)));
+ const chance=base=>Math.max(0,Math.round(base+(base?riscoMat(J.leva)+(bondes.length?10:0)+(S.odio[J.rv]?8:0):0)));
+ const MODOS={canta:{n:"Cantando no vagão",risco:24,sub:"festa +10 · moral +3 · calor +3"},quieto:{n:"Vagão discreto",risco:10,sub:"sem cantoria"},escolta:{n:"Com escolta no vagão",risco:0,sub:"sem emboscada · respeito −3"}};
+ const embarca=()=>{
+  modal("Metrô de São Paulo",`${J.topo(1)}<p><small>Embarque em <b>${de}</b>, desembarque em <b>${para}</b>: ${r.length-1} parada(s). Levando: <b>${listaItens(J.leva)}</b>.${bondes.length?` <b style="color:var(--bad)">Tem bonde rival nesse caminho.</b>`:""}</small></p>${diagrama(r,0,marcas)}`,
+   [...Object.entries(MODOS).map(([k,m])=>[m.n,()=>viaja(k),`${m.sub} · ${perigoHTML(chance(m.risco))}`]),["Voltar",J.voltar]]);
+  $("#box").classList.add("largo");
+ };
+ const viaja=modo=>{
+  if(modo==="canta"){J.soma(10);S.mo=clamp(S.mo+3);S.h=clamp(S.h+3)}
+  if(modo==="escolta")S.r=clamp(S.r-3);
+  tudo();
+  const emboscada=!J.calmo()&&rnd(1,100)<=chance(MODOS[modo].risco);
+  const passam=r.map((n,i)=>i).filter(i=>i&&marcas.has(r[i]));
+  const onde=emboscada?(passam.length?pick(passam):rnd(1,r.length-1)):-1;
+  const quem=emboscada?(bondes.find(v=>v.rota.includes(r[onde]))?.t??J.rv):null;
+  let k=0,relogio=null,acabou=false;
+  const chega=()=>{J.conta(`Metrô: ${de} → ${para}.`);depois()};
+  const para_=()=>{clearInterval(relogio);acabou=true};
+  const passo=()=>{
+   if(acabou||!$(".vagao")?.isConnected)return clearInterval(relogio);
+   k++;SOM.d2();$("#est").textContent=r[k];$("#dg").innerHTML=diagrama(r,k,marcas);$("#dg .aqui")?.scrollIntoView({block:"nearest"});
+   const l=linhaDe(r[k-1],r[k]),prox=r[k+1]&&linhaDe(r[k],r[k+1]);$("#av").textContent=prox&&l&&prox.id!==l.id?`Baldeação em ${r[k]}: ${nomeLinha(prox)}.`:l?nomeLinha(l):"";
+   if(k===onde){para_();return setTimeout(()=>J.encontro(1,"Emboscada no metrô!",`entrou no vagão na estação ${r[k]}.`,`Estação ${r[k]}`,chega,"Segurar a porta e seguir",quem),450)}
+   if(k>=r.length-1){para_();setTimeout(()=>{if($(".vagao")?.isConnected){$("#ov").classList.remove("on");chega()}},800)}
+  };
+  modal("A bordo",`${J.topo(1)}${vagao(de,(linhaDe(r[0],r[1])||LINHAS[0]).cor,modo==="canta")}<p id="av" style="text-align:center">${nomeLinha(linhaDe(r[0],r[1])||LINHAS[0])}</p><div id="dg" class="dgm">${diagrama(r,0,marcas)}</div>`,[]);
+  const b=document.createElement("button");b.id="pulaM";b.textContent="⏭ Pular a viagem";$("#box").append(b);
+  b.onclick=()=>{if(acabou)return;clearInterval(relogio);while(!acabou)passo()};
+  relogio=setInterval(passo,900);
+ };
+ embarca();
 }
 
 /* campeonatos: sorteio, tabela de jogos, resultados e classificação */
@@ -1394,7 +1847,7 @@ function agenda(card,tit){
  if(meu){const[a,b]=meu,[g,e,p]=chances(meu),est=estadio(a);
   card(`<small>${nomeJogo(j)} · ${dataDe(dia)} · dia ${dia} · <b>${quando}</b></small>${confronto(meu)}<small class="est">${est.n} · ${est.b}${est.fora?` · caravana de ${kmDe(a).toLocaleString("pt-BR")} km`:""}</small>${barra(g,e,p)}<small><b style="color:var(--good)">${g}% vitória</b> · ${e}% empate · <b style="color:var(--bad)">${p}% derrota</b></small><small>${a===eu?"Vocês mandam o jogo":"Vocês visitam"} · força dos times ${CL[a].f} × ${CL[b].f}</small>`).classList.add("meu");
  }else card(`<small>${nomeJogo(j)} · ${dataDe(dia)} · ${quando}</small><p>${jogos?"Seu clube <b>não está mais</b> nesta fase.":"Os confrontos saem quando a fase anterior terminar."}</p>`);
- if(S.faixa)card(`<small style="color:var(--bad)"><b>A faixa está com ${TN(S.faixa.por)}</b>, desde a briga em ${S.faixa.onde}. Vença essa torcida para pegar de volta, ou faça outra na aba Grupo.</small>`);
+ if(comRivais().length)card(`<small style="color:var(--bad)"><b>Material de vocês na mão dos rivais:</b> ${comRivais().map(p=>`${esc(nomeItem(p))} com ${TN(p.por)}`).join(", ")}. Vença essa torcida para pegar de volta.</small>`);
 
  if(S.emb){tit("Emboscada marcada");
   const e=card(`<b>Estação ${S.emb.est}</b><small>${dataDe(S.emb.dia??S.dia)} · dia ${S.emb.dia??S.dia}${S.emb.t!=null?` · contra ${TN(S.emb.t)}`:""}</small>`);
@@ -1433,22 +1886,12 @@ function agenda(card,tit){
  card(`<table><tr><th>Clube</th><th>Pts</th><th>J</th><th>V</th><th>SG</th></tr>${ordem_.map((c,i)=>{const t=S.tab[c],zona=br?(i<6?"z-alta":i>=n-4?"z-baixa":""):(i<8?"z-alta":i>=n-2?"z-baixa":"");return`<tr class="${c===eu?"eu":""} ${zona}"><td>${i+1}. ${CN(c)}</td><td>${t.p}</td><td>${t.j}</td><td>${t.v}</td><td>${t.sg}</td></tr>`}).join("")}</table><small>${br?"20 clubes, turno e returno, pontos corridos. Verde: vaga na Libertadores. Vermelho: rebaixamento.":"16 clubes, 8 rodadas. Os 8 primeiros vão ao mata-mata (quartas e semifinal em jogo único, final em ida e volta) e os 2 últimos caem."}</small>`);
 }
 
-/* dia de jogo: em casa e na estrada, com caravana, representantes e a faixa da torcida */
+/* dia de jogo: em casa e na estrada, com caravana, representantes e o material da torcida */
 const VEICULOS=[["Van",15,40,.25],["Ônibus",46,80,.35],["Leito",30,120,.6]];
 
-/* a faixa: vai em toda caravana; perdida numa briga de estrada, só volta vencendo quem levou */
-const faixaHTML=(i=S.eu)=>`<div class="pano" style="background:${COR(i)};color:${tinta(COR(i))}">${TN(i)}</div>`;
-function perdeFaixa(rv,onde){
- if(S.faixa)return false;S.faixa={por:rv,onde};S.r=clamp(S.r-12);S.mo=clamp(S.mo-10);
- avisa(`${TNr(rv)} levou a faixa de vocês em ${onde}.`);return true;
-}
-function retomaFaixa(rv){
- if(!S.faixa||S.faixa.por!==rv)return;S.faixa=null;S.r=clamp(S.r+15);S.mo=clamp(S.mo+8);S.st.faixas=(S.st.faixas||0)+1;
- SOM.bom();avisa(`A faixa voltou para casa, tomada de ${TNr(rv)}.`);
-}
-function onibusSVG(n){
+function onibusSVG(n,comFaixa=true){
  const cor=COR(S.eu),t=tinta(cor),nome=TNr(S.eu).toUpperCase(),um=x=>`<g transform="translate(${x} 0)"><rect x="2" y="12" width="300" height="62" rx="14" fill="#d9dee6"/><rect x="2" y="52" width="300" height="22" rx="8" fill="${cor}"/>${[0,1,2,3,4,5].map(i=>`<rect x="${14+i*42}" y="20" width="34" height="22" rx="4" fill="#1b2430"/><circle cx="${31+i*42}" cy="33" r="6" fill="#c99a74"/><rect x="${23+i*42}" y="38" width="16" height="6" rx="3" fill="${cor}"/>`).join("")}<rect x="270" y="20" width="24" height="34" rx="5" fill="#1b2430"/><g fill="#14171c" stroke="#8b95a5" stroke-width="4"><circle cx="58" cy="76" r="12"/><circle cx="246" cy="76" r="12"/></g></g>`;
- return`<svg class="onibus" viewBox="0 0 306 92" role="img" aria-label="Ônibus da caravana com a faixa">${um(0)}<g><rect x="22" y="44" width="236" height="24" fill="${cor}" stroke="#fff" stroke-width="2"/><text x="140" y="61" text-anchor="middle" font-family="Bahnschrift,Arial Narrow,sans-serif" font-weight="800" font-size="${nome.length>24?11:14}" fill="${t}" textLength="${Math.min(222,nome.length*10)}" lengthAdjust="spacingAndGlyphs">${esc(nome)}</text></g>${n>1?`<g><circle cx="290" cy="14" r="13" fill="#ffcc29"/><text x="290" y="19" text-anchor="middle" font-size="14" font-weight="800" fill="#171303">×${n}</text></g>`:""}</svg>`;
+ return`<svg class="onibus" viewBox="0 0 306 92" role="img" aria-label="Ônibus da caravana">${um(0)}<g${comFaixa?"":' style="display:none"'}><rect x="22" y="44" width="236" height="24" fill="${cor}" stroke="#fff" stroke-width="2"/><text x="140" y="61" text-anchor="middle" font-family="Bahnschrift,Arial Narrow,sans-serif" font-weight="800" font-size="${nome.length>24?11:14}" fill="${t}" textLength="${Math.min(222,nome.length*10)}" lengthAdjust="spacingAndGlyphs">${esc(nome)}</text></g>${n>1?`<g><circle cx="290" cy="14" r="13" fill="#ffcc29"/><text x="290" y="19" text-anchor="middle" font-size="14" font-weight="800" fill="#171303">×${n}</text></g>`:""}</svg>`;
 }
 
 /* rodada sem o seu clube: ele já saiu do mata-mata */
@@ -1464,24 +1907,32 @@ function diaDeJogo(prox){
  const j=CAL[k],[a,b]=meuJogo,eu=T[S.eu].c,adv=a===eu?b:a,titulo=nomeJogo(j),local=estadio(a),fora=!!local.fora;
  const rv=torcidaDe(adv),destino=a,km=kmDe(destino),cidade=cidadeDe(destino),santos=destino===3,calmo=()=>rv==null||(S.fund&&S.fund.deg<1);
  let festa=0,risco=14,nota=40+(S.fund?.estilo==="bat"?10:0),gente=Math.round(S.m*.3),log=[],ficou=false,reps=[],socios=0,tipo=1,quantos=1,perigo=18;
+ let leva=levaPadrao();const eles=rivalLeva(rv);
  const semBateria=!!S.fund&&S.fund.deg<1&&S.fund.estilo!=="bat",minimo=Math.min(20,S.m);
- if(S.faixa){nota-=10;log.push("Sem a faixa, a arquibancada ficou mais fria.")}
  const forca_=()=>Math.round(72+Math.min(forcaT(rv),2500)/25+tempo()*.7);
  const topo=(e,meio="×")=>`<div class="stepper">${["Preparação",fora?"Estrada":"Viagem","Chegada","Arquibancada",fora?"Volta":"Saída","Resultado"].map((x,i)=>`<span class="${i===e?"on":i<e?"ok":""}">${x}</span>`).join("")}</div><div class="placar"><div class="vs"><div class="cl">${escudoClube(a)}<span>${CN(a)}</span></div><span class="x">${meio}</span><div class="cl">${escudoClube(b)}<span>${CN(b)}</span></div></div><small class="est">${titulo} · ${local.n} · ${local.b}</small></div>`;
 
- /* briga do dia de jogo: na estrada quem vai são os representantes, e a faixa está em jogo */
- const encara=(onde,depois)=>briga({rival:rv,local:onde,enemy:fora?Math.round(forca_()*.85):forca_()+8,
-   so:fora&&!ficou?reps:null,max:fora?Math.floor(socios/3):null,
-   ataque:v=>{if(!v&&fora&&perdeFaixa(rv,cidade))log.push("Levaram a nossa faixa.")}},
-  v=>{log.push(v?"Seguramos a briga.":"Levamos a pior.");depois()});
- const encontro=(passo,tituloE,texto,onde,depois,recuo)=>{SOM.alerta();const minha=S.faixa&&S.faixa.por===rv;
-  modal(minha?"Eles estão com a sua faixa!":tituloE,`${topo(passo)}<p>${TN(rv)} ${minha?"apareceu exibindo a faixa de vocês.":texto}</p>`,[
-   [minha?"Ir buscar a faixa":"Encarar",()=>encara(onde,depois)],
-   [recuo,()=>{S.r=clamp(S.r-3);log.push("Evitamos a confusão.");tudo();depois()},"Respeito −3"]])};
+ /* briga do dia de jogo: na estrada quem vai são os representantes, e o material está em jogo */
+ let brigou=false;
+ const encara=(onde,depois,quem=rv)=>(brigou=true,briga({rival:quem,local:onde,emboscada:true,jogo:{leva,eles:quem===rv?eles:rivalLeva(quem)},enemy:fora?Math.round(forca_()*.85):forca_()+8,
+   so:fora&&!ficou?reps:null,max:fora?Math.floor(socios/3):null},
+  (v,perdidos=[],ganhos=[])=>{log.push(v?"Seguramos a briga.":"Levamos a pior.");perdidos.forEach(p=>log.push(`Levaram: ${esc(nomeItem(p))}.`));ganhos.forEach(g=>log.push(`Troféu de guerra: ${g.t==="camisa"?"camisa":MAT[g.t].n.toLowerCase()} de ${TNr(g.de)}.`));depois()}));
+ const encontro=(passo,tituloE,texto,onde,depois,recuo,quem=rv)=>{SOM.alerta();const minha=comRival(quem),corre=temItens(leva);
+  modal(minha?"Eles estão com o material de vocês!":tituloE,`${topo(passo)}<p>${TN(quem)} ${minha?"apareceu exibindo o que tomou de vocês.":texto}</p>${corre?`<p><small>Na rua: <b>${listaItens(leva)}</b>.</small></p>`:""}`,[
+   [minha?"Ir buscar de volta":"Encarar",()=>encara(onde,depois,quem)],
+   [recuo,()=>{S.r=clamp(S.r-3);const p=correria(quem,onde,leva);log.push(p?`Na correria, levaram ${nomeItem(p)}.`:"Evitamos a confusão.");tudo();depois()},corre?"Respeito −3 · podem puxar material na correria":"Respeito −3"]])};
+ /* o dia do jogo, para a caminhada e o metrô */
+ const J={topo:(e,m)=>topo(e,m),rv,get leva(){return leva},calmo,encontro,soma:n=>{nota+=n},conta:t=>log.push(t),get gente(){return gente},set gente(v){gente=v}};
+ /* ir atrás do material deles depois do jogo */
+ const cerca=(onde,depois)=>{if(rv==null||calmo()||(!comRival(rv)&&(brigou||!temItens(eles)))||(fora&&!reps.length))return null;
+  return[comRival(rv)?"Ir buscar nosso material":"Ir atrás do material deles",()=>encara(onde,depois),`eles: ${comRival(rv)?"estão com o que é nosso":listaItens(eles)} · vale troféu`]};
+ const perigoTxt=p=>calmo()?"Sem perigo: eles ainda não mexem com a turma":perigoHTML(p);
 
  /* arquibancada */
  const arq=()=>{
-  const pano=S.faixa?"<p><small>O alambrado ficou sem a faixa.</small></p>":faixaHTML();
+  nota+=festaMat(leva)-10;if(!leva.faixa)log.push("Sem a faixa no alambrado, a arquibancada ficou mais fria.");
+  const extras=["bandeirao","bandeira"].filter(t=>leva[t]>0).map(t=>Array.from({length:leva[t]},()=>`<span class="${t==="bandeirao"?"bandeirao":"haste"}">${iconeMat(t,COR(S.eu),t==="bandeirao"?92:40)}</span>`).join("")).join("");
+  const pano=(extras?`<div class="arqmat">${extras}</div>`:"")+(leva.faixa?faixaHTML():"<p><small>O alambrado ficou sem a faixa.</small></p>");
   semBateria?modal("Na arquibancada",`${topo(3)}${pano}<p>A turma ainda não tem instrumento. Vai no gogó.</p>`,[["Cantar até ficar rouco",()=>{nota+=rnd(5,20);saida()}]])
   :modal("Na arquibancada",`${topo(3)}${pano}<p>Puxe a bateria: toque no tambor que acender, antes da barrinha acabar. Tocar no tambor errado perde a batida.</p>`,[["Tocar a bateria",bateria,"teclado: 1 2 3 4 ou D F J K"],["Deixar com o puxador",()=>{nota+=rnd(10,30)+S.up.bat*6;saida()}]])};
  const bateria=()=>{let n=0,acertos=0,combo=0,alvo=-1,t;const TOTAL=14,tempoB=1000+S.up.bat*150,CORES=["#ffcc29","#ff6b5e","#4cc6e6","#4fd18b"];
@@ -1499,9 +1950,10 @@ function diaDeJogo(prox){
   t=setTimeout(bate,900)};
 
  const saida=()=>{nota=clamp(nota+Math.min(12,gente/40));if(fora)return volta();
+  const atras=cerca("Arredores do estádio",()=>resultado());
   modal("Fim de jogo: saída",`${topo(4)}<p>A polícia está segurando a torcida visitante.</p>`,[
    ["Sair em paz",()=>{log.push("Saída tranquila.");resultado()}],
-   ["Fazer a festa na rua",()=>{S.mo=clamp(S.mo+5);S.h=clamp(S.h+7);log.push("Festa na rua até tarde.");resultado()},"moral +5 · calor +7"]])};
+   ["Fazer a festa na rua",()=>{S.mo=clamp(S.mo+5);S.h=clamp(S.h+7);log.push("Festa na rua até tarde.");resultado()},"moral +5 · calor +7"],...(atras?[atras]:[])])};
 
  const resultado=()=>{
   const res=jogaRodada(k,Math.round((clamp(nota)-50)/8)),meu=res.find(x=>x[0]===a&&x[1]===b),avisos=fechaRodada(k,res);nota=clamp(nota);
@@ -1523,22 +1975,23 @@ function diaDeJogo(prox){
 
  /* ---------- jogo na Grande São Paulo ---------- */
  const prep=()=>{
-  modal(`${titulo}: dia de jogo`,`${topo(0)}<label>Ingressos para o bonde (R$ 2 cada): <b id="qv"></b></label><input type="range" id="q" min="${minimo}" max="${Math.max(minimo,Math.min(S.m,Math.floor(S.cx/2)))}" value="${Math.max(minimo,Math.min(gente,Math.floor(S.cx/4)))}"><small id="qt"></small>`,[
+  modal(`${titulo}: dia de jogo`,`${topo(0)}<label>Ingressos para o bonde (R$ 2 cada): <b id="qv"></b></label><input type="range" id="q" min="${minimo}" max="${Math.max(minimo,Math.min(S.m,Math.floor(S.cx/2)))}" value="${Math.max(minimo,Math.min(gente,Math.floor(S.cx/4)))}"><small id="qt"></small><label>O que levar para o jogo</label><div id="mats"></div><p><small>${temItens(eles)?`${TN(rv)} deve levar: <b>${listaItens(eles)}</b>. `:""}<span id="pg"></span></small></p>`,[
    ["Show completo com mosaico",()=>festejo(2,400,34),"R$ 400 + ingressos · festa +34"],
    ["Papel picado e fumaça",()=>festejo(1,120,18),"R$ 120 + ingressos · festa +18"],
    ["Só a voz",()=>festejo(0,0,0),"só ingressos"],
    ["Ir no automático",()=>{S.cx=Math.max(0,S.cx-gente*2);nota=clamp(nota+rnd(10,30)+S.up.bat*6+Math.min(12,gente/40));log.push("O puxador tocou o dia.");tudo();resultado()},"só ingressos · pula direto para o placar"]]);
   const q=$("#q"),qv=$("#qv"),bts=[...$("#box").querySelectorAll(":scope>button")];
-  const mostra=()=>{gente=+q.value;qv.textContent=gente;$("#qt").textContent=`Ingressos: ${din(gente*2)} · caixa: ${din(S.cx)}`;bts[0].disabled=S.cx<400+gente*2;bts[1].disabled=S.cx<120+gente*2};q.oninput=mostra;mostra()};
- const festejo=(f,c,n)=>{festa=f;nota+=n;S.cx=Math.max(0,S.cx-c-gente*2);tudo();viagem()};
- const viagem=()=>modal("Como o bonde vai?",topo(1),[
-  ["Metrô, caminho seguro",()=>{risco=12;chegada()},"Grátis · risco baixo"],
-  ["Ônibus fretado",()=>{S.cx-=250;risco=4;tudo();chegada()},"R$ 250 · quase sem risco",S.cx<250],
-  ["A pé, em caminhada",()=>{risco=45;S.r=clamp(S.r+4);S.mo=clamp(S.mo+3);tudo();chegada()},"+respeito · risco alto de emboscada"]]);
+  const mostra=()=>{gente=+q.value;qv.textContent=gente;$("#qt").textContent=`Ingressos: ${din(gente*2)} · caixa: ${din(S.cx)}`;bts[0].disabled=S.cx<400+gente*2;bts[1].disabled=S.cx<120+gente*2};q.oninput=mostra;mostra();
+  seletorMat($("#mats"),leva,l=>{$("#pg").innerHTML=`Festa do material: ${festaMat(l)-10>=0?"+":""}${festaMat(l)-10} · ${perigoTxt(12+riscoMat(l))}`})};
+ const festejo=(f,c,n)=>{S.leva={...leva};festa=f;nota+=n;S.cx=Math.max(0,S.cx-c-gente*2);tudo();viagem()};
+ const viagem=()=>{const extra=riscoMat(leva);modal("Como o bonde vai?",`${topo(1)}<p><small>Levando: <b>${listaItens(leva)}</b>.</small></p>`,[
+  ["🚇 Metrô",()=>metroJogo(J,arq,destino),`Grátis · viagem de estação em estação`],
+  ["🚌 Ônibus fretado",()=>{S.cx-=250;risco=4+Math.round(extra/3);tudo();chegada()},`R$ 250 · ${nivelPerigo(4+Math.round(extra/3))[0].toLowerCase()} perigo`,S.cx<250],
+  ["🥁 Caminhada da torcida",()=>caminhada(J,arq,local.n),"respeito e festa · mais perigo de emboscada"]])};
+ J.voltar=viagem;
  const chegada=()=>{
-  if(!calmo()&&((S.faixa&&S.faixa.por===rv)||rnd(1,100)<=risco))return encontro(2,"Emboscada!","apareceu no caminho.","Arredores do estádio",arq,"Recuar para dentro");
+  if(!calmo()&&(comRival(rv)||rnd(1,100)<=risco))return encontro(2,"Emboscada!","apareceu no caminho.","Arredores do estádio",arq,"Recuar para dentro");
   log.push("Chegada sem confusão.");arq()};
-
  /* ---------- caravana ---------- */
  const preco1=v=>Math.round((preco(v[2],v[2]/2)+km*v[3]*preco(1,.6))/5)*5,porPessoa=2+Math.round(km/150),lugares=()=>VEICULOS[tipo][1]*quantos;
  /* cada sócio paga a própria vaga (rateio); a torcida cobre o resto do aluguel e banca os representantes.
@@ -1553,14 +2006,14 @@ function diaDeJogo(prox){
   reps=melhores().slice(0,u.reps);socios=Math.max(0,Math.min(lugares()-reps.length,disposto));
   if(custo()>S.cx){tipo=0;quantos=1;socios=Math.min(socios,15-reps.length)}
   const ficha=x=>x.ano?`<div class="ficha-clube">${escudoClube(NOVOS.indexOf(x)+9,34)}<div><b>${x.n}</b><small>Fundado em ${x.ano} · mascote: ${x.masc} · torcida: ${x.t[0]}</small></div></div>`:"";
-  modal(`Caravana para ${cidade}`,`${topo(0)}<p class="rotaL"><b>São Paulo</b><span>${km.toLocaleString("pt-BR")} km · ${Math.max(1,Math.round(km/(santos?55:75)))} h de estrada</span><b>${cidade} (${ufDe(destino)})</b></p>${ficha(c)}${onibusSVG(1)}<p><small>A faixa ${S.faixa?"foi tomada: a caravana vai sem ela.":"vai pendurada no ônibus. Se perderem uma briga na viagem, eles levam."}</small></p>
+  modal(`Caravana para ${cidade}`,`${topo(0)}<p class="rotaL"><b>São Paulo</b><span>${km.toLocaleString("pt-BR")} km · ${Math.max(1,Math.round(km/(santos?55:75)))} h de estrada</span><b>${cidade} (${ufDe(destino)})</b></p>${ficha(c)}<div id="bus"></div><label>Material na caravana</label><div id="mats"></div><p><small>${temItens(eles)?`${TN(rv)} deve levar: <b>${listaItens(eles)}</b>. `:""}<span id="pg"></span> Se perderem uma briga na viagem, o material pode ficar com eles.</small></p>
   <label>Alugar</label><div class="opc" id="veic">${VEICULOS.map((v,i)=>`<button type="button" data-v="${i}">${v[0]}<small>${v[1]} lugares · ${din(preco1(v))}</small></button>`).join("")}</div>
   <label>Quantos veículos: <b id="nv"></b></label><input type="range" id="rv" min="1" max="6" value="${quantos}">
   <label>Representantes da torcida: <b id="nr"></b></label><div class="cartas" id="reps"></div>
   <label>Sócios que vão junto: <b id="ns"></b></label><input type="range" id="rs" min="0" max="0" value="0">
   <p><small id="qt"></small></p>`,[
-   ["Pegar a estrada",()=>parte_(0,0,0),"faixa e voz"],
-   ["Levar bandeirão e fumaça",()=>parte_(1,200,18),"R$ 200 a mais · festa +18"],
+   ["Pegar a estrada",()=>parte_(0,0,0),"voz e material"],
+   ["Levar fumaça e sinalizadores",()=>parte_(1,200,18),"R$ 200 a mais · festa +18"],
    ["Ficar e ouvir no rádio",()=>{ficou=true;reps=[];gente=0;nota=20;S.mo=clamp(S.mo-(km>1000?1:2));if(km<=400)S.r=clamp(S.r-1);log=["A torcida não viajou."];tudo();resultado()},km>1000?"moral −1":km>400?"moral −2":"moral −2 · respeito −1"]]);
   $("#box").classList.add("largo");
   const bts=[...$("#box").querySelectorAll(":scope>button")],rs=$("#rs");
@@ -1576,43 +2029,45 @@ function diaDeJogo(prox){
     botao(d,`<em>Nv ${m.lv}</em>${retrato(m.n,on?COR(S.eu):"#4b5566",36)}<b>${m.n}</b><small>Força ${forca(m)}</small>`,"",()=>{if(on)reps=reps.filter(x=>x!==i);else if(reps.length<Math.min(10,lugares()))reps.push(i);else toast("Não cabe mais representante.");mostra()},false,"corpo").setAttribute("aria-pressed",on);C.append(d)});
   };
   document.querySelectorAll("#veic button").forEach(x=>x.onclick=()=>{tipo=+x.dataset.v;mostra()});
-  $("#rv").oninput=e=>{quantos=+e.target.value;mostra()};rs.oninput=e=>{socios=+e.target.value;mostra()};mostra()};
+  $("#rv").oninput=e=>{quantos=+e.target.value;mostra()};rs.oninput=e=>{socios=+e.target.value;mostra()};mostra();
+  seletorMat($("#mats"),leva,l=>{$("#bus").innerHTML=onibusSVG(1,l.faixa>0);$("#pg").innerHTML=`${perigoTxt(16+riscoMat(l)+(km>800?6:0))} · festa do material ${festaMat(l)-10>=0?"+":""}${festaMat(l)-10}.`})};
  const parte_=(nivel,extra,bonus)=>{
-  S.cx=Math.max(0,S.cx-custo()-extra);S.ultima={tipo,quantos,reps:reps.length};festa=nivel;gente=socios+reps.length;
+  S.leva={...leva};S.cx=Math.max(0,S.cx-custo()-extra);S.ultima={tipo,quantos,reps:reps.length};festa=nivel;gente=socios+reps.length;
   nota+=bonus+Math.min(15,Math.round(gente/6))+Math.min(10,Math.round(km/300));
   if(tipo===2)S.mo=clamp(S.mo+3);
   log.push(`${quantos} ${VEICULOS[tipo][0].toLowerCase()}(s), ${reps.length} representantes e ${socios} sócios.`);tudo();santos?serraRota():estrada()};
 
  const efeito=(o,texto,maisNota,depois)=>()=>{for(const q in o)S[q]=q==="cx"||q==="m"?Math.max(0,S[q]+o[q]):clamp(S[q]+o[q]);nota+=maisNota;log.push(texto);tudo();depois()};
  /* Santos: a serra */
- const serraRota=()=>modal("Descida da serra",`${topo(1)}${onibusSVG(quantos)}<p>${gente} pessoas. Por onde vão?</p>`,[
+ const serraRota=()=>modal("Descida da serra",`${topo(1)}${onibusSVG(quantos,leva.faixa>0)}<p>${gente} pessoas. Por onde vão?</p>`,[
   ["Pela Imigrantes",()=>{S.cx=Math.max(0,S.cx-quantos*15);perigo=12;tudo();paradas(sorteia(SERRA,1),"Posto da serra")},`pedágio ${din(quantos*15)} · mais segura`,S.cx<quantos*15],
   ["Pela Anchieta",()=>{perigo=32;paradas(sorteia(SERRA,1),"Posto da serra")},"grátis · estrada antiga, mais risco"],
   ["Pedir escolta",()=>{S.r=clamp(S.r-4);S.h=clamp(S.h-4);perigo=0;tudo();paradas(sorteia(SERRA,1),"Posto da serra")},"sem encontro com rival · respeito −4 · calor −4"]]);
  /* os outros destinos: rodovia */
  const estrada=()=>{const pedagio=quantos*Math.round(km*.05),n=km>1200?2:1,vai=p=>{perigo=p;paradas(sorteia(ESTRADA,n),`Posto na estrada para ${cidade}`)};
-  modal("Pé na estrada",`${topo(1)}${onibusSVG(quantos)}<p>${gente} pessoas até ${cidade}. Por onde vão?</p>`,[
+  modal("Pé na estrada",`${topo(1)}${onibusSVG(quantos,leva.faixa>0)}<p>${gente} pessoas até ${cidade}. Por onde vão?</p>`,[
    ["Rodovia principal",()=>{S.cx=Math.max(0,S.cx-pedagio);tudo();vai(14)},`pedágio ${din(pedagio)} · mais segura`,S.cx<pedagio],
    ["Estrada alternativa",()=>vai(28),"grátis · mais risco no caminho"],
    ["Viajar de madrugada com escolta",()=>{S.r=clamp(S.r-4);S.h=clamp(S.h-4);tudo();vai(0)},"sem encontro na estrada · respeito −4 · calor −4"]])};
  const sorteia=(lista,n)=>embaralha(lista).slice(0,n);
  const paradas=(eventos,posto)=>{
   if(!eventos.length){
-   if(!calmo()&&rnd(1,100)<=perigo)return encontro(1,"Encontro na estrada","parou no mesmo posto.",posto,chegaFora,"Ficar no ônibus");
+   if(!calmo()&&perigo&&rnd(1,100)<=perigo+Math.round(riscoMat(leva)/2))return encontro(1,"Encontro na estrada","parou no mesmo posto.",posto,chegaFora,"Ficar no ônibus");
    return chegaFora()}
   const[t,p,ops]=eventos[0],segue=()=>paradas(eventos.slice(1),posto);
   modal(t,`${topo(1)}<p>${p}</p>`,ops.map(([rotulo,o,texto,mais,sub])=>[rotulo,efeito(o,texto,mais,segue),sub,o.cx<0&&S.cx<-o.cx]))};
  const chegaFora=()=>{
-  if(!calmo()&&((S.faixa&&S.faixa.por===rv)||rnd(1,100)<=(perigo?18:8)))return encontro(2,"Recepção na chegada","esperou a caravana perto do estádio.",`Arredores do estádio, ${cidade}`,arq,"Entrar pelo portão lateral");
+  if(!calmo()&&(comRival(rv)||rnd(1,100)<=(perigo?18:8)+Math.round(riscoMat(leva)/(perigo?2:4))))return encontro(2,"Recepção na chegada","esperou a caravana perto do estádio.",`Arredores do estádio, ${cidade}`,arq,"Entrar pelo portão lateral");
   log.push(`A caravana chegou em ${cidade} sem confusão.`);arq()};
  const volta=()=>{
+  const atras=cerca(`Saída do estádio, ${cidade}`,()=>resultado()),mais=atras?[atras]:[];
   if(santos)return modal("Subida para São Paulo",`${topo(4)}<p>Fim de jogo em Santos. Os ônibus estão esperando.</p>`,[
    ["Subir direto",()=>{log.push("Volta tranquila.");resultado()}],
-   ["Passar na praia antes",()=>{S.cx=Math.max(0,S.cx-quantos*20);S.mo=clamp(S.mo+8);S.h=clamp(S.h+3);log.push("Teve mergulho antes de subir a serra.");tudo();resultado()},`${din(quantos*20)} · moral +8 · calor +3`,S.cx<quantos*20]]);
+   ["Passar na praia antes",()=>{S.cx=Math.max(0,S.cx-quantos*20);S.mo=clamp(S.mo+8);S.h=clamp(S.h+3);log.push("Teve mergulho antes de subir a serra.");tudo();resultado()},`${din(quantos*20)} · moral +8 · calor +3`,S.cx<quantos*20],...mais]);
   const pouso=quantos*40+gente;
-  modal("Volta para casa",`${topo(4)}${onibusSVG(quantos)}<p>Fim de jogo em ${cidade}.</p>`,[
+  modal("Volta para casa",`${topo(4)}${onibusSVG(quantos,leva.faixa>0)}<p>Fim de jogo em ${cidade}.</p>`,[
    ["Voltar direto",()=>{log.push("Volta tranquila.");resultado()}],
-   ["Dormir na cidade",()=>{S.cx=Math.max(0,S.cx-pouso);S.mo=clamp(S.mo+7);log.push(`A caravana conheceu ${cidade} antes de voltar.`);tudo();resultado()},`${din(pouso)} · moral +7`,S.cx<pouso]])};
+   ["Dormir na cidade",()=>{S.cx=Math.max(0,S.cx-pouso);S.mo=clamp(S.mo+7);log.push(`A caravana conheceu ${cidade} antes de voltar.`);tudo();resultado()},`${din(pouso)} · moral +7`,S.cx<pouso],...mais])};
 
  SOM.apito();if(fora)return caravana();
  prep();
@@ -1769,7 +2224,7 @@ svg.onwheel=e=>{e.preventDefault();zoom(e.deltaY>0?1.15:.87)};
 /* estado */
 let S=null,sel=null,aba="mapa",visto=null;
 const save=()=>store.set(KEY,S);
-const vazio=()=>({bonde:null,emb:null,viagens:[],ver:3,camp:null,faixa:null,eu:0,dia:1,ac:4,cx:0,m:0,mo:0,r:0,h:0,d:MAPA.map(bairro),dom:1,zv:2,plano:null,res:{},riv:T.map(t=>({m:t.m})),crew:[],up:{sede:0,bat:0,loja:0,jur:0},zl:{},ataques:[],news:[],div:0,tab:{},st:{brigas:0,festa:0},ach:[],fim:true});
+const vazio=()=>({bonde:null,emb:null,viagens:[],ver:3,camp:null,...matInicial(),eu:0,dia:1,ac:4,cx:0,m:0,mo:0,r:0,h:0,d:MAPA.map(bairro),dom:1,zv:2,plano:null,res:{},riv:T.map(t=>({m:t.m})),crew:[],up:{sede:0,bat:0,loja:0,jur:0},zl:{},ataques:[],news:[],div:0,tab:{},st:{brigas:0,festa:0},ach:[],fim:true});
 const membro=(usados,role,lv)=>({n:pick(APE.filter(a=>!usados.includes(a)))||"Novato "+rnd(10,99),role:role||pick(Object.keys(FUN)),lv:lv||rnd(1,2),w:0,p:0});
 function novo(eu){
  T.length=BASE;const t=T[eu],grande=t.c<4;S=vazio();passando=false;Object.assign(S,{eu,cx:grande?1800:1400,m:t.m,mo:72,r:grande?52:62,h:10,fim:false});
@@ -1777,7 +2232,7 @@ function novo(eu){
  S.d=semeia();novoCampeonato();gerarViagens();
  sel=idx(t.casa);aba="mapa";visto=null;news(`A temporada começou com o Paulistão. ${TNr(eu)} está na rua.`);save();tudo();centrar();ajuda("Bem-vindo, presidente");
 }
-function ajuda(t){modal(t||"Como jogar",`<p><b>Mapa:</b> toque num distrito ou cidade e use as 4 ações do dia. O <b style="color:var(--acc)">contorno tracejado</b> mostra onde você alcança.</p><p><b>Domínio:</b> cada bairro mostra a % e os sócios de cada torcida. Manda quem tiver a maior %, a partir de ${LIDERA}%. Os habitantes são do Censo 2022 do IBGE.</p><p><b>Reunião:</b> os líderes juntam o bonde no bairro e ganham domínio. Líder de nível alto e subsede na zona rendem mais. Em área rival, rende menos.</p><p><b>Bonde formado e subsede:</b> no bairro, fazem a sua % e os sócios crescerem todo dia.</p><p><b>Trilhos:</b> vá de trem a bairros distantes. Só em dia de jogo os rivais vão de trem ao estádio e dá para emboscar: é preciso ${MIN_EMB}% no bairro da estação, ou mais de ${MIN_VIZINHO}% num bairro vizinho. O ataque surpresa enfraquece o rival, e a emboscada acontece quando você encerra o dia.</p><p><b>Dinheiro:</b> cada território seu rende R$ 6 por dia e cada subsede mais R$ 40.</p><p><b>Zonas:</b> Central, Norte, Sul, Leste, Oeste Linha A, Oeste Linha B, Guarulhos e ABC. A torcida com o maior domínio somado numa zona ganha dinheiro a mais todo dia, desde que tenha pelo menos ${MIN_ZONA}; empate, ninguém ganha. Algumas cidades ficam fora.</p><p><b>Caravana:</b> jogo fora da Grande São Paulo pede estrada. Alugue o veículo, escolha os representantes do bonde e quantos sócios vão. A faixa vai junto: perdeu briga na viagem, ela fica com o rival até vocês vencerem ele. Viagens muito longas deixam os representantes fora por 1 ou 2 dias.</p><p><b>Bonde:</b> os integrantes que entram nas brigas, com a galera do local. Feridos e presos ficam fora.</p><p><b>Briga:</b> escolha quem vai e as armas. Arma dá força, mas chama a polícia e pode quebrar. Olheiro no bonde diminui o risco.</p><p><b>Agenda:</b> mostra o próximo jogo, o calendário e os jogos dos rivais, onde dá para marcar emboscada antes do dia (antecipada custa o triplo). Tem jogo a cada 3 dias: de janeiro a março o Paulistão, e de junho a dezembro o Brasileirão, com 38 rodadas.</p><p><b>Celular:</b> notícias e banco. <b>Grupo:</b> sede, metas e ranking.</p>${S.fund?"<p><b>Fundação:</b> suba os 4 degraus (aba Grupo). Churrasco e camisetas trazem dinheiro. Dá para atravessar território de quem é do mesmo clube.</p>":""}<p><small>⚔ no mapa é ataque marcado para o fim do dia. Calor 60 atrai batidas; 90 bane a torcida. Ficção.</small></p>`,[["Entendi"]])}
+function ajuda(t){modal(t||"Como jogar",`<p><b>Mapa:</b> toque num distrito ou cidade e use as 4 ações do dia. O <b style="color:var(--acc)">contorno tracejado</b> mostra onde você alcança.</p><p><b>Domínio:</b> cada bairro mostra a % e os sócios de cada torcida. Manda quem tiver a maior %, a partir de ${LIDERA}%. Os habitantes são do Censo 2022 do IBGE.</p><p><b>Reunião:</b> os líderes juntam o bonde no bairro e ganham domínio. Líder de nível alto e subsede na zona rendem mais. Em área rival, rende menos.</p><p><b>Bonde formado e subsede:</b> no bairro, fazem a sua % e os sócios crescerem todo dia.</p><p><b>Trilhos:</b> vá de trem a bairros distantes. Só em dia de jogo os rivais vão de trem ao estádio e dá para emboscar: é preciso ${MIN_EMB}% no bairro da estação, ou mais de ${MIN_VIZINHO}% num bairro vizinho. O ataque surpresa enfraquece o rival, e a emboscada acontece quando você encerra o dia.</p><p><b>Dinheiro:</b> cada território seu rende R$ 6 por dia e cada subsede mais R$ 40.</p><p><b>Zonas:</b> Central, Norte, Sul, Leste, Oeste Linha A, Oeste Linha B, Guarulhos e ABC. A torcida com o maior domínio somado numa zona ganha dinheiro a mais todo dia, desde que tenha pelo menos ${MIN_ZONA}; empate, ninguém ganha. Algumas cidades ficam fora.</p><p><b>Caravana:</b> jogo fora da Grande São Paulo pede estrada. Alugue o veículo, escolha os representantes do bonde, quantos sócios vão e o material. Viagens muito longas deixam os representantes fora por 1 ou 2 dias.</p><p><b>Material:</b> a torcida começa com 1 faixa, 1 bandeira e 1 bandeirão, e confecciona mais na aba Grupo. Levar material aumenta a festa e o perigo. Perdeu a briga, eles podem levar a faixa ou a bandeira; vença essa torcida para pegar de volta.</p><p><b>Troféus de guerra:</b> vença quem está com material em dia de jogo, ou ganhe uma emboscada, e poste a foto com o troféu de cabeça pra baixo. Quem perde uma emboscada pode voltar sem a camisa.</p><p><b>Caminhada e metrô:</b> nos jogos da Grande São Paulo a torcida vai de metrô, de ônibus fretado ou em caminhada, cantando pelo trajeto.</p><p><b>Bonde:</b> os integrantes que entram nas brigas, com a galera do local. Feridos e presos ficam fora.</p><p><b>Briga:</b> escolha quem vai e as armas. Arma dá força, mas chama a polícia e pode quebrar. Olheiro no bonde diminui o risco.</p><p><b>Agenda:</b> mostra o próximo jogo, o calendário e os jogos dos rivais, onde dá para marcar emboscada antes do dia (antecipada custa o triplo). Tem jogo a cada 3 dias: de janeiro a março o Paulistão, e de junho a dezembro o Brasileirão, com 38 rodadas.</p><p><b>Celular:</b> notícias e banco. <b>Grupo:</b> sede, metas e ranking.</p>${S.fund?"<p><b>Fundação:</b> suba os 4 degraus (aba Grupo). Churrasco e camisetas trazem dinheiro. Dá para atravessar território de quem é do mesmo clube.</p>":""}<p><small>⚔ no mapa é ataque marcado para o fim do dia. Calor 60 atrai batidas; 90 bane a torcida. Ficção.</small></p>`,[["Entendi"]])}
 function news(t){S.news.unshift(`Dia ${S.dia}: ${t}`);S.news.length=Math.min(S.news.length,30)}
 function toast(t){const c=$("#toasts"),d=document.createElement("div");d.textContent=t;c.append(d);while(c.children.length>3)c.firstChild.remove();setTimeout(()=>d.remove(),2800)}
 const avisa=t=>{news(t);toast(t)};
@@ -1884,11 +2339,11 @@ function pagina(){
   botao(b,"Quitar dívida",din(S.div),()=>{S.cx-=S.div;S.div=0;SOM.bom();save();tudo()},!S.div||S.cx<S.div);
   tit("Grupo de mensagens");const d=S.crew.find(c=>c.p),f=S.crew.find(c=>c.w);
   card([d&&`<b>Família do ${d.n}:</b> ele segue preso. Vão ajudar na defesa?`,f&&`<b>${f.n}:</b> tô de molho, mas já volto.`,S.h>=50&&"<b>Olheiro:</b> muita viatura perto da sede.",S.mo<40&&"<b>Geral:</b> o clima tá ruim, presidente.",`<b>Puxador:</b> ${ehJogo()&&meuJogoEm(proxK())?"hoje é dia! Ninguém falta.":"bora ensaiar pro próximo jogo."}`].filter(Boolean).map(m=>`<div class="msg">${m}</div>`).join(""));
+  telaRede(card,tit);
   tit("Notícias");card(S.news.map(n=>{const m=n.match(/^(Dia \d+): (.*)$/);return`<div class="news"><b>${m?m[1]:""}</b><span>${esc(m?m[2]:n)}</span></div>`}).join("")||"Nada ainda.");
  }else{
   if(S.fund){tit("Sua fundação");card(`${arquibancada(S.fund.deg)}${pequena()?`<p><small>Para virar <b>${DEGRAUS[S.fund.deg+1]}</b>:</small></p>${listaReq()}<small>Toque num território seu no mapa para fazer churrasco ou vender camisetas.</small>`:"<p><small>Sua turma virou organizada. Agora é brigar pelo topo do ranking.</small></p>"}`)}
-  tit("A faixa");const fx=card(S.faixa?`<small style="color:var(--bad)">Com ${TN(S.faixa.por)}, desde a briga em ${S.faixa.onde}.</small>`:`${faixaHTML()}<small>Vai em toda caravana. ${(S.st.ufs||[]).length?`Já foi a: ${S.st.ufs.join(", ")}.`:"Ainda não saiu do estado."}</small>`);
-  if(S.faixa)botao(fx,"Fazer uma faixa nova",din(preco(300,100)),()=>{S.cx-=preco(300,100);S.faixa=null;SOM.bom();avisa("A faixa nova ficou pronta.");save();tudo()},S.cx<preco(300,100)||S.fim);
+  telaMaterial(card,tit);
   tit("Zonas");
   ZONAS.forEach(z=>{const t=dominio(z.k),l=lider(z.k),meu=t[S.eu],min=minZona(z.k),topo=Math.max(...t,min),barra=(i,v)=>`<div class="zl"><span>${i===S.eu?"Vocês":TN(i)}</span><div class="bar thin"><i style="width:${v/topo*100}%;background:${COR(i)}"></i></div><b>${v}</b></div>`;
    let maior=-1;t.forEach((v,i)=>{if(i!==S.eu&&v>0&&(maior<0||v>t[maior]))maior=i});
@@ -1910,20 +2365,20 @@ function verZona(z){aba="mapa";const meu=S.d.findIndex((d,i)=>MAPA[i].z===z.k&&d
 function ordem(){return T.map((t,i)=>i).sort((a,b)=>pontos(b)-pontos(a))}
 function ranking(){return `<table><tr><th>Torcida</th><th>Áreas</th><th>Pontos</th></tr>${ordem().map((i,k)=>`<tr class="${i===S.eu?"eu":""}"><td>${k+1}. ${dot(i)}${TN(i)}</td><td>${meus(i)}</td><td>${pontos(i)}</td></tr>`).join("")}</table>`}
 function metas(){return[["Dominar 12 territórios",meus()>=12,`${meus()}/12`],["Vencer 15 confrontos",S.st.brigas>=15,`${S.st.brigas}/15`],["Fazer uma festa nota 90",S.st.festa>=90,`melhor nota: ${S.st.festa}`],["Seu clube campeão",Object.values(S.camp?.campeao||{}).includes(T[S.eu].c),"Paulistão ou Brasileirão"],["Torcida no top 3 do ranking",S.dia>=FIM&&ordem().indexOf(S.eu)<3,`agora: ${ordem().indexOf(S.eu)+1}º`]]}
-const CONQ=[["Batismo de rua",()=>S.st.brigas>=1,"vença 1 confronto"],["Dono da quebrada",()=>meus()>=8,"domine 8 territórios"],["Mil sócios",()=>S.m>=1000,"chegue a 1.000 sócios"],["Arquibancada tremendo",()=>S.st.festa>=90,"festa nota 90"],["Caixa forte",()=>S.cx>=6000,"junte R$ 6.000"],["Do zero",()=>S.fund?.deg>=3,"funde uma torcida e chegue a Organizada"],["Dono dos trilhos",()=>(S.st.emboscadas||0)>=3,"vença 3 emboscadas nas estações"],["Pé na estrada",()=>(S.st.onibus||0)>=3,"leve 3 veículos numa caravana"],["Sem fronteira",()=>(S.st.ufs||[]).length>=4,"leve a caravana a 4 outros estados"],["Faixa de volta",()=>(S.st.faixas||0)>=1,"retome a faixa de quem levou"],...ZONAS.map(z=>[`Domínio: ${z.n}`,()=>lider(z.k)===S.eu,`tenha o maior domínio da região, com ${z.min||MIN_ZONA} ou mais`])];
+const CONQ=[["Batismo de rua",()=>S.st.brigas>=1,"vença 1 confronto"],["Dono da quebrada",()=>meus()>=8,"domine 8 territórios"],["Mil sócios",()=>S.m>=1000,"chegue a 1.000 sócios"],["Arquibancada tremendo",()=>S.st.festa>=90,"festa nota 90"],["Caixa forte",()=>S.cx>=6000,"junte R$ 6.000"],["Do zero",()=>S.fund?.deg>=3,"funde uma torcida e chegue a Organizada"],["Dono dos trilhos",()=>(S.st.emboscadas||0)>=3,"vença 3 emboscadas nas estações"],["Pé na estrada",()=>(S.st.onibus||0)>=3,"leve 3 veículos numa caravana"],["Sem fronteira",()=>(S.st.ufs||[]).length>=4,"leve a caravana a 4 outros estados"],["Faixa de volta",()=>(S.st.faixas||0)>=1,"retome uma faixa ou bandeira de quem levou"],["Troféu na parede",()=>(S.st.trofeus||0)>=1,"tome o material ou a camisa de um rival"],...ZONAS.map(z=>[`Domínio: ${z.n}`,()=>lider(z.k)===S.eu,`tenha o maior domínio da região, com ${z.min||MIN_ZONA} ou mais`])];
 function conquistas(){checaZonas();CONQ.forEach(([n,f])=>{if(f()&&!S.ach.includes(n)){S.ach.push(n);SOM.bom();avisa(`🏆 Conquista: ${n}`)}})}
 
 /* quem torce para cada clube */
 const torcedores=ci=>T.reduce((s,t,i)=>s+(t.c===ci?(S.crew.length?(i===S.eu?S.m:S.riv[i].m):t.m):0),0);
 
 /* confronto */
-function briga({rival,local,enemy,ataque,so,max},prox){
+function briga({rival,local,enemy,ataque,so,max,jogo,emboscada},prox){
  let ids=so?so.filter(k=>ok(S.crew[k])):melhores(),risco=0;
  const galera=()=>Math.max(2,Math.min(Math.round((S.mo+S.r)/14),pequena()?Math.floor(S.m/8):99,max??99)),nRival=Math.max(6,Math.min(22,Math.round(enemy/15)));
  const armados=()=>ids.filter(k=>S.crew[k].a).length;
  const calcRisco=()=>Math.max(5,Math.min(75,Math.round(8+S.h*.4+armados()*5+Math.max(0,ids.length-6)*2-(ids.some(k=>S.crew[k].role==="O")?10:0))));
  const nova=()=>{risco=calcRisco();return criaLuta({meus:ids.map(k=>({...S.crew[k],f:forca(S.crew[k]),k})),galera:galera(),nRival,forcaRival:Math.max(10,(enemy-30)/10),venceu:rnd(1,100)<=chance(poder(ids),enemy),policia:rnd(1,100)<=risco,corA:COR(S.eu),corB:COR(rival),nomeBase:local+S.dia})};
- const fugir=()=>{S.r=clamp(S.r-4);S.mo=clamp(S.mo-3);avisa(`Recuamos em ${local}.`);save();tudo();prox(false)};
+ const fugir=()=>{S.r=clamp(S.r-4);S.mo=clamp(S.mo-3);avisa(`Recuamos em ${local}.`);const p=jogo&&correria(rival,local,jogo.leva);save();tudo();prox(false,p?[p]:[])};
 
  const fim=L=>{const venceu=L.venceu,jur=S.up.jur,feridos=[],presos=[],subiu=[],quebrou=[],arm=armados();
   ids.forEach(k=>{const c=S.crew[k],caiu=L.caidos.has(k),base=(venceu?14:32)*(caiu?1.6:.6);
@@ -1933,10 +2388,14 @@ function briga({rival,local,enemy,ataque,so,max},prox){
    if(c.a&&rnd(1,100)<=25){quebrou.push(`A arma de ${c.n} quebrou (${ARMAS[c.a].n})`);delete c.a}});
   const destaque=ids.filter(k=>L.dano[k]).sort((a,b)=>L.dano[b]-L.dano[a])[0];
   const calor=rnd(8,13)+Math.min(5,arm);S.h=clamp(S.h+calor);
-  if(venceu){S.r=clamp(S.r+8);S.mo=clamp(S.mo+7);S.st.brigas++;retomaFaixa(rival)}else{S.r=clamp(S.r-6);S.mo=clamp(S.mo-8)}
+  let perdidos=[],ganhos=[],voltou=null;
+  if(venceu){S.r=clamp(S.r+8);S.mo=clamp(S.mo+7);S.st.brigas++;voltou=recupera(rival);ganhos=captura(rival,jogo?jogo.eles:nada(),local,emboscada)}
+  else{S.r=clamp(S.r-6);S.mo=clamp(S.mo-8);
+   const p=jogo&&tomaMaterial(rival,local,jogo.leva);if(p)perdidos.push(p);
+   if(emboscada&&ids.length&&rnd(1,100)<=70)perdidos.push(tomaCamisa(rival,local,S.crew[pick(ids)].n))}
   ataque&&ataque(venceu);news(`${venceu?"Vitória":"Derrota"} em ${local} contra ${TNr(rival)}.`);conquistas();save();tudo();
   const linhas=(lista,cls)=>lista.map(t=>`<li class="${cls}">${t}</li>`).join("");
-  modal(venceu?"Vitória!":"Derrota",`<div class="row">${brasao(S.eu,48)}<div class="grow" style="text-align:center">${local}, contra ${TN(rival)}.<small>${L.policia?"A polícia chegou e encerrou a briga.":venceu?"O bonde deles debandou.":"Seu bonde teve que sair."}</small></div>${brasao(rival,48)}</div><p style="text-align:center">${venceu?"Respeito +8 · Moral +7":"Respeito −6 · Moral −8"} · Calor +${calor}</p><p style="text-align:center">Feridos: <b>${feridos.length}</b> · Presos: <b>${presos.length}</b></p><ul class="relato">${destaque!=null?`<li class="bom">${S.crew[destaque].n} foi o destaque da briga</li>`:""}${linhas(subiu,"bom")}${linhas(feridos,"mau")}${linhas(presos,"mau")}${linhas(quebrou,"")}</ul>`,[["Continuar",()=>prox(venceu)]]);
+  modal(venceu?"Vitória!":"Derrota",`<div class="row">${brasao(S.eu,48)}<div class="grow" style="text-align:center">${local}, contra ${TN(rival)}.<small>${L.policia?"A polícia chegou e encerrou a briga.":venceu?"O bonde deles debandou.":"Seu bonde teve que sair."}</small></div>${brasao(rival,48)}</div><p style="text-align:center">${venceu?"Respeito +8 · Moral +7":"Respeito −6 · Moral −8"} · Calor +${calor}</p><p style="text-align:center">Feridos: <b>${feridos.length}</b> · Presos: <b>${presos.length}</b></p><ul class="relato">${destaque!=null?`<li class="bom">${S.crew[destaque].n} foi o destaque da briga</li>`:""}${linhas(subiu,"bom")}${linhas(feridos,"mau")}${linhas(presos,"mau")}${linhas(quebrou,"")}</ul>${espolio(perdidos,ganhos,voltou)}`,botoesEspolio(ganhos,()=>prox(venceu,perdidos,ganhos)));
   SOM[venceu?"bom":"ruim"]();if(venceu)confete()};
 
  const trocaArma=k=>{const c=S.crew[k],opcoes=Object.entries(ARMAS).map(([id,a])=>[`${a.n} · ${din(a.p)}`,()=>{S.cx-=a.p;c.a=id;SOM.acao();save();tudo();escolha()},`força +${a.f}${c.a===id?" · já está com essa":""}`,c.a===id||S.cx<a.p]);
@@ -1962,7 +2421,7 @@ function briga({rival,local,enemy,ataque,so,max},prox){
     botao(d,"Trocar arma","",()=>trocaArma(k),false,"arma");C.append(d)})};
   des()};
 
- const arena=L=>{L.local=local;
+ const arena=L=>{L.local=local;L.material=jogo;
   modal("Briga",`<div class="placarluta">${brasao(S.eu,26)}<b id="pa"></b><span id="rel">1:00</span><b id="pb"></b>${brasao(rival,26)}</div><div class="tela"><canvas id="cv" width="${LW*2}" height="${LH*2}" aria-label="Briga em ${esc(local)}"></canvas><div class="faixa" id="faixa" hidden></div></div><div class="chips" id="chips">${ids.map(k=>`<span data-k="${k}">Nv ${S.crew[k].lv} · ${S.crew[k].n}</span>`).join("")}</div><div class="ctrl"><button id="vel">▶ 1x</button><button id="pula">⏭ Pular pro resultado</button></div>`,[]);
   $("#box").classList.add("luta");
   const cv=$("#cv"),g=cv.getContext("2d");g.scale(2,2);
@@ -2001,7 +2460,7 @@ function virar(depois){
  S.h=clamp(S.h-2-S.up.sede);S.mo=clamp(S.mo-(S.mo>60?2:0));S.r=clamp(S.r-(S.r>60?1:0));S.div=Math.round(S.div*1.02);
  if(S.cx<0){S.cx=0;S.mo=clamp(S.mo-8)}
  S.crew.forEach(c=>{if(c.w)c.w--;if(c.p)c.p--;if(c.v)c.v--});
- rivais();const novos=crescer();
+ rivais();diaMaterial();const novos=crescer();
  const segue=()=>{S.dia++;if(S.camp.comp==="P"&&S.dia>ULTIMO_P&&S.dia<=FIM)iniciaBrasileirao();S.ac=4;passando=false;S.bonde=null;gerarViagens();conquistas();
   if(S.h>=90)return acabar("Torcida banida","A Justiça baniu a torcida dos estádios.");
   if(S.cx<=0&&S.mo<=10)return acabar("A torcida acabou","Sem dinheiro e sem moral, a diretoria se desfez.");
@@ -2021,8 +2480,8 @@ function rivais(){
   if(rnd(1,100)<=3){const op=S.d.map((d,j)=>j).filter(j=>S.d[j].o>=0&&S.d[j].o!==i&&MAPA[j].v.some(v=>S.d[v].o===i));if(op.length)ganha(S.d[pick(op)],i,rnd(3,7))}
   if(rnd(1,100)<=2&&S.d.filter(d=>d.bd[i]).length<4){const op=S.d.filter(d=>d.o===i&&!d.bd[i]);if(op.length)pick(op).bd[i]=1}});
  ZONAS.forEach(z=>{const l=lider(z.k);if(l>=0&&l!==S.eu)S.riv[l].m+=3});
- if(S.dia>3&&!S.ataques.length&&rnd(1,100)<=(S.fund?[0,4,9,9][S.fund.deg]:9)){const op=[];S.d.forEach((d,j)=>{if(d.o===S.eu)MAPA[j].v.forEach(v=>{const o=S.d[v].o;if(o>=0&&!amigo(o))op.push({alvo:j,de:o})})});
-  if(op.length){const a=pick(op);S.ataques.push(a);SOM.alerta();avisa(`${TNr(a.de)} anunciou ataque em ${MAPA[a.alvo].n}.`)}}
+ if(S.dia>3&&!S.ataques.length&&rnd(1,100)<=(S.fund?[0,4,9,9][S.fund.deg]:9)+(S.fund&&S.fund.deg<1?0:S.raiva*3)){const op=[];S.d.forEach((d,j)=>{if(d.o===S.eu)MAPA[j].v.forEach(v=>{const o=S.d[v].o;if(o>=0&&!amigo(o))op.push({alvo:j,de:o})})});
+  if(op.length){const bravos=op.filter(o=>S.odio[o.de]),a=pick(bravos.length&&rnd(0,2)?bravos:op);S.ataques.push(a);SOM.alerta();avisa(`${TNr(a.de)} anunciou ataque em ${MAPA[a.alvo].n}.`)}}
 }
 
 /* eventos */
@@ -2085,6 +2544,8 @@ if(S&&S.d&&!S.dom){S.d=S.d.map(d=>d.p?d:apura({p:d.o>=0?{[d.o]:d.f}:{},sd:d.o>=0
 if(S&&S.d&&S.zv!==2){S.zl={};ZONAS.forEach(z=>S.zl[z.k]=lider(z.k));S.zv=2;save()}
 if(S&&S.crew&&S.crew.length&&!S.viagens){S.bonde=S.emb=null;gerarViagens();save()}
 /* jogo salvo antes do Paulistão e do Brasileirão */
-if(S&&S.crew&&S.crew.length&&!S.camp){const acabou=S.fim;S.dia=acabou?FIM:1;S.emb=S.plano=S.bonde=null;S.viagens=[];S.faixa=null;S.crew.forEach(c=>delete c.v);novoCampeonato();if(!acabou)news("Calendário novo: Paulistão e Brasileirão. A temporada recomeça em janeiro e a torcida continua como estava.");gerarViagens();save()}
+if(S&&S.crew&&S.crew.length&&!S.camp){const acabou=S.fim;S.dia=acabou?FIM:1;S.emb=S.plano=S.bonde=null;S.viagens=[];S.crew.forEach(c=>delete c.v);novoCampeonato();if(!acabou)news("Calendário novo: Paulistão e Brasileirão. A temporada recomeça em janeiro e a torcida continua como estava.");gerarViagens();save()}
+/* jogo salvo antes do material: ganha o kit inicial, e a faixa que estava com um rival continua com ele */
+if(S&&S.crew&&!S.mat){Object.assign(S,matInicial());if(S.faixa){S.mat.faixa=0;S.perdas.push({t:"faixa",por:S.faixa.por,onde:S.faixa.onde,dia:S.dia})}delete S.faixa;save()}
 if(S){tudo();centrar()}else{S=vazio();tudo();centrar(900);escolher()}
 </script></body></html>
