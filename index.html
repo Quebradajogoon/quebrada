@@ -942,7 +942,6 @@ const Luta3D=(()=>{
    poe("caixa",m(cb,T(x,.092,.262),RZ(bravo?(x>0?.3:-.3):0)),.115,.03,.02,cabelo,a)}
   if(f.pose?f.grita||festa:festa||marcha||f.dor>0||murro)poe("bola",m(cb,T(0,-.115,.25)),.095,.085,.05,mix("#4a1c1c"),a);
   else poe("caixa",m(cb,T(0,-.11,.264)),.1,.024,.018,mix("#5b2320"),a);
-  for(const x of [-.185,.185])poe("bola",m(cb,T(x,-.075,.215)),.075,.042,.035,mix("#e58a7c"),a);
   if(f.v.barba){poe("meia",m(cb,T(0,-.13,.005),RX(Math.PI)),.53,.34,.5,cabelo,a)}
   if(f.v.bone){poe("meia",m(cb,T(0,.11,-.005),RX(-.1)),.63,.44,.61,camisa,a);poe("caixa",m(cb,T(0,.14,.33),RX(.1)),.34,.04,.22,outra,a);poe("bola",m(cb,T(0,.02,-.09)),.57,.34,.45,cabelo,a)}
   else if(!f.v.careca){poe("meia",m(cb,T(0,.07,-.02),RX(-.32)),.63,.5,.61,cabelo,a);poe("bola",m(cb,T(0,.04,-.1)),.56,.42,.42,cabelo,a)}
@@ -1134,54 +1133,33 @@ const Luta3D=(()=>{
  const figura=(x,d,cor,nome,extra)=>Object.assign({x:x/EX,z:d/EZ,time:1,cor,v:visual(nome),alvo:null,caiu:0,dor:0,soco:0},extra);
  const figurante=(f,t)=>boneco(f,t,0,false,f.festa,true);
 
- /* ---------- a foto do troféu: a quadra de quem tomou, o mural e o material de cabeça pra baixo ---------- */
- const CLIMA_FOTO={ceu:["#07080f","#141726","#242a40"],sol:[.86,.8,.72],amb:[.6,.6,.7],chao:[.34,.3,.28],nevoa:"#161826",fog:[18,48],dir:[.22,.62,.75]};
- function pintaMural(g,w,h,r,de,bairro){
-  const c=COR(de),escura=!clara(c),forte=escura?c:"#15171c",fraca=escura?"#f4f3ee":c==="#e6e8ec"?"#f4f3ee":c,nome=TNr(de).toUpperCase(),sg=TS(de);
-  const esc2=(t,x,y,tam,cor,max,traco,grossa)=>{g.font=`900 ${tam}px ${FONTE3D}`;g.textAlign="center";g.textBaseline="middle";g.lineJoin="round";
-   if(traco){g.fillStyle="#000a";g.fillText(t,x+9,y+10,max);g.strokeStyle=traco;g.lineWidth=grossa||tam/7;g.strokeText(t,x,y,max)}g.fillStyle=cor;g.fillText(t,x,y,max)};
-  /* reboco pintado */
-  g.fillStyle="#d9d4c8";g.fillRect(0,0,w,h);for(let i=0;i<2600;i++){g.fillStyle=i%2?"#00000010":"#ffffff20";g.fillRect(r(0,w),r(0,h),r(2,7),r(2,5))}
-  const ceu=g.createLinearGradient(0,0,0,h*.62);ceu.addColorStop(0,"#0f1b3d");ceu.addColorStop(1,"#2b4a86");g.fillStyle=ceu;g.fillRect(0,40,w,h*.55);
-  /* raios atrás do símbolo */
-  g.save();g.translate(w/2,250);g.globalAlpha=.16;g.fillStyle="#fff";for(let i=0;i<24;i+=2){g.beginPath();g.moveTo(0,0);g.arc(0,0,720,i*Math.PI/12,(i+1)*Math.PI/12);g.fill()}g.restore();
-  g.fillStyle=c;g.fillRect(0,40,w,26);g.fillRect(0,h*.62,w,30);g.fillStyle="#fff";g.fillRect(0,66,w,9);g.fillRect(0,h*.62-9,w,9);
-  /* nome gigante */
-  esc2(nome,w/2,390,170,"#f6f5f0",w*.62,"#0d0e13",26);g.font=`900 170px ${FONTE3D}`;g.lineWidth=6;g.strokeStyle=c;g.strokeText(nome,w/2,390,w*.62);
-  /* símbolo no alto, como o mascote do mural */
-  g.save();g.translate(w/2-100,112);g.scale(2,2);const sim=new Path2D(SIMB[simboloDe(de)]||SIMB.estrela);g.lineJoin="round";g.strokeStyle="#0d0e13";g.lineWidth=11;g.stroke(sim);g.fillStyle="#f6f5f0";g.fill(sim,"evenodd");g.strokeStyle=c;g.lineWidth=2.2;g.stroke(sim);g.restore();
-  /* corrente */
-  g.lineWidth=7;for(let x=60,i=0;x<w-60;x+=34,i++){g.strokeStyle="#0d0e13";g.beginPath();g.ellipse(x,492+Math.sin(x/w*Math.PI)*14,i%2?11:22,i%2?15:10,0,0,7);g.stroke();g.strokeStyle="#c9ccd4";g.lineWidth=3;g.stroke();g.lineWidth=7}
-  /* brasões dos dois lados */
-  for(const lado of [-1,1])for(let i=0;i<4;i++){const x=w/2+lado*(360+i*165),y=585;g.fillStyle="#f6f5f0";g.beginPath();g.arc(x,y,66,0,7);g.fill();g.lineWidth=12;g.strokeStyle="#0d0e13";g.stroke();g.lineWidth=5;g.strokeStyle=c;g.beginPath();g.arc(x,y,52,0,7);g.stroke();esc2(i%2?sg:"T"+sg.slice(-1),x,y+3,46,"#0d0e13",86)}
-  for(const lado of [-1,1]){const x=w/2+lado*w*.34;esc2(sg,x,255,140,c,280,"#f6f5f0",22)}
-  esc2("SEDE · "+bairro.toUpperCase(),w/2,464,34,"#f6f5f0",420,"#0d0e13");
-  /* respingos e tinta escorrendo */
-  for(let i=0;i<420;i++){g.globalAlpha=r(.2,.7);g.fillStyle=i%3?c:"#fff";g.beginPath();g.arc(r(0,w),r(44,h*.66),r(1,4),0,7);g.fill()}
-  g.globalAlpha=.85;g.fillStyle=c;for(let i=0;i<60;i++){const x=r(0,w),l=r(14,90);g.fillRect(x,h*.62+28,r(4,9),l);g.beginPath();g.arc(x+3,h*.62+28+l,5,0,7);g.fill()}g.globalAlpha=1;
-  const s=g.createLinearGradient(0,h*.55,0,h);s.addColorStop(0,"#0000");s.addColorStop(1,"#0008");g.fillStyle=s;g.fillRect(0,h*.55,w,h*.45);
-  for(const x of [w*.25,w*.75]){const l=g.createRadialGradient(x,40,10,x,40,520);l.addColorStop(0,"#ffe9b866");l.addColorStop(1,"#ffe9b800");g.fillStyle=l;g.fillRect(x-520,40,1040,560)}
+ /* ---------- a foto do troféu: o material de cabeça pra baixo, na frente da sede, na estação ou na arquibancada.
+    O cenário vem do motor da sede (Casa3D); aqui entram a turma, o material e as sombras no chão ---------- */
+ const CLIMA_FOTO={
+  sede:{sol:[.96,.88,.76],amb:[.64,.66,.74],chao:[.38,.33,.3],nevoa:"#c9d3df",fog:[40,90],dir:[.42,.68,.6]},
+  estacao:{sol:[.6,.6,.6],amb:[.76,.77,.82],chao:[.46,.45,.43],nevoa:"#8a8f99",fog:[40,90],dir:[.14,.8,.58]},
+  arquibancada:{sol:[.94,.85,.74],amb:[.62,.66,.8],chao:[.34,.3,.27],nevoa:"#8fa8cc",fog:[40,90],dir:[.35,.72,.6]}};
+ /* [olho, mira, abertura] da foto grande e da foto de camisa, que chega perto */
+ const CAMERAS={sede:[[[0,2.1,3.9],[0,2.55,-3],48],[[0,1.5,1],[0,1.86,-3],50]],
+  arquibancada:[[[0,2.4,3.9],[0,3,-3],46],[[0,1.7,.8],[0,1.95,-3],50]]};
+ CAMERAS.estacao=CAMERAS.sede;
+ const RECUO=5.6; /* quanto o cenário fica atrás: z do cenário = z da turma + RECUO */
+ /* a Luz aparece como a estação de tijolo dos trens, mesmo tendo metrô também */
+ function estacaoFoto(nome){
+  const e=estacaoDe("Estação "+nome),id=nome==="Luz"&&REDE.Luz.l.find(x=>{const n=+x.slice(1);return n>=7&&n!==15}),l=id&&LINHAS.find(x=>x.id===id);
+  return l?{...e,linha:`Linha ${+id.slice(1)}-${l.n}`,cor:l.cor,num:+id.slice(1),metro:false}:e;
  }
- function montaFoto(p){
-  const de=p.de,vit=p.vitima,cv=COR(vit),sede=de<100&&S.sede?MAPA[sedeDe(de)].n:TQ(de).casa; /* 100 em diante: torcidas de outros estados */
-  trocaCena("foto|"+de+"|"+vit+"|"+p.t,CLIMA_FOTO,reg=>{
-   reg("mural",2040,900,(g,w,h,r)=>pintaMural(g,w,h,r,de,sede));
+ function montaFoto(p,fundo){
+  const de=p.de,vit=p.vitima,cv=COR(vit);
+  trocaCena("foto|"+de+"|"+vit+"|"+p.t+"|"+fundo,CLIMA_FOTO[fundo],reg=>{
    if(p.t==="camisa")reg("item",400,400,(g,w,h,r)=>{g.fillStyle=cv;g.fillRect(0,0,w,h);const t2=tinta(cv);g.fillStyle=t2;g.fillRect(110,252,180,16);g.fillRect(0,100,100,14);g.fillRect(300,100,100,14);
      g.font=`900 96px ${FONTE3D}`;g.textAlign="center";g.textBaseline="middle";g.fillText(TS(vit),200,195,190);g.font=`700 30px ${FONTE3D}`;g.fillText(TNr(vit).toUpperCase(),200,302,190);
      for(let i=0;i<700;i++){g.fillStyle="#00000014";g.fillRect(r(0,w),r(0,h),4,3)}});
    else{const[w,h]=p.t==="faixa"?[2040,375]:[900,600];reg("item",w,h,g=>g.drawImage(arteCanvas(vit,p.t),0,0,w,h))}
-   reg("quadra",512,512,(g,w,h,r)=>{g.scale(w/900,h/900);w=h=900;g.fillStyle="#4a5260";g.fillRect(0,0,w,h);for(let i=0;i<5200;i++){g.fillStyle=i%2?"#0000001e":"#ffffff14";g.fillRect(r(0,w),r(0,h),r(2,6),r(2,5))}
-    g.strokeStyle="#e8e6df";g.lineWidth=8;g.strokeRect(60,60,w-120,h-120);g.beginPath();g.arc(w/2,h*.62,130,0,7);g.stroke();g.beginPath();g.moveTo(60,h*.62);g.lineTo(w-60,h*.62);g.stroke()});
    reg("pavilhao",480,320,g=>g.drawImage(arteCanvas(de,"bandeira"),0,0,480,320));
    reg("pano",1000,180,g=>g.drawImage(arteCanvas(de,"faixa"),0,0,1000,180));
   },F=>{
-   const{parede,chao,caixa,quad,P,vert,uv,cor}=F;
-   chao(-12,12,-9,9,-.02,"branco","#2b2f38");chao(-6.5,6.5,-4,7,0,"quadra");
-   const desce=p.t==="camisa"?.8:0; /* na foto da camisa a câmera chega perto: o mural desce para o nome aparecer */
-   parede(-6.5,6.5,-desce,6-desce,7,"mural");
-   for(const l of [-1,1])quad(P(l*6.5,6,l<0?-2:7),P(l*6.5,6,l<0?7:-2),P(l*6.5,0,l<0?7:-2),P(l*6.5,0,l<0?-2:7),"branco","#343846");
-   parede(-12,12,6,11,7.05,"branco","#1a1d29");caixa(0,6,6.8,13.4,.22,.3,"#5d606b");
-   for(const x of [-3.4,3.4]){caixa(x,5.55,6.6,.06,.45,.06,"#2a2d35");caixa(x,5.42,6.45,.6,.16,.4,acende(rgb("#ffeec2")))}
+   const{caixa,P,vert,uv,cor}=F;
    /* apoios de quem segura no alto */
    if(p.t==="bandeira")for(const x of [-2.08,2.08]){caixa(x,0,3.95,.85,1.3,.7,"#3b3f4c");caixa(x,1.3,3.95,.95,.1,.8,"#7d828e")}
    else if(p.t==="faixa")caixa(0,0,4.05,6.6,.5,.7,"#3b3f4c");
@@ -1195,33 +1173,40 @@ const Luta3D=(()=>{
  }
  function foto(p){
   if(!liga())return null;
-  const de=p.de,vit=p.vitima,c=COR(de);montaFoto(p);
+  const de=p.de,vit=p.vitima,c=COR(de),fundo=fundoDe(p),perto=p.t==="camisa",[olho,mira,abre]=CAMERAS[fundo][perto?1:0];
+  const onde=de<100&&S.sede?MAPA[sedeDe(de)].n:TQ(de).casa; /* 100 em diante: torcidas de outros estados */
+  const cenario=Casa3D.fundoFoto({tipo:fundo,t:de,onde,est:fundo==="estacao"?estacaoFoto(estacaoDaFoto(p)):null,olho:[0,olho[1],olho[2]+RECUO],alvo:[0,mira[1],mira[2]+RECUO],fov:abre*Math.PI/180,W:800,H:520});
+  montaFoto(p,fundo);
   for(const x of Object.values(malhas))x.qt=0;
-  const panos=[],G=(x,d,i,extra)=>figurante(figura(x,d,c,((i+1)*7919+de*613)%99991+"f",extra),i*.37),em="em_pe";
+  const panos=[],pes=[],em="em_pe",G=(x,d,i,extra)=>{pes.push([x,extra.y||0,d,.5]);figurante(figura(x,d,c,((i+1)*7919+de*613)%99991+"f",extra),i*.37)};
   /* o material, de cabeça pra baixo */
   const vira=(x0,x1,y0,y1,d,cols,lin,caida,dobra)=>ondula(panos,"item",cols,lin,(u,w)=>{const a=1-u,b=1-w;return[x0+(x1-x0)*a,y1-(y1-y0)*b-Math.sin(Math.PI*a)*caida*(1-b*.4),-d+Math.sin(a*17+b*3)*dobra+Math.sin(b*9)*dobra*.6]});
-  if(p.t==="faixa"){vira(-3,3,.5,1.6,3.45,40,6,.08,.018);
+  if(p.t==="faixa"){pes.push([-2,0,4.05,1.5],[0,0,4.05,1.5],[2,0,4.05,1.5]);vira(-3,3,.5,1.6,3.45,40,6,.08,.018);
    [-2.95,-1.75,-.6,.6,1.75,2.95].forEach((x,i)=>G(x,4.05,i,{pose:em,y:.5,braco:"mostra",grita:i===2}));
    G(-3.65,2.85,6,{pose:"ajoelha",braco:"joelho",gira:.35});G(3.65,2.85,7,{pose:"ajoelha",braco:"joelho",gira:-.35});
    G(-3.85,3.9,8,{pose:em,braco:"punho",gira:.2,grita:true});G(3.85,3.9,9,{pose:em,braco:"cruza",gira:-.2})}
-  else if(p.t==="bandeira"){vira(-1.8,1.8,.35,2.75,3.55,24,16,.06,.045);
+  else if(p.t==="bandeira"){pes.push([-2.08,0,3.95,.7],[2.08,0,3.95,.7]);vira(-1.8,1.8,.35,2.75,3.55,24,16,.06,.045);
    for(const l of [-1,1]){G(l*2.02,3.85,l+1,{pose:em,y:1.4,braco:"mostra",gira:-l*.18});
     G(l*2.25,2.75,l+4,{pose:"ajoelha",braco:"joelho",gira:-l*.3});G(l*3.15,2.5,l+7,{pose:"ajoelha",braco:l<0?"cruza":"joelho",gira:-l*.42});G(l*3.3,3.7,l+10,{pose:em,braco:l<0?"punho":"cruza",gira:-l*.25,grita:l<0})}}
   else for(const l of [-1,1])G(l*.72,3.85,l+1,{pose:em,braco:l<0?"segE":"segD",gira:-l*.1,grita:l<0}); /* só dois, segurando */
-  /* bandeiras de quem tomou e a faixa deles no chão da frente */
-  if(p.t!=="camisa")for(const l of [-1,1]){const x=l*4.9,d=4.7;poe("cano",T(x,1.9,-d),.09,3.8,.09,rgb("#d9dbe2"));
-   ondula(panos,"pavilhao",12,6,(u,w)=>{const s=l<0?u:1-u;return[x-l*s*1.5,3.5-w*1.05-s*.14+Math.sin(s*7)*.07*s,-d+Math.sin(s*6+l)*.24*s]})}
-  if(p.t!=="camisa")ondula(panos,"pano",20,3,(u,w)=>[-2.5+5*u,.05+(1-w)*.32+Math.sin(u*14)*.012,-(1.55+(1-w)*.55)]);
-  const perto=p.t==="camisa",olho=perto?[0,1.42,-.35]:[0,2.75,3.6],mira=perto?[0,1.04,-3.6]:[0,1.6,-3],VP=m4mul(persp(45*Math.PI/180,800/520,.5,90),olha(olho,mira));
-  quadro3d(VP,olho,CLIMA_FOTO,800,520,panos);
+  /* na estação a turma leva as próprias bandeiras e estende a faixa no chão; na sede e no estádio elas já estão lá */
+  if(fundo==="estacao"&&!perto){for(const l of [-1,1]){const x=l*4.9,d=4.7;poe("cano",T(x,1.9,-d),.09,3.8,.09,rgb("#d9dbe2"));
+    ondula(panos,"pavilhao",12,6,(u,w)=>{const s=l<0?u:1-u;return[x-l*s*1.5,3.5-w*1.05-s*.14+Math.sin(s*7)*.07*s,-d+Math.sin(s*6+l)*.24*s]})}
+   ondula(panos,"pano",20,3,(u,w)=>[-2.5+5*u,.05+(1-w)*.32+Math.sin(u*14)*.012,-(2.45+(1-w)*.55)])}
+  const VP=m4mul(persp(abre*Math.PI/180,800/520,.5,90),olha(olho,mira));
+  quadro3d(VP,olho,CLIMA_FOTO[fundo],800,520,panos);
   const cv=document.createElement("canvas");cv.width=800;cv.height=520;const g=cv.getContext("2d");
-  g.fillStyle="#141726";g.fillRect(0,0,800,520);g.drawImage(tela,0,tela.height-520,800,520,0,0,800,520);
+  if(cenario)g.drawImage(cenario,0,0);else{g.fillStyle="#3a4256";g.fillRect(0,0,800,520)}
+  /* sombra no chão, para ninguém ficar flutuando */
+  const tela2d=(x,y,d)=>{const z=-d,w=VP[3]*x+VP[7]*y+VP[11]*z+VP[15];return[((VP[0]*x+VP[4]*y+VP[8]*z+VP[12])/w*.5+.5)*800,(.5-(VP[1]*x+VP[5]*y+VP[9]*z+VP[13])/w*.5)*520]};
+  for(const[x,y,d,r]of pes){if(y>0)continue;const[cx,cy]=tela2d(x,0,d),rx=Math.abs(tela2d(x+r,0,d)[0]-cx);g.save();g.translate(cx,cy);g.scale(1,.24);const s=g.createRadialGradient(0,0,rx*.15,0,0,rx);s.addColorStop(0,"#000a");s.addColorStop(1,"#0000");g.fillStyle=s;g.beginPath();g.arc(0,0,rx,0,7);g.fill();g.restore()}
+  g.drawImage(tela,0,tela.height-520,800,520,0,0,800,520);
   /* acabamento de foto: canto escuro, grão e legenda */
-  const v=g.createRadialGradient(400,270,170,400,270,500);v.addColorStop(0,"#0000");v.addColorStop(1,"#000a");g.fillStyle=v;g.fillRect(0,0,800,520);
-  let sem=de*31+vit+5;const r=n=>(sem=(sem*48271)%2147483647)%n;for(let i=0;i<2600;i++){g.fillStyle=i%2?"#ffffff12":"#00000018";g.fillRect(r(800),r(520),2,2)}
-  g.fillStyle="#0009";g.fillRect(0,484,800,36);g.textBaseline="middle";g.font=`800 19px ${FONTE3D}`;g.fillStyle="#fff";g.textAlign="left";g.fillText(TNr(de).toUpperCase(),14,503,400);
-  g.textAlign="right";g.fillStyle="#ffcc29";g.fillText([p.dia?`dia ${p.dia}`:"",p.onde||""].filter(Boolean).join(" · "),786,503,360);
-  return cv.toDataURL("image/jpeg",.86);
+  const v=g.createRadialGradient(400,270,230,400,270,520);v.addColorStop(0,"#0000");v.addColorStop(1,"#0008");g.fillStyle=v;g.fillRect(0,0,800,520);
+  let sem=de*31+vit+5;const r=n=>(sem=(sem*48271)%2147483647)%n;for(let i=0;i<2000;i++){g.fillStyle=i%2?"#ffffff10":"#00000016";g.fillRect(r(800),r(520),2,2)}
+  g.fillStyle="#000a";g.fillRect(0,488,800,32);g.textBaseline="middle";g.font=`800 18px ${FONTE3D}`;g.fillStyle="#fff";g.textAlign="left";g.fillText(TNr(de).toUpperCase(),14,505,400);
+  g.textAlign="right";g.fillStyle="#ffcc29";g.fillText([p.dia?`dia ${p.dia}`:"",p.onde||""].filter(Boolean).join(" · "),786,505,360);
+  return cv.toDataURL("image/jpeg",.88);
  }
 
  /* ---------- dentro do vagão: a torcida viajando, a cidade ou o túnel passando nas janelas ---------- */
@@ -2497,7 +2482,7 @@ const Casa3D=(()=>{
  const SOL={dir:[.45,.68,.6],sol:[2.5,2.22,1.86],ceu:[.6,.72,.98],chao:[.3,.25,.2],expo:.82};
 
  /* ---------- a sede: sobrado com porta de enrolar, salão, sacada com a faixa e letreiro ---------- */
- function montaSede(t,onde){
+ function montaSede(t,onde,limpa){
   const O=obra(),p=paleta(t),tinta1=mistura(p.c,"#808080",.07),detalhe=p.claro?"#2b2f37":p.ct==="#ffffff"?"#f0ede6":"#22252c",baixo=p.claro?"#e9e6de":p.escuro?mistura(p.c,"#9a9a9a",.12):tinta1;
   semente=13+t*7;rua(O,onde);fundo(O);
   vizinha(O,-9.6,-4.55,5.7,["#d9b98a","#a9c3b0","#d8c9ae"][t%3],"#8c8f96",2);vizinha(O,4.55,9.2,3.7,["#c98f74","#b7c0d6","#e3d6b4"][t%3],"#5f6670",1);vizinha(O,-15,-9.7,4.2,"#cfc6b4","#77644f",1);vizinha(O,9.3,15,5.4,"#c4bcae","#8c8f96",2);
@@ -2555,8 +2540,9 @@ const Casa3D=(()=>{
   O.cano(F.plastico(),[-2.4,6.85,-2.6],[-2.4,8,-2.6],.72,.8,"#2f6fc0",22);O.cano(F.plastico(),[-2.4,8,-2.6],[-2.4,8.16,-2.6],.84,.35,"#24579a",22);
   O.cano(F.metal(),[2.6,6.85,-2.4],[2.6,8.9,-2.4],.022,.015,"#8b9096",6);for(const y of[8.4,8.65,8.85])O.cano(F.metal(),[2.25,y,-2.4],[2.95,y,-2.4],.009,.009,"#8b9096",5);
   bandeira(O,t,-4.3,8.6,-.1,1.3,.87,0);bandeira(O,t,3.05,8.6,-.1,1.3,.87,2);
-  moto(O,2.55,1.75,p.claro?"#d9dde3":p.c);moto(O,3.45,1.72,"#2b2e35");arvore(O,6.3,1.75);
-  O.cano(F.plastico(),[-4.75,0,.5],[-4.75,.85,.5],.24,.29,"#2e6b48",14);O.cano(F.plastico(),[-4.75,.85,.5],[-4.75,.93,.5],.31,.31,"#275a3d",14);
+  if(!limpa){ /* na foto do troféu a calçada fica livre para a turma */
+   moto(O,2.55,1.75,p.claro?"#d9dde3":p.c);moto(O,3.45,1.72,"#2b2e35");arvore(O,6.3,1.75);
+   O.cano(F.plastico(),[-4.75,0,.5],[-4.75,.85,.5],.24,.29,"#2e6b48",14);O.cano(F.plastico(),[-4.75,.85,.5],[-4.75,.93,.5],.31,.31,"#275a3d",14)}
   return fecha(O,{...SOL,pontos:[[[-1.1,2.8,-1.9],[2.6,2.3,1.8]],[[1.1,2.8,-1.9],[2.6,2.3,1.8]],[[0,2.2,-3.4],[1.4,1.25,1]],[[-3.3,2.55,.3],[.9,.65,.3]]]},{alvo:[0,4.05,0],dist:15.4,yaw:-.3,pitch:.06,fov:.66,giro:[-.85,.85],incl:[.0,.42],raio:13});
  }
 
@@ -2735,6 +2721,137 @@ const Casa3D=(()=>{
   return fecha(O,{dir:[.2,.8,.56],sol:[.75,.72,.68],ceu:[.82,.83,.86],chao:[.46,.42,.37],expo:.8,pontos:[[[-2.4,2.85,-2.2],[1.5,1.45,1.35]],[[0,2.85,-2.2],[1.2,1.15,1.08]],[[2.4,2.85,-2.2],[1.5,1.45,1.35]],[[-2.2,3,.4],[1.1,1.06,1]],[[2.2,3,.4],[1.1,1.06,1]]]},{alvo:[0,1.45,-1.9],dist:6.3,yaw:0,pitch:.095,fov:.79,giro:[-.42,.42],incl:[.02,.3],raio:8});
  }
 
+ /* ---------- fundos das fotos de troféu: a frente da sede (montaSede), a estação e a arquibancada ----------
+    Todos usam a mesma régua: a turma posa perto de z=1.8, de costas para z=0. */
+ const piso=(O,m,x0,x1,z0,z1,y,cor)=>O.quad(m,[x0,y,z0],[x1,y,z0],[x1,y,z1],[x0,y,z1],cor);
+ const painel=(O,m,x0,x1,y0,y1,z,cor)=>O.quad(m,[x0,y1,z],[x1,y1,z],[x1,y0,z],[x0,y0,z],cor);
+ function placaEstacao(e){
+  return placa("estacao|"+e.nome+"|"+e.num,1024,192,(g,w,h)=>{const claro=brilho(e.cor)>.55;ret(g,0,0,w,h,"#14161c");ret(g,0,h-22,w,22,e.cor);ret(g,24,28,120,120,e.cor);escreve(g,String(e.num),84,92,92,100,claro?"#15171b":"#fff");
+   escreve(g,e.nome.toUpperCase(),(w+150)/2,72,84,w-210,"#fff");escreve(g,`${e.metro?"METRÔ":"TREM METROPOLITANO"} · ${e.linha.toUpperCase()}`,(w+150)/2,138,32,w-210,"#b9c0cc",600)});
+ }
+ function relogio(O,x,y,z,r){
+  textura("relogio",256,256,g=>{g.fillStyle="#f4f2ec";g.beginPath();g.arc(128,128,124,0,TAU);g.fill();g.lineWidth=10;g.strokeStyle="#1c1d22";g.stroke();g.lineCap="round";
+   for(let i=0;i<12;i++){const a=i/12*TAU;g.lineWidth=i%3?5:11;g.beginPath();g.moveTo(128+Math.cos(a)*96,128+Math.sin(a)*96);g.lineTo(128+Math.cos(a)*112,128+Math.sin(a)*112);g.stroke()}
+   g.lineWidth=11;g.beginPath();g.moveTo(128,128);g.lineTo(84,100);g.stroke();g.lineWidth=7;g.beginPath();g.moveTo(128,128);g.lineTo(176,62);g.stroke()},false);
+  O.quad(mat("relogio",0,{corte:.5,luz:.15}),[x-r,y+r,z],[x+r,y+r,z],[x+r,y-r,z],[x-r,y-r,z]);
+ }
+ /* o trem parado de portas abertas: caixa de inox com a listra da linha, salão aceso e rodas */
+ function tremParado(O,cor,num){
+  const inox="#d3d7de";
+  for(const cx of[-12.3,0,12.3]){
+   const portas=[-4,0,4].map(k=>[cx+k-.68,cx+k+.68,.02,2.2]),janelas=[[-2.95,-1.05],[1.05,2.95],[-5.75,-5],[5,5.75]].map(([a,b])=>[cx+a,cx+b,1.05,2.05]),vaos=[...portas,...janelas];
+   O.parede(F.metal(),cx-6,cx+6,0,2.75,-.12,vaos,inox,.12);
+   O.parede(F.plastico(),cx-6,cx+6,.5,.8,-.108,vaos,cor,0);O.parede(F.plastico(),cx-6,cx+6,2.3,2.42,-.108,vaos,cor,0);
+   for(const j of janelas){painel(O,F.vidro(),j[0],j[1],j[2],j[3],-.2,"#31435f");for(const y of[j[2],j[3]-.05])O.caixa(F.metal(),j[0],j[1],y,y+.05,-.2,-.13,"#2e3138")}
+   for(const d of portas){ /* folhas abertas, corridas para os lados */
+    for(const[a,b]of[[d[0],d[0]+.2],[d[1]-.2,d[1]]]){O.caixa(F.metal(),a,b,.02,2.2,-.3,-.24,"#b9bfc9");painel(O,F.vidro(),a+.04,b-.04,1.1,1.95,-.232,"#31435f")}
+    O.caixa(F.metal(),d[0],d[1],0,.05,-.3,-.02,"#8f97a5")}
+   painel(O,F.plastico(),cx-6,cx+6,0,2.75,-2.45,"#e7e9ee");piso(O,F.piso(),cx-6,cx+6,-2.45,-.13,.015,"#62666f");piso(O,F.teto(),cx-6,cx+6,-.13,-2.45,2.72,"#eef0f4");
+   for(const k of[-4.2,0,4.2]){O.caixa(F.lampada(),cx+k-1.2,cx+k+1.2,2.66,2.71,-1.3,-1.15,"#eef6ff");O.caixa(F.plastico(),cx+k*.5-.9,cx+k*.5+.9,.42,.55,-2.4,-1.95,"#2f5da8");O.caixa(F.plastico(),cx+k*.5-.9,cx+k*.5+.9,.55,1.15,-2.44,-2.34,"#27508f")}
+   for(const k of[-4.85,-3.15,-.85,.85,3.15,4.85])O.cano(F.metal(),[cx+k,0,-.75],[cx+k,2.72,-.75],.028,.028,"#e8b72c",8,false);
+   O.caixa(F.metal(),cx-5.9,cx+5.9,2.75,2.98,-2.5,-.18,"#9aa1ad");O.caixa(F.metal(),cx-5.8,cx+5.8,-.72,0,-2.4,-.3,"#33363d");
+   for(const k of[-4.6,-3.2,3.2,4.6])O.cano(F.metal(),[cx+k,-.66,-.5],[cx+k,-.66,-.28],.34,.34,"#1c1d21",18);
+   for(const x of[cx-6.02,cx+5.96])O.caixa(F.fosco(),x,x+.06,0,2.75,-2.45,-.14,"#15161a");
+  }
+  const led=placa("led|"+num,256,48,(g,w,h)=>{ret(g,0,0,w,h,"#0d0e11");escreve(g,"LINHA "+num,w/2,h/2+2,34,w-16,"#ffb02e")});
+  painel(O,led,-.5,.5,2.44,2.66,-.105);
+ }
+ function montaEstacao(t,e){
+  const O=obra(),luz=e.nome==="Luz",metro=e.metro&&!luz,cor=e.cor;semente=57+e.num*7;
+  /* via: lastro, dormentes, trilhos e a borda da plataforma */
+  piso(O,F.asfalto(),-20,20,-5,.2,-1.25,"#4a423a");
+  for(let x=-16;x<16;x+=.55)O.caixa(F.madeira(),x,x+.24,-1.25,-1.13,-2.55,-.35,"#4a3b30");
+  for(const z of[-2.15,-.78])O.caixa(F.metal(),-20,20,-1.13,-.98,z,z+.09,"#a7adb8");
+  O.caixa(F.concreto(),-20,20,-1.25,-.02,.1,.3,"#6a6c72");
+  /* plataforma: granito, filete branco, faixa amarela e piso tátil */
+  piso(O,F.piso(),-20,20,.3,12,0,metro?"#aeb0b4":"#a8a49c");piso(O,F.fosco(),-20,20,.3,.45,.003,"#e9e7e0");piso(O,F.fosco(),-20,20,.45,.8,.004,"#f2c230");
+  for(let x=-9;x<9;x+=.22)for(const z of[.54,.7])O.cano(F.fosco(),[x,.003,z],[x,.022,z],.045,.034,"#c99a12",6);
+  tremParado(O,cor,e.num);
+  /* linhas 4 e 5: portas de vidro na beira da plataforma */
+  if(metro&&(e.num===4||e.num===5)){for(const x of[-8,-6,-4.9,-2.7,-1.1,1.1,2.7,4.9,6,8])O.caixa(F.metal(),x-.05,x+.05,0,2.34,.16,.26,"#6a6e76");O.caixa(F.metal(),-9,9,2.34,2.56,.14,.28,"#3a3d44");O.caixa(F.plastico(),-9,9,2.4,2.47,.281,.29,cor)}
+  /* placa da estação pendurada sobre a plataforma */
+  const nome=placaEstacao(e),topo=metro?5.6:4.75;
+  O.caixa(F.metal(),-2.62,2.62,3.08,4.02,.52,.62,"#22252c");painel(O,nome,-2.55,2.55,3.1,4,.625);
+  for(const x of[-2.2,2.2])O.cano(F.metal(),[x,4.02,.57],[x,topo,.57],.025,.025,"#555a63",6);
+  relogio(O,4,3.62,.62,.34);O.cano(F.metal(),[4,3.96,.6],[4,topo,.6],.022,.022,"#555a63",6);
+  for(const x of[-6.4,6.4]){O.caixa(F.plastico(),x-.8,x+.8,.4,.5,.95,1.35,"#3a5f9e");O.caixa(F.plastico(),x-.8,x+.8,.5,1.1,.9,.99,"#3a5f9e");for(const k of[-.65,.6])O.caixa(F.metal(),x+k,x+k+.06,0,.4,1,1.3,"#7d828c")}
+  O.cano(F.plastico(),[-4.7,0,1.1],[-4.7,.8,1.1],.22,.26,"#2a7a4c",14);
+  if(metro){ /* subterrânea: parede com azulejo e a faixa da linha, laje, vigas, colunas e luminárias */
+   painel(O,F.parede(),-20,20,-1.25,6,-3.1,"#b9b6ae");painel(O,F.plastico(),-20,20,4.35,4.72,-3.08,cor);painel(O,F.fosco(),-20,20,4.2,4.3,-3.08,"#22252c");
+   for(const x of[-9,9])painel(O,nome,x-2.4,x+2.4,4.85,5.45,-3.06);
+   piso(O,F.teto(),-20,20,12,-3.1,5.6,"#8f8b84");
+   for(let x=-14;x<=14;x+=4)O.caixa(F.teto(),x-.18,x+.18,5.28,5.6,-3.1,12,"#77746e");
+   for(let x=-10.5;x<=10.5;x+=3)for(const z of[.2,3.6])O.caixa(F.lampada(),x-.85,x+.85,5.22,5.28,z,z+.16,"#f4f8ff");
+   for(const x of[-5.4,5.4]){O.cano(F.concreto(),[x,0,1],[x,5.6,1],.25,.25,"#cfd2d8",20,false);O.cano(F.plastico(),[x,1.05,1],[x,1.55,1],.262,.262,cor,20,false)}
+  }else if(!luz){ /* trem metropolitano: cobertura metálica, rede aérea e a cidade ao fundo */
+   fundo(O);O.caixa(F.muro(),-20,20,-1.25,.9,-3.7,-3.45,"#c9c4b8");O.caixa(F.plastico(),-20,20,.62,.8,-3.45,-3.44,cor);
+   for(const x of[-7.4,7.4])O.cano(F.metal(),[x,-1.2,-2.95],[x,5,-2.95],.1,.08,"#8b9096",10);
+   for(const y of[4.35,4.75])O.cano(F.metal(),[-20,y,-1.4],[20,y,-1.4],.012,.012,"#2a2c31",5,false);
+   for(let x=-7.4;x<=7.4;x+=1.85)O.cano(F.metal(),[x,4.35,-1.4],[x,4.75,-1.4],.008,.008,"#2a2c31",4,false);
+   for(const x of[-12,-5.4,5.4,12]){O.cano(F.metal(),[x,0,1],[x,4.65,1],.13,.13,"#4f6b86",12,false);for(const k of[-1.1,1.1])O.cano(F.metal(),[x,3.9,1],[x+k,4.62,1],.045,.045,"#4f6b86",8,false)}
+   O.caixa(F.metal(),-20,20,4.6,4.75,.92,1.08,"#4f6b86");
+   const telha=mat("telha",.9,{spec:.2,duro:30,sem:true});O.quad(telha,[-20,4.72,.2],[20,4.72,.2],[20,5.55,10],[-20,5.55,10],"#8d9199");
+   for(let x=-10;x<=10;x+=2.5)O.cano(F.metal(),[x,4.66,.25],[x,5.46,10],.05,.05,"#5f7488",6,false);
+   O.caixa(F.metal(),-20,20,4.62,4.86,.14,.24,cor);
+   for(let x=-9;x<=9;x+=3.6)O.caixa(F.lampada(),x-.6,x+.6,4.62,4.68,1.8,1.95,"#fff6e2");
+  }else{ /* Estação da Luz: tijolo aparente, janelas em arco, cobertura de ferro em arcos e o relógio grande */
+   textura("parede-luz",2048,768,(g,w,h)=>{ret(g,0,0,w,h,"#9c4a34");for(let y=0;y<h;y+=18)for(let x=(y/18%2)*24;x<w;x+=48){ret(g,x,y,45,15,["#a8503a","#93402c","#b05a41","#8c3d2a"][Math.floor(R(0,4))])}
+    for(let x=64;x<w-200;x+=256){g.fillStyle="#e2d3b4";g.beginPath();g.moveTo(x-18,h);g.lineTo(x-18,330);g.arc(x+80,330,98,Math.PI,0);g.lineTo(x+178,h);g.fill();g.fillStyle="#2c3a52";g.beginPath();g.moveTo(x,h);g.lineTo(x,330);g.arc(x+80,330,80,Math.PI,0);g.lineTo(x+160,h);g.fill();
+     g.strokeStyle="#c9a86a";g.lineWidth=8;for(const k of[53,107]){g.beginPath();g.moveTo(x+k,262);g.lineTo(x+k,h);g.stroke()}for(const y of[340,450,560]){g.beginPath();g.moveTo(x,y);g.lineTo(x+160,y);g.stroke()}}
+    ret(g,0,150,w,26,"#e2d3b4");ret(g,0,0,w,30,"#e2d3b4");manchas(g,w,h,40,"#2a1a1030",30,150)},false);
+   painel(O,mat("parede-luz",0,{spec:.03}),-13,13,-1.25,8.5,-3.2);
+   relogio(O,0,5.55,-3.1,.95);O.anel(F.metal(),[0,5.55,-3.08],1,.09,"z","#5a2a20",28);
+   const ferro="#5a2f24",alt=(k,a)=>[4.5+Math.sin(k*Math.PI)*a,-3.2+k*12.2];
+   for(const x of[-10,-5,5,10]){for(const a of[2.5,2.05])for(let i=0;i<16;i++){const[y0,z0]=alt(i/16,a),[y1,z1]=alt((i+1)/16,a);O.cano(F.metal(),[x,y0,z0],[x,y1,z1],.06,.06,ferro,6,false)}
+    for(let i=1;i<16;i++){const[y0,z0]=alt(i/16,2.05),[y1,z1]=alt((i+(i%2?.5:-.5))/16,2.5);O.cano(F.metal(),[x,y0,z0],[x,y1,z1],.025,.025,ferro,5,false)}}
+   for(let i=1;i<8;i++){const[y,z]=alt(i/8,2.5);O.cano(F.metal(),[-14,y,z],[14,y,z],.04,.04,ferro,6,false)}
+   for(const x of[-5,5]){O.cano(F.metal(),[x,0,1],[x,.5,1],.24,.18,ferro,14);O.cano(F.metal(),[x,.5,1],[x,6,1],.12,.1,ferro,14,false);O.bola(F.metal(),[x,4.6,1],.17,.12,.17,ferro,10,6)}
+   for(const x of[-7.5,7.5]){O.cano(F.metal(),[x,6.6,1.2],[x,4.4,1.2],.015,.015,"#2e3138",5,false);O.bola(F.lampada(),[x,4.3,1.2],.16,.14,.16,"#ffe4ae",12,8)}
+  }
+  const sol=metro?{dir:[.12,.82,.56],sol:[1.15,1.14,1.12],ceu:[.9,.92,.98],chao:[.52,.5,.47],expo:.82,pontos:[[[-4,4.8,1.5],[2.4,2.4,2.5]],[[0,4.8,1.5],[2.4,2.4,2.5]],[[4,4.8,1.5],[2.4,2.4,2.5]],[[0,2.3,-1.2],[1.4,1.5,1.6]]]}
+   :{...SOL,pontos:[[[0,2.3,-1.2],[1.2,1.3,1.4]],[[-5,4,2],[1.4,1.2,.9]],[[5,4,2],[1.4,1.2,.9]]]};
+  return fecha(O,sol);
+ }
+ /* a arquibancada de dia de jogo, como a da festa: degraus lotados, mureta com a faixa, treliça, placar e céu */
+ function montaArquibancada(t){
+  const O=obra(),p=paleta(t),outra=brilho(p.ct)>.5?"#f1f3f5":"#17181c";semente=131+t*5;
+  piso(O,F.concreto(),-22,22,0,12,0,"#a5a29b");piso(O,F.fosco(),-22,22,.22,.34,.004,"#e8b72c");
+  O.caixa(F.concreto(),-22,22,0,3,-.35,0,"#8f9098");O.caixa(F.granito(),-22,22,2.98,3.1,-.42,.07,"#c9c4b8");O.caixa(F.parede(),-22,22,.001,.45,-.002,.012,p.forte);
+  O.malha(arte(t,"faixa"),40,4,(u,v)=>[-2.8+5.6*u,2.92-v*.98-Math.sin(u*Math.PI*6)**2*.025*(1-v),.045+Math.sin(u*29+v*3)*.012*v]);
+  for(let i=0;i<=6;i++)O.cano(F.plastico(),[-2.8+5.6*i/6,3.08,.06],[-2.8+5.6*i/6,2.9,.06],.012,.012,"#e8e6e0",5,false);
+  const peles=["#f1c9a0","#c98d63","#8a5a3b","#e3ad7c"],cabelos=["#17120f","#3a2416","#0f0d0c","#7a5a2a"];
+  for(let i=0;i<9;i++){const y=3+i*.46,z=-.35-i*.72;
+   O.caixa(F.concreto(),-22,22,2.4,y,z-.72,z,i%2?"#8d8f96":"#82848c");
+   for(let x=-12;x<=12;x+=.56){const lado=Math.abs(x)>8.4,corredor=Math.abs(Math.abs(x)-4.6)<.3,px=x+R(-.09,.09),pz=z-.36+R(-.1,.1),py=y+R(-.02,.08);
+    if(corredor){O.caixa(F.fosco(),x-.26,x+.26,y,y+.012,z-.07,z,"#e8b72c");continue}
+    if(lado){O.caixa(F.plastico(),x-.2,x+.2,y,y+.2,z-.6,z-.3,i%2?"#c96a1e":"#e0a12a");O.caixa(F.plastico(),x-.2,x+.2,y+.2,y+.5,z-.66,z-.6,i%2?"#c96a1e":"#e0a12a");if(R()<.62)continue}
+    const h=R(),camisa=h<.62?p.c:h<.76?p.ct:h<.9?outra:"#1b1c22",pele=peles[Math.floor(R(0,4))];
+    O.cano(F.tecido(),[px,py,pz],[px,py+.5,pz],.17,.19,camisa,7,false);O.bola(F.tecido(),[px,py+.5,pz],.19,.11,.14,camisa,8,4);
+    O.bola(F.fosco(),[px,py+.72,pz],.12,.14,.12,pele,8,6);O.bola(F.fosco(),[px,py+.79,pz-.02],.128,.1,.128,R()<.25?p.c:cabelos[Math.floor(R(0,4))],8,4);
+    if(R()<.4){const abre=R(.08,.24),alto=R(.74,1.02);for(const s of[-1,1]){O.cano(F.fosco(),[px+s*.17,py+.46,pz],[px+s*(.17+abre),py+alto,pz+.06],.062,.045,pele,5,false);O.bola(F.fosco(),[px+s*(.17+abre),py+alto+.04,pz+.06],.045,.055,.045,pele,6,4)}}}}
+  /* guarda-corpos, fundo, treliça, cobertura, placar e refletores */
+  for(const x of[-4.6,4.6])for(let i=0;i<9;i++){const y=3+i*.46,z=-.45-i*.72;O.cano(F.metal(),[x,y,z],[x,y+.62,z],.025,.025,"#c9ced6",6,false);if(i<8)O.cano(F.metal(),[x,y+.62,z],[x,y+1.08,z-.72],.025,.025,"#c9ced6",6,false)}
+  O.caixa(F.concreto(),-22,22,3,8,-7.6,-7,"#3a3d46");
+  for(const y of[8.1,9.3])O.cano(F.metal(),[-22,y,-6.7],[22,y,-6.7],.07,.07,"#c7ccd6",6,false);
+  for(let x=-21;x<21;x+=1.5){O.cano(F.metal(),[x,8.1,-6.7],[x+.75,9.3,-6.7],.04,.04,"#c7ccd6",5,false);O.cano(F.metal(),[x+.75,9.3,-6.7],[x+1.5,8.1,-6.7],.04,.04,"#c7ccd6",5,false);O.cano(F.metal(),[x,8.1,-6.7],[x,9.3,-6.7],.04,.04,"#c7ccd6",5,false)}
+  O.caixa(F.fosco(),-22,22,9.35,9.6,-8,-6.4,"#1d1f26");
+  const pl=placa("placar|"+chaveT(t),512,160,(g,w,h)=>{ret(g,0,0,w,h,"#0d0e13");ret(g,0,0,w,10,p.forte);escreve(g,TNr(t).toUpperCase(),w/2,62,54,w-30,"#ffcc29");escreve(g,"DIA DE JOGO",w/2,122,36,w-30,"#f4f5f7",600)});
+  O.caixa(F.metal(),-1.75,1.75,6.9,8.05,-6.95,-6.8,"#2a2d35");painel(O,pl,-1.65,1.65,6.98,7.98,-6.79);
+  for(const x of[-9,-6,6,9]){O.caixa(F.metal(),x-.55,x+.55,7.55,7.95,-6.75,-6.55,"#2a2d35");for(const k of[-.33,0,.33])O.bola(F.lampada(),[x+k,7.75,-6.52],.12,.12,.06,"#fff6d8",8,5)}
+  return fecha(O,{dir:[.35,.72,.6],sol:[2.3,2.02,1.7],ceu:[.58,.68,.98],chao:[.3,.26,.22],expo:.84});
+ }
+ const FUNDOS_F=new Map();
+ /* devolve a imagem do cenário vista pela câmera da foto (x sempre no meio) */
+ function fundoFoto({tipo,t,onde,est,olho,alvo,fov,W,H}){
+  const chave=[tipo,chaveT(t),onde,est&&est.nome,olho,alvo,fov,W,H].join("|");let cv=FUNDOS_F.get(chave);if(cv)return cv;
+  if(!liga())return null;
+  try{const c=tipo==="sede"?montaSede(t,onde,true):tipo==="estacao"?montaEstacao(t,est):montaArquibancada(t),dy=olho[1]-alvo[1],dz=olho[2]-alvo[2];
+   c.cam={alvo,dist:Math.hypot(dy,dz),fov,raio:13};desenha(c,0,Math.atan2(dy,dz),W*1.6,H*1.6,true);
+   cv=document.createElement("canvas");cv.width=W;cv.height=H;const g=cv.getContext("2d");g.imageSmoothingQuality="high";g.drawImage(tela,0,0,W,H);solta(c);
+   FUNDOS_F.set(chave,cv);if(FUNDOS_F.size>12)FUNDOS_F.delete(FUNDOS_F.keys().next().value);return cv;
+  }catch(e){console.warn("Fundo da foto sem 3D:",e);return null}
+ }
+
  /* ---------- ligar na tela ---------- */
  function cenaDe(chave,monta){
   let c=CENAS.get(chave);if(c){CENAS.delete(chave);CENAS.set(chave,c);return c}
@@ -2769,7 +2886,7 @@ const Casa3D=(()=>{
    desenha(cena,0,k==="bone"?.3:0,320,320,false);const cv=document.createElement("canvas");cv.width=cv.height=160;cv.getContext("2d").drawImage(tela,0,0,160,160);u=cv.toDataURL("image/png");solta(cena);FOTOS_P.set(chave,u);return u;
   }catch(e){console.warn("Produto sem 3D:",e);return null}
  }
- return{ok:liga,hidrata,foto};
+ return{ok:liga,hidrata,foto,fundoFoto};
 })();
 
 /* sedes e subsedes: bairros inspirados nos das torcidas de verdade, proteção do bairro, mudança, desenho e loja */
@@ -3106,10 +3223,17 @@ function gente2D(x,y,cor,i,s=1){
 }
 /* p = {de: quem posa, vitima: dono do item, t: faixa|bandeira|camisa}. O item sai de cabeça para baixo.
    A foto é montada em 3D quando aparece na tela e fica guardada enquanto o jogo está aberto */
+/* três fundos: a frente da sede, a estação e a arquibancada. A camisa só vai para a arquibancada depois de levada a um jogo */
+const FUNDOS={sede:"Sede",estacao:"Estação",arquibancada:"Arquibancada"};
+const fundoDe=p=>p.fundo||(/^Estação /.test(p.onde||"")?"estacao":"sede");
+const estacaoDaFoto=p=>{const n=/^Estação /.test(p.onde||"")&&p.onde.slice(8);if(n&&ESTACOES[n])return n;
+ const l=Object.keys(ESTACOES);return p.de<100&&S.sede?estacaoPerto(sedeDe(p.de)):l[(p.de*7+p.vitima)%l.length]};
+/* a foto do nosso troféu */
+const daqui=tr=>{const fundo=fundoDe(tr),estadio_=fundo==="arquibancada"&&tr.levada;return{de:S.eu,vitima:tr.de,t:tr.t,fundo,dia:estadio_?tr.levada:tr.dia,onde:estadio_?tr.estadio:tr.onde}};
 const FOTOS=new Map();let revelando=0;
 const altFoto=p=>`Foto: ${TNr(p.de)} com ${p.t==="camisa"?"a camisa":MAT[p.t].art} de ${TNr(p.vitima)} de cabeça para baixo`;
 function fotoHTML(p){
- const k=[p.de,p.vitima,p.t,p.dia||0,p.onde||"",arteVer,TNr(p.de),TNr(p.vitima)].join("|");
+ const k=[p.de,p.vitima,p.t,p.dia||0,p.onde||"",fundoDe(p),arteVer,TNr(p.de),TNr(p.vitima)].join("|");
  let f=FOTOS.get(k);if(!f){f={p:{...p},url:""};FOTOS.set(k,f);if(FOTOS.size>40)FOTOS.delete(FOTOS.keys().next().value)}
  if(!f.url&&!revelando)revelando=setTimeout(revela,30);
  return`<img class="foto" data-foto="${esc(k)}" alt="${esc(altFoto(p))}" width="800" height="520"${f.url?` src="${f.url}"`:""}>`;
@@ -3141,7 +3265,7 @@ function postar(tr){
  if(tr.postado)return null;tr.postado=true;
  const ganho=tr.t==="faixa"?6:tr.t==="bandeira"?4:2;S.r=clamp(S.r+ganho);S.mo=clamp(S.mo+4);S.h=clamp(S.h+2);
  const novos=Math.round(S.m*(tr.t==="faixa"?.02:.01))+rnd(2,8);S.m+=novos;S.raiva=Math.min(4,S.raiva+1);S.odio[tr.de]=1;
- publica({de:S.eu,vitima:tr.de,t:tr.t,onde:tr.onde});news(`Foto postada: ${nomeItem(tr)} de ${TNr(tr.de)} de cabeça para baixo. +${novos} sócios.`);
+ publica(daqui(tr));news(`Foto postada: ${nomeItem(tr)} de ${TNr(tr.de)} de cabeça para baixo. +${novos} sócios.`);
  conquistas();save();tudo();return{ganho,novos,post:S.feed[0]};
 }
 function mostraPost(r,depois){
@@ -3163,7 +3287,31 @@ function espolio(perdidos,ganhos,voltou){
 }
 function botoesEspolio(ganhos,segue){
  if(!ganhos.length)return[["Continuar",segue]];
- return[["📸 Postar a foto de cabeça pra baixo",()=>{const r=postar(ganhos[0]);r?mostraPost(r,segue):segue()},"respeito, moral e sócios · calor +2"],["Guardar na sede",segue]];
+ return[["📸 Tirar a foto de cabeça pra baixo",()=>estudioFoto(ganhos[0],segue),"escolha o fundo e poste"],["Guardar na sede",segue]];
+}
+/* mostra o troféu, deixa trocar o fundo e postar */
+function estudioFoto(tr,volta){
+ const fundo=fundoDe(tr),trava=tr.t==="camisa"&&!tr.levada;
+ modal("Foto do troféu",`${fotoHTML(daqui(tr))}<label>Fundo da foto</label><div class="opc" id="fundos">${Object.entries(FUNDOS).map(([k,n])=>{const off=k==="arquibancada"&&trava;return`<button type="button" data-f="${k}" aria-pressed="${k===fundo}"${off?" disabled":""}>${n}${off?"<small>só levando a um jogo</small>":""}</button>`}).join("")}</div>`,[
+  ...(tr.postado||S.fim?[]:[["Postar a foto de cabeça pra baixo",()=>{const r=postar(tr);if(r)mostraPost(r,volta)},"respeito, moral e sócios · calor +2"]]),
+  [volta?"Guardar na sede":"Fechar",volta]]);
+ $("#box").classList.add("largo");
+ document.querySelectorAll("#fundos button").forEach(b=>b.onclick=()=>{tr.fundo=b.dataset.f;save();estudioFoto(tr,volta)});
+}
+/* camisa tomada no dia de jogo: uma por torcida, das mais novas */
+const camisasGuardadas=()=>{const vistas=new Set();return S.trofeus.filter(t=>t.t==="camisa"&&!t.levada&&!vistas.has(t.de)&&vistas.add(t.de)).slice(0,4)};
+function seletorCamisa(E,escolhida,muda){
+ const l=camisasGuardadas();if(!l.length)return;let sel=l.includes(escolhida)?escolhida:null;
+ const des=()=>{E.innerHTML=`<label>Levar uma camisa tomada para o jogo?</label><div class="opc wrap"></div><p><small>Ela aparece nas reportagens: respeito +3, moral +3 e calor +6.</small></p>`;
+  [null,...l].forEach(tr=>{const b=document.createElement("button");b.type="button";b.innerHTML=tr?`Camisa ${esc(TS(tr.de))}<small>tomada no dia ${tr.dia}</small>`:"Não levar<small>fica na sede</small>";b.setAttribute("aria-pressed",sel===tr);b.onclick=()=>{sel=tr;muda(tr);des()};E.querySelector(".opc").append(b)})};
+ des();
+}
+function camisaNoJogo(tr,estadio_,segue){
+ tr.levada=S.dia;tr.estadio=estadio_;tr.fundo="arquibancada";
+ S.r=clamp(S.r+3);S.mo=clamp(S.mo+3);S.h=clamp(S.h+6);S.raiva=Math.min(4,S.raiva+1);S.odio[tr.de]=1;
+ publica(daqui(tr));news(`A imprensa mostrou a camisa de ${TNr(tr.de)} de cabeça para baixo na arquibancada.`);save();tudo();
+ modal("A camisa saiu nas reportagens",`<p>As câmeras pegaram a camisa de ${TN(tr.de)} virada no meio da arquibancada.</p>${fotoHTML(daqui(tr))}<p style="text-align:center">Respeito +3 · Moral +3 · Calor +6</p><p><small>Eles viram: fique de olho em ataques e emboscadas.</small></p>`,[["Continuar",segue]]);
+ $("#box").classList.add("largo");
 }
 
 /* ---------- aba Torcida ---------- */
@@ -3176,7 +3324,7 @@ function telaMaterial(card,tit){
  tit("Troféus de guerra");
  if(!S.trofeus.length)card(`<small>Nada na parede ainda. Camisa dá para tomar em qualquer briga vencida. Faixa e bandeira são bem mais difíceis: só com quem estiver levando, e nem sempre.</small>`);
  S.trofeus.slice(0,8).forEach(tr=>{const e=card(`<div class="row">${iconeMat(tr.t,COR(tr.de),40)}<div class="grow"><b>${tr.t==="camisa"?"Camisa":MAT[tr.t].n} · ${TN(tr.de)}</b><small>Dia ${tr.dia}, em ${esc(tr.onde)}${tr.postado?" · foto já postada":""}</small></div></div>`);
-  if(!tr.postado)botao(e,"Postar foto de cabeça pra baixo","respeito, moral e sócios · calor +2",()=>{const r=postar(tr);if(r)mostraPost(r)},S.fim)});
+  botao(e,"📸 Ver a foto",tr.postado||S.fim?"trocar o fundo":"escolher o fundo e postar",()=>estudioFoto(tr))});
  if(S.perdas.length){tit("Na mão dos rivais");
   S.perdas.forEach(p=>card(`<div class="row">${iconeMat(p.t,COR(S.eu),40)}<div class="grow"><b style="color:var(--bad)">${esc(nomeItem(p))}</b><small>Com ${TN(p.por)}, desde o dia ${p.dia}, em ${esc(p.onde)}. Vença essa torcida para pegar de volta.</small></div></div>`))}
 }
@@ -3660,7 +3808,7 @@ function diaDeJogo(prox){
  const j=CAL[k],[a,b]=meuJogo,eu=T[S.eu].c,adv=a===eu?b:a,titulo=nomeJogo(j),local=estadio(a),fora=!!local.fora;
  const rv=torcidaDe(adv),destino=a,km=kmDe(destino),cidade=cidadeDe(destino),santos=destino===3,calmo=()=>rv==null||(S.fund&&S.fund.deg<1);
  let festa=0,risco=14,nota=40+(["bat","bairro"].includes(S.fund?.estilo)?10:0),gente=Math.round(S.m*.3),log=[],ficou=false,reps=[],socios=0,tipo=1,quantos=1,perigo=18;
- let leva=levaPadrao();const eles=rivalLeva(rv);
+ let leva=levaPadrao(),camisa=null;const eles=rivalLeva(rv);
  const semBateria=!!S.fund&&S.fund.deg<1&&!["bat","bairro"].includes(S.fund.estilo),minimo=Math.min(20,S.m);
  const forca_=()=>Math.round(72+Math.min(forcaT(rv),2500)/25+tempo()*.7);
  const topo=(e,meio="×")=>`<div class="stepper">${["Preparação",fora?"Estrada":"Viagem","Chegada","Arquibancada",fora?"Volta":"Saída","Resultado"].map((x,i)=>`<span class="${i===e?"on":i<e?"ok":""}">${x}</span>`).join("")}</div><div class="placar"><div class="vs"><div class="cl">${escudoClube(a)}<span>${CN(a)}</span></div><span class="x">${meio}</span><div class="cl">${escudoClube(b)}<span>${CN(b)}</span></div></div><small class="est">${titulo} · ${local.n} · ${local.b}</small></div>`;
@@ -3683,6 +3831,7 @@ function diaDeJogo(prox){
 
  /* arquibancada */
  const arq=()=>{
+  if(camisa&&!camisa.levada)return camisaNoJogo(camisa,local.n,arq);
   nota+=festaMat(leva)-10;if(!leva.faixa)log.push("Sem a faixa no alambrado, a arquibancada ficou mais fria.");
   nota+=minhaArte().cantos?4:2;
   const txt=semBateria?"A turma ainda não tem instrumento. Vai no gogó.":"Puxe a bateria: toque no tambor que acender, antes da barrinha acabar. Tocar no tambor errado perde a batida.";
@@ -3730,14 +3879,14 @@ function diaDeJogo(prox){
 
  /* ---------- jogo na Grande São Paulo ---------- */
  const prep=()=>{
-  modal(`${titulo}: dia de jogo`,`${topo(0)}<label>Ingressos para o bonde (R$ 2 cada): <b id="qv"></b></label><input type="range" id="q" min="${minimo}" max="${Math.max(minimo,Math.min(S.m,Math.floor(S.cx/2)))}" value="${Math.max(minimo,Math.min(gente,Math.floor(S.cx/4)))}"><small id="qt"></small><label>O que levar para o jogo</label><div id="mats"></div><p><small>${temItens(eles)?`${TN(rv)} deve levar: <b>${listaItens(eles)}</b>. `:""}<span id="pg"></span></small></p>`,[
+  modal(`${titulo}: dia de jogo`,`${topo(0)}<label>Ingressos para o bonde (R$ 2 cada): <b id="qv"></b></label><input type="range" id="q" min="${minimo}" max="${Math.max(minimo,Math.min(S.m,Math.floor(S.cx/2)))}" value="${Math.max(minimo,Math.min(gente,Math.floor(S.cx/4)))}"><small id="qt"></small><label>O que levar para o jogo</label><div id="mats"></div><div id="camisas"></div><p><small>${temItens(eles)?`${TN(rv)} deve levar: <b>${listaItens(eles)}</b>. `:""}<span id="pg"></span></small></p>`,[
    ["Show completo com mosaico",()=>festejo(2,400,34),"R$ 400 + ingressos · festa +34"],
    ["Papel picado e fumaça",()=>festejo(1,120,18),"R$ 120 + ingressos · festa +18"],
    ["Só a voz",()=>festejo(0,0,0),"só ingressos"],
-   ["Ir no automático",()=>{S.cx=Math.max(0,S.cx-gente*2);nota=clamp(nota+rnd(10,30)+S.up.bat*6+Math.min(12,gente/40));log.push("O puxador tocou o dia.");tudo();resultado()},"só ingressos · pula direto para o placar"]]);
+   ["Ir no automático",()=>{S.cx=Math.max(0,S.cx-gente*2);nota=clamp(nota+rnd(10,30)+S.up.bat*6+Math.min(12,gente/40));log.push("O puxador tocou o dia.");tudo();camisa?camisaNoJogo(camisa,local.n,resultado):resultado()},"só ingressos · pula direto para o placar"]]);
   const q=$("#q"),qv=$("#qv"),bts=[...$("#box").querySelectorAll(":scope>button")];
   const mostra=()=>{gente=+q.value;qv.textContent=gente;$("#qt").textContent=`Ingressos: ${din(gente*2)} · caixa: ${din(S.cx)}`;bts[0].disabled=S.cx<400+gente*2;bts[1].disabled=S.cx<120+gente*2};q.oninput=mostra;mostra();
-  seletorMat($("#mats"),leva,l=>{$("#pg").innerHTML=`Festa do material: ${festaMat(l)-10>=0?"+":""}${festaMat(l)-10} · ${perigoTxt(12+riscoMat(l))}`})};
+  seletorCamisa($("#camisas"),camisa,v=>camisa=v);seletorMat($("#mats"),leva,l=>{$("#pg").innerHTML=`Festa do material: ${festaMat(l)-10>=0?"+":""}${festaMat(l)-10} · ${perigoTxt(12+riscoMat(l))}`})};
  const festejo=(f,c,n)=>{S.leva={...leva};festa=f;nota+=n;S.cx=Math.max(0,S.cx-c-gente*2);tudo();viagem()};
  const viagem=()=>{const extra=riscoMat(leva);modal("Como o bonde vai?",`${topo(1)}<p><small>Levando: <b>${listaItens(leva)}</b>.</small></p>`,[
   ["🚇 Metrô",()=>metroJogo(J,arq,destino),`Grátis · viagem de estação em estação`],
@@ -3761,7 +3910,7 @@ function diaDeJogo(prox){
   reps=melhores().slice(0,u.reps);socios=Math.max(0,Math.min(lugares()-reps.length,disposto));
   if(custo()>S.cx){tipo=0;quantos=1;socios=Math.min(socios,15-reps.length)}
   const ficha=x=>x.ano?`<div class="ficha-clube">${escudoClube(NOVOS.indexOf(x)+9,34)}<div><b>${x.n}</b><small>Fundado em ${x.ano} · mascote: ${x.masc} · torcida: ${x.t[0]}</small></div></div>`:"";
-  modal(`Caravana para ${cidade}`,`${topo(0)}<p class="rotaL"><b>São Paulo</b><span>${km.toLocaleString("pt-BR")} km · ${Math.max(1,Math.round(km/(santos?55:75)))} h de estrada</span><b>${cidade} (${ufDe(destino)})</b></p>${ficha(c)}<div id="bus"></div><label>Material na caravana</label><div id="mats"></div><p><small>${temItens(eles)?`${TN(rv)} deve levar: <b>${listaItens(eles)}</b>. `:""}<span id="pg"></span> Se perderem uma briga na viagem, o material pode ficar com eles.</small></p>
+  modal(`Caravana para ${cidade}`,`${topo(0)}<p class="rotaL"><b>São Paulo</b><span>${km.toLocaleString("pt-BR")} km · ${Math.max(1,Math.round(km/(santos?55:75)))} h de estrada</span><b>${cidade} (${ufDe(destino)})</b></p>${ficha(c)}<div id="bus"></div><label>Material na caravana</label><div id="mats"></div><div id="camisas"></div><p><small>${temItens(eles)?`${TN(rv)} deve levar: <b>${listaItens(eles)}</b>. `:""}<span id="pg"></span> Se perderem uma briga na viagem, o material pode ficar com eles.</small></p>
   <label>Alugar</label><div class="opc" id="veic">${VEICULOS.map((v,i)=>`<button type="button" data-v="${i}">${v[0]}<small>${v[1]} lugares · ${din(preco1(v))}</small></button>`).join("")}</div>
   <label>Quantos veículos: <b id="nv"></b></label><input type="range" id="rv" min="1" max="6" value="${quantos}">
   <label>Representantes da torcida: <b id="nr"></b></label><div class="cartas" id="reps"></div>
@@ -3785,7 +3934,7 @@ function diaDeJogo(prox){
   };
   document.querySelectorAll("#veic button").forEach(x=>x.onclick=()=>{tipo=+x.dataset.v;mostra()});
   $("#rv").oninput=e=>{quantos=+e.target.value;mostra()};rs.oninput=e=>{socios=+e.target.value;mostra()};mostra();
-  seletorMat($("#mats"),leva,l=>{$("#bus").innerHTML=onibusSVG(1,l.faixa>0);$("#pg").innerHTML=`${perigoTxt(16+riscoMat(l)+(km>800?6:0))} · festa do material ${festaMat(l)-10>=0?"+":""}${festaMat(l)-10}.`})};
+  seletorCamisa($("#camisas"),camisa,v=>camisa=v);seletorMat($("#mats"),leva,l=>{$("#bus").innerHTML=onibusSVG(1,l.faixa>0);$("#pg").innerHTML=`${perigoTxt(16+riscoMat(l)+(km>800?6:0))} · festa do material ${festaMat(l)-10>=0?"+":""}${festaMat(l)-10}.`})};
  const parte_=(nivel,extra,bonus)=>{
   S.leva={...leva};S.cx=Math.max(0,S.cx-custo()-extra);S.ultima={tipo,quantos,reps:reps.length};festa=nivel;gente=socios+reps.length;
   nota+=bonus+Math.min(15,Math.round(gente/6))+Math.min(10,Math.round(km/300));
