@@ -171,7 +171,7 @@ nav .pular svg.ic{width:15px;height:15px;fill:currentColor}
 .fone .hora{font:900 29px/1.05 var(--disp);text-transform:uppercase;color:#fff;text-shadow:0 2px 6px #0009}
 .fone .dono{font-weight:700;font-size:13px;text-shadow:0 1px 4px #000b}
 .fone .prox{display:inline-block;margin-top:6px;font-size:11.5px;background:#0007;border-radius:20px;padding:2px 11px}
-.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:13px 4px;margin-top:15px}
+.apps{display:grid;grid-template-columns:repeat(5,1fr);gap:13px 2px;margin-top:15px}
 .apps .app,.apps .app:hover:not(:disabled){background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:700;text-shadow:0 1px 3px #000}
 .app i{position:relative;width:52px;height:52px;border-radius:15px;display:grid;place-items:center;background:var(--c);box-shadow:0 4px 0 #0006,inset 0 1px 0 #ffffff40;transition:filter .15s}
 .app:hover i{filter:brightness(1.18)}
@@ -458,7 +458,39 @@ img.foto{aspect-ratio:800/520;background:#141726}
 .medidor b{position:absolute;top:0;bottom:0;width:5px;margin-left:-2.5px;background:#fff;box-shadow:0 0 6px #000;z-index:1}
 .medidor[hidden]{display:none}
 #box button.sinal{font-size:20px;padding:16px}
-@media (prefers-reduced-motion:reduce){.letra p{transition:none}}</style></head><body>
+@media (prefers-reduced-motion:reduce){.letra p{transition:none}}
+/* tela de início */
+.inicio{display:grid;gap:10px;margin-top:4px}
+@media(min-width:620px){.inicio{grid-template-columns:1fr 1fr}}
+#box .inicio .via{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;padding:18px 14px;margin:0;border-width:2px;border-radius:16px}
+#box .inicio .via:hover:not(:disabled){border-color:var(--acc)}
+.via i{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:var(--acc);color:#14110d}
+.via i svg.ic{width:30px;height:30px}
+.via b{font:800 21px/1.1 var(--disp);text-transform:uppercase}
+.via small{color:var(--mut)}
+/* diretoria e bairros */
+.cargo{display:block;text-transform:uppercase;letter-spacing:.06em;color:var(--acc);font-weight:700}
+.bandimg{display:block;width:60%;max-width:220px;border-radius:6px;margin:8px auto 0}
+/* zap */
+.zaplista{margin-top:8px}
+#view .conversa{display:flex;gap:10px;align-items:center;width:100%;text-align:left;margin:0 0 6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 11px}
+.conversa .grow{min-width:0}
+.conversa b{display:block;line-height:1.2}
+.conversa em{display:block;font-style:normal;font-size:11px;color:var(--mut)}
+.conversa .previa{display:block;font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.conversa .lado{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:11px;color:var(--mut);white-space:nowrap}
+.conversa .lado i{font:800 11px/19px system-ui;font-style:normal;min-width:19px;text-align:center;border-radius:20px;background:#25d366;color:#052312}
+.zaptopo{position:sticky;top:-4px;z-index:2;display:flex;gap:9px;align-items:center;background:#0f3d33;border-radius:14px;padding:7px 10px;margin-top:4px}
+.zaptopo b,.zaptopo small{display:block;color:#fff}
+.zapchat{display:flex;flex-direction:column;gap:6px;background:#0c1512 radial-gradient(#ffffff08 1px,transparent 1px) 0 0/14px 14px;border-radius:14px;padding:10px 8px;margin-top:6px}
+.bolha{align-self:flex-start;max-width:86%;background:#202c29;border-radius:4px 14px 14px 14px;padding:7px 11px;font-size:13.5px}
+.bolha.eu{align-self:flex-end;background:#0b5c46;border-radius:14px 4px 14px 14px}
+.bolha time{display:block;text-align:right;font-size:10px;color:#ffffff80}
+.aviso-zap{align-self:center;font-size:11px;color:var(--mut);background:#00000055;border-radius:20px;padding:2px 10px;text-align:center}
+.respostas{display:grid;gap:5px;margin:2px 0 6px}
+#view .respostas button{text-align:left;background:var(--card2);border:1px solid #25d36666;border-radius:12px;padding:8px 11px;font-weight:700}
+.respostas button small{display:block;font-weight:400}
+</style></head><body>
 <div id="app">
 <div id="mapwrap"><svg id="map" aria-label="Mapa da Grande São Paulo"></svg><div id="legend"><span><i style="border:1px dashed var(--acc)"></i>ao alcance</span><span><i style="background:var(--me)"></i>sua torcida</span><span><i style="background:var(--bad)"></i>ataque</span><span><i style="border:1px dashed #fff"></i>rota rival</span><span>Mapa: GeoSampa e IBGE</span></div></div>
 <button id="aviso" hidden></button>
@@ -861,7 +893,7 @@ const Luta3D=(()=>{
   d[k]=M[0]*sx;d[k+1]=M[1]*sx;d[k+2]=M[2]*sx;d[k+3]=M[3]*sy;d[k+4]=M[4]*sy;d[k+5]=M[5]*sy;d[k+6]=M[6]*sz;d[k+7]=M[7]*sz;d[k+8]=M[8]*sz;d[k+9]=M[9];d[k+10]=M[10];d[k+11]=M[11];d[k+12]=c[0];d[k+13]=c[1];d[k+14]=c[2];d[k+15]=a}
  const JEANS=["#2b3a58","#1e222b","#4a5a7c","#5a4a38","#343a46","#6b7488"],TENIS=["#eceef2","#17181c","#eceef2","#b3262c"];
  /* braços parados: [ombro, cotovelo, abertura] do esquerdo e do direito */
- const BRACOS={mostra:[[-1.15,-.35,.34]],poste:[[-.1,-.35,.2],[-2.55,-.3,.22]],cruza:[[-.5,-1.95,-.1]],joelho:[[-.45,-1,.25],[-.75,-.7,.18]],colo:[[-.4,-1.05,.14]],solto:[[-.05,-.2,.22]],punho:[[-.05,-.2,.22],[-2.3,-1.25,.55]]};
+ const BRACOS={mostra:[[-1.15,-.35,.34]],poste:[[-.1,-.35,.2],[-2.55,-.3,.22]],cruza:[[-.5,-1.95,-.1]],joelho:[[-.45,-1,.25],[-.75,-.7,.18]],colo:[[-.4,-1.05,.14]],solto:[[-.05,-.2,.22]],punho:[[-.05,-.2,.22],[-2.3,-1.25,.55]],segE:[[-.05,-.2,.22],[-1.72,-.1,-.06]],segD:[[-1.72,-.1,-.06],[-.05,-.2,.22]]};
  const giro=(de,para,k)=>{let d=(para-de)%TAU;if(d>Math.PI)d-=TAU;if(d<-Math.PI)d+=TAU;return de+d*k};
  /* boneco de desenho: cabeção, corpo curto, olho de bolinha e traço preto em volta (o mesmo jeito dos retratos do jogo).
     marcha = vai andando no cortejo, sem aro no chão */
@@ -1145,18 +1177,19 @@ const Luta3D=(()=>{
   },F=>{
    const{parede,chao,caixa,quad,P,vert,uv,cor}=F;
    chao(-12,12,-9,9,-.02,"branco","#2b2f38");chao(-6.5,6.5,-4,7,0,"quadra");
-   parede(-6.5,6.5,0,6,7,"mural");
+   const desce=p.t==="camisa"?.8:0; /* na foto da camisa a câmera chega perto: o mural desce para o nome aparecer */
+   parede(-6.5,6.5,-desce,6-desce,7,"mural");
    for(const l of [-1,1])quad(P(l*6.5,6,l<0?-2:7),P(l*6.5,6,l<0?7:-2),P(l*6.5,0,l<0?7:-2),P(l*6.5,0,l<0?-2:7),"branco","#343846");
    parede(-12,12,6,11,7.05,"branco","#1a1d29");caixa(0,6,6.8,13.4,.22,.3,"#5d606b");
    for(const x of [-3.4,3.4]){caixa(x,5.55,6.6,.06,.45,.06,"#2a2d35");caixa(x,5.42,6.45,.6,.16,.4,acende(rgb("#ffeec2")))}
    /* apoios de quem segura no alto */
    if(p.t==="bandeira")for(const x of [-2.08,2.08]){caixa(x,0,3.95,.85,1.3,.7,"#3b3f4c");caixa(x,1.3,3.95,.95,.1,.8,"#7d828e")}
    else if(p.t==="faixa")caixa(0,0,4.05,6.6,.5,.7,"#3b3f4c");
-   else for(const x of [-1.3,1.3])caixa(x,0,3.95,.8,.55,.7,"#3b3f4c");
    if(p.t==="camisa"){ /* camisa virada: gola para baixo */
-    const M=[[12,4],[3,9],[6,16],[10,15],[10,32],[30,32],[30,15],[34,16],[37,9],[28,4],[25,7],[20,9],[15,7]],q=cor("#fff"),n=[0,0,1];
-    const pt=([x,y])=>[P(-(x-20)*.074,.55+(y-4)*.07,3.4),uv("item",x/40,y/34)];
-    const meio=pt([20,19]);M.forEach((a,i)=>{const b=M[(i+1)%M.length];for(const[pos,t]of[meio,pt(a),pt(b)])vert(pos,n,t[0],t[1],q)});
+    const M=[[12,4],[3,9],[6,16],[10,15],[10,32],[30,32],[30,15],[34,16],[37,9],[28,4],[25,7],[20,9],[15,7]],n=[0,0,1];
+    /* camisa do tamanho de gente: um palmo maior que o tronco de quem segura; atrás vai o contorno escuro */
+    for(const[k,d,reg,tom]of[[1.06,3.47,"branco","#101114"],[1,3.45,"item","#fff"]]){const q=cor(tom),pt=([x,y])=>[P(-(x-20)*.038*k,.14+14*.038+(y-18)*.038*k,d),uv(reg,x/40,y/34)];
+     const meio=pt([20,19]);M.forEach((a,i)=>{const b=M[(i+1)%M.length];for(const[pos,t]of[meio,pt(a),pt(b)])vert(pos,n,t[0],t[1],q)})}
    }
   });
  }
@@ -1174,13 +1207,12 @@ const Luta3D=(()=>{
   else if(p.t==="bandeira"){vira(-1.8,1.8,.35,2.75,3.55,24,16,.06,.045);
    for(const l of [-1,1]){G(l*2.02,3.85,l+1,{pose:em,y:1.4,braco:"mostra",gira:-l*.18});
     G(l*2.25,2.75,l+4,{pose:"ajoelha",braco:"joelho",gira:-l*.3});G(l*3.15,2.5,l+7,{pose:"ajoelha",braco:l<0?"cruza":"joelho",gira:-l*.42});G(l*3.3,3.7,l+10,{pose:em,braco:l<0?"punho":"cruza",gira:-l*.25,grita:l<0})}}
-  else{for(const l of [-1,1]){G(l*1.25,3.9,l+1,{pose:em,y:.55,braco:"mostra",gira:-l*.3});
-    G(l*1.85,2.7,l+4,{pose:"ajoelha",braco:"joelho",gira:-l*.3});G(l*2.9,3.1,l+7,{pose:em,braco:l<0?"punho":"cruza",gira:-l*.2,grita:l<0});G(l*3.5,2.5,l+10,{pose:"ajoelha",braco:"cruza",gira:-l*.4})}}
+  else for(const l of [-1,1])G(l*.72,3.85,l+1,{pose:em,braco:l<0?"segE":"segD",gira:-l*.1,grita:l<0}); /* só dois, segurando */
   /* bandeiras de quem tomou e a faixa deles no chão da frente */
-  for(const l of [-1,1]){const x=l*4.9,d=4.7;poe("cano",T(x,1.9,-d),.09,3.8,.09,rgb("#d9dbe2"));
+  if(p.t!=="camisa")for(const l of [-1,1]){const x=l*4.9,d=4.7;poe("cano",T(x,1.9,-d),.09,3.8,.09,rgb("#d9dbe2"));
    ondula(panos,"pavilhao",12,6,(u,w)=>{const s=l<0?u:1-u;return[x-l*s*1.5,3.5-w*1.05-s*.14+Math.sin(s*7)*.07*s,-d+Math.sin(s*6+l)*.24*s]})}
-  ondula(panos,"pano",20,3,(u,w)=>[-2.5+5*u,.05+(1-w)*.32+Math.sin(u*14)*.012,-(1.55+(1-w)*.55)]);
-  const olho=[0,2.75,3.6],mira=[0,1.6,-3],VP=m4mul(persp(45*Math.PI/180,800/520,.5,90),olha(olho,mira));
+  if(p.t!=="camisa")ondula(panos,"pano",20,3,(u,w)=>[-2.5+5*u,.05+(1-w)*.32+Math.sin(u*14)*.012,-(1.55+(1-w)*.55)]);
+  const perto=p.t==="camisa",olho=perto?[0,1.42,-.35]:[0,2.75,3.6],mira=perto?[0,1.04,-3.6]:[0,1.6,-3],VP=m4mul(persp(45*Math.PI/180,800/520,.5,90),olha(olho,mira));
   quadro3d(VP,olho,CLIMA_FOTO,800,520,panos);
   const cv=document.createElement("canvas");cv.width=800;cv.height=520;const g=cv.getContext("2d");
   g.fillStyle="#141726";g.fillRect(0,0,800,520);g.drawImage(tela,0,tela.height-520,800,520,0,0,800,520);
@@ -1342,9 +1374,15 @@ const Luta3D=(()=>{
 /* modo Fundar: começar do zero com a própria torcida */
 const DEGRAUS=["Turma da esquina","Bonde do bairro","Torcida de verdade","Organizada"];
 const ESTILOS={
- bat:["Turma da bateria","Toca bateria desde o primeiro jogo, festa +10 e moral mais alta."],
- rua:["Turma da rua","Bonde começa no nível 2 e com mais respeito, mas já com a polícia de olho."],
- corre:["Turma do corre","Começa com R$ 700 e arrecada 30% a mais."]};
+ opos:["Oposição da torcida","Dissidência de uma torcida do seu clube. Vocês e ela começam como rivais, com a turma rachada e motivada."],
+ pista:["Torcida de pista","Torcida de briga: já começa com um bonde considerável, mas com a polícia de olho."],
+ bairro:["Torcida de bairro","Forte no bairro e fraca na região. Bonde fraco, estrutura boa (sede e material) e a polícia acha que é torcida de chopp."]};
+/* números de partida de cada jeito */
+const INICIO={
+ opos:{cx:600,m:24,mo:82,r:34,h:12,lv:2,fortes:3,crew:["F","F","F","F","O","P","B","Y"]},
+ pista:{cx:450,m:20,mo:76,r:36,h:36,lv:2,fortes:10,crew:["F","F","F","F","F","F","O","F","P","B"]},
+ bairro:{cx:1300,m:22,mo:76,r:10,h:0,lv:1,fortes:0,crew:["F","F","F","O","P","B","Y"]}};
+const deBairro=()=>!!S.fund&&S.fund.estilo==="bairro"&&S.fund.deg<3;
 const CORES_F=["#f4c20d","#e8590c","#d6263a","#8a1538","#c2387a","#6f42c1","#2457c5","#1aa3b8","#17935a","#7a5230","#8b95a5","#f1f3f5"];
 const FORMAS={escudo:["Escudo",'<path d="M3 3h44v28c0 12-11 19-22 22C14 50 3 43 3 31z"/>'],redondo:["Redondo",'<circle cx="25" cy="28" r="24"/>'],losango:["Losango",'<path d="M25 2L48 28 25 54 2 28z"/>']};
 const PADROES={liso:["Liso",()=>""],listras:["Listras",t=>[8,22,36].map(x=>`<rect x="${x}" y="0" width="7" height="56" fill="${t}" opacity=".5"/>`).join("")],faixa:["Faixa",t=>`<path d="M-6 44L44 -6H60L10 44 -6 60z" fill="${t}" opacity=".55"/>`],meio:["Meio a meio",t=>`<rect x="25" y="0" width="25" height="56" fill="${t}" opacity=".4"/>`]};
@@ -1434,7 +1472,8 @@ function fundar(){
  casasReais();const livres=semeia().map((d,i)=>d.o<0?i:-1).filter(i=>i>=0),base=semeia();
  const vizinhos=i=>MAPA[i].v.filter(j=>base[j].o<0).length;
  const capital=livres.filter(i=>!MAPA[i].cid),folgados=capital.filter(i=>vizinhos(i)===Math.max(...capital.map(vizinhos)));
- const f={c:0,n:"",s:"",cor:"#e8590c",casa:MAPA[pick(folgados)].n,forma:"escudo",pad:"listras",estilo:"bat"};
+ const f={c:0,n:"",s:"",cor:"#e8590c",casa:MAPA[pick(folgados)].n,forma:"escudo",pad:"listras",estilo:"pista",mae:0,pres:nomePres};
+ const maes=()=>T.slice(0,BASE).map((t,i)=>i).filter(i=>T[i].c===f.c);
  let siglaManual=false;
  const nomePadrao=()=>`Turma ${f.casa}`.slice(0,28);
  const siglaDe=n=>{const p=n.split(/\s+/).filter(w=>w.length>2);return((p.length>1?p.map(w=>w[0]).join(""):n.replace(/\s/g,"").slice(0,3))||"TQ").toUpperCase().slice(0,4)};
@@ -1442,20 +1481,23 @@ function fundar(){
  const aviso=S.crew.length&&!S.fim?`<p class="perigo">Fundar uma torcida apaga a temporada atual.</p>`:"";
  modal("Fundar sua torcida",`<p><small>Meia dúzia de amigos e um sonho. O resto é com você.</small></p>${aviso}
  <div class="ficha" id="ficha"></div>
+ <label for="pn">Seu nome (presidente)</label><input id="pn" maxlength="18" placeholder="Como vão te chamar">
  <label for="fn">Nome da torcida</label><input id="fn" maxlength="28">
  <div class="ed"><div><label for="fc">Clube do coração</label><select id="fc">${ORDEM_CL.map(ci=>`<option value="${ci}">${CN(ci)}</option>`).join("")}</select></div><div><label for="fs">Sigla</label><input id="fs" maxlength="4"></div></div>
  <label for="fd">Onde a turma se reúne</label><select id="fd">${[["Capital (distritos)",0],["Grande São Paulo (cidades)",1]].map(([t,c])=>`<optgroup label="${t}">${livres.filter(i=>(MAPA[i].cid|0)===c).sort((a,b)=>MAPA[a].n.localeCompare(MAPA[b].n,"pt")).map(i=>`<option value="${MAPA[i].n}">${MAPA[i].n}</option>`).join("")}</optgroup>`).join("")}</select><small id="fv"></small>
  <label>Cor</label><div class="cores">${CORES_F.map(c=>`<button type="button" data-cor="${c}" style="background:${c}" aria-label="Cor ${c}"></button>`).join("")}</div>
  <label>Formato do escudo</label>${chips("forma",FORMAS)}
  <label>Estampa</label>${chips("pad",PADROES)}
- <label>Jeito da turma</label><div class="estilos">${Object.entries(ESTILOS).map(([k,[n,d]])=>`<button type="button" data-v="${k}"><b>${n}</b><small>${d}</small></button>`).join("")}</div>`,
- [["Fundar a torcida",()=>fundou({...f,n:f.n.trim()||nomePadrao(),s:f.s.trim().toUpperCase()||siglaDe(f.n.trim()||nomePadrao())})],["Voltar",()=>escolher()]]);
+ <label>Jeito da turma</label><div class="estilos">${Object.entries(ESTILOS).map(([k,[n,d]])=>`<button type="button" data-v="${k}"><b>${n}</b><small>${d}</small></button>`).join("")}</div><div id="fm"><label for="fmae">Vocês racharam com qual torcida?</label><select id="fmae"></select><small>Ela e vocês começam como rivais.</small></div>`,
+ [["Fundar a torcida",()=>{nomePres=f.pres.trim();fundou({...f,pres:f.pres.trim()||"Presidente",mae:f.estilo==="opos"?f.mae:null,n:f.n.trim()||nomePadrao(),s:f.s.trim().toUpperCase()||siglaDe(f.n.trim()||nomePadrao())})}],["Voltar",()=>escolher()]]);
  $("#box").classList.add("largo");
  const des=()=>{
   const nome=f.n.trim()||nomePadrao(),sg=f.s.trim().toUpperCase()||siglaDe(nome);
   $("#ficha").innerHTML=`${brasaoF(f.forma,f.pad,f.cor,sg,62)}<div class="grow"><b>${esc(nome)}</b><small>${CN(f.c)} · ${f.casa}</small><small>Fundada no dia 1 · ${ESTILOS[f.estilo][0]}</small></div>`;
   $("#fn").placeholder=nomePadrao();$("#fs").placeholder=siglaDe(nome);
-  const i=idx(f.casa),rivais=MAPA[i].v.filter(j=>base[j].o>=0&&T[base[j].o].c!==f.c).length;
+  const M=maes();if(!M.includes(f.mae))f.mae=M[0];
+  $("#fm").hidden=f.estilo!=="opos";$("#fmae").innerHTML=M.map(t=>`<option value="${t}">${TN(t)}</option>`).join("");$("#fmae").value=f.mae;
+  const i=idx(f.casa),rivais=MAPA[i].v.filter(j=>base[j].o>=0&&(T[base[j].o].c!==f.c||f.estilo==="opos"&&base[j].o===f.mae)).length;
   $("#fv").textContent=`Vizinhança ${rivais?`disputada: ${rivais} área(s) de rival do lado`:"calma por enquanto"}.`;
   document.querySelectorAll("#box .cores button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.cor===f.cor));
   document.querySelectorAll("#box .opc button").forEach(b=>b.setAttribute("aria-pressed",f[b.parentNode.dataset.g]===b.dataset.v));
@@ -1466,6 +1508,8 @@ function fundar(){
  $("#fs").oninput=e=>{f.s=e.target.value;siglaManual=!!f.s;des()};
  $("#fc").onchange=e=>{f.c=+e.target.value;des()};
  $("#fd").onchange=e=>{f.casa=e.target.value;des()};
+ $("#pn").value=f.pres;$("#pn").oninput=e=>f.pres=e.target.value;
+ $("#fmae").onchange=e=>{f.mae=+e.target.value;des()};
  document.querySelectorAll("#box .cores button").forEach(b=>b.onclick=()=>{f.cor=b.dataset.cor;des()});
  document.querySelectorAll("#box .opc button").forEach(b=>b.onclick=()=>{f[b.parentNode.dataset.g]=b.dataset.v;des()});
  document.querySelectorAll("#box .estilos button").forEach(b=>b.onclick=()=>{f.estilo=b.dataset.v;des()});
@@ -1475,12 +1519,15 @@ function fundar(){
 function fundou(f){
  Object.assign(f,{deg:0,cd:{},temp:1,fimTemp:false});
  T.length=BASE;casasReais();T.push(torcidaF(f));
- S=vazio();passando=false;const eu=BASE,rua=f.estilo==="rua";
- Object.assign(S,{eu,fund:f,cx:f.estilo==="corre"?700:420,m:12,mo:f.estilo==="bat"?82:72,r:rua?30:20,h:rua?18:6,fim:false,d:semeia()});
- ["F","F","F","O","P","B"].forEach(r=>S.crew.push(membro(S.crew.map(c=>c.n),r,rua?2:1)));
- S.d[idx(f.casa)]={p:{[eu]:60},sd:{},bd:{[eu]:1},ds:[eu],o:eu,f:60,s:0};S.sede=sedesIniciais();novoCampeonato();gerarViagens();
- sel=idx(f.casa);aba="mapa";visto=null;news(`${f.n} nasceu em ${f.casa}.`);app=null;S.guia={};mostraPainel(true);save();tudo();centrar();
- modal("A torcida nasceu",`${arquibancada(0)}<p>Vocês são a <b>${DEGRAUS[0]}</b>: 12 sócios, ${din(S.cx)} e um canto em <b>${f.casa}</b>.</p><p>Para virar <b>${DEGRAUS[1]}</b>:</p>${listaReq()}<p><small>Faça uma Reunião numa área vizinha, recrute e faça churrasco na praça para juntar dinheiro. Enquanto a torcida é pequena, tudo custa menos.</small></p>`,[["Bora"]]);
+ S=vazio();passando=false;const eu=BASE,I=INICIO[f.estilo],dobairro=f.estilo==="bairro",forte=dobairro?80:60;
+ Object.assign(S,{eu,fund:f,pres:f.pres,cx:I.cx,m:I.m,mo:I.mo,r:I.r,h:I.h,fim:false,d:semeia()});
+ I.crew.forEach((r,i)=>S.crew.push(membro(S.crew.map(c=>c.n),r,i<I.fortes?I.lv:1)));
+ S.d[idx(f.casa)]={p:{[eu]:forte},sd:dobairro?{[eu]:1}:{},bd:{[eu]:1},ds:[eu],o:eu,f:forte,s:dobairro?1:0};
+ if(dobairro){S.up.sede=1;S.mat={faixa:2,bandeira:2,bandeirao:1}}
+ if(f.mae!=null){S.riv[f.mae].m=Math.max(100,S.riv[f.mae].m-I.m);S.odio[f.mae]=1;S.raiva=1}
+ S.sede=sedesIniciais();novoCampeonato();gerarViagens();iniciaDiretoria();boasVindas();
+ sel=idx(f.casa);aba="mapa";visto=null;news(`${f.n} nasceu em ${f.casa}.`);if(f.mae!=null)news(`Racha na arquibancada: ${TNr(f.mae)} não perdoou a saída.`);app=null;S.guia={};mostraPainel(true);save();tudo();centrar();
+ modal("A torcida nasceu",`${arquibancada(0)}<p>Presidente <b>${esc(S.pres)}</b>, vocês são a <b>${DEGRAUS[0]}</b>: ${S.m} sócios, ${din(S.cx)} e um canto em <b>${f.casa}</b>.</p><p>${ESTILOS[f.estilo][1]}</p><p>Para virar <b>${DEGRAUS[1]}</b>:</p>${listaReq()}<p><small>Monte a Diretoria, cuide do bonde do bairro e responda o Zap da torcida. Enquanto a torcida é pequena, tudo custa menos.</small></p>`,[["Bora"]]);
 }
 
 function proximaTemporada(){
@@ -1518,7 +1565,7 @@ function apura(d){
 function ganha(d,t,n){
  const antes=d.p[t]||0,livre=100-Object.values(d.p).reduce((a,v)=>a+v,0);
  let falta=Math.max(0,Math.min(n,100-antes)),ganho=Math.min(falta,Math.max(0,livre));falta-=ganho;
- while(falta>0){const de=Object.keys(d.p).filter(k=>T[k].c!==T[t].c&&d.p[k]>piso(d,k)).sort((a,b)=>d.p[b]-d.p[a])[0];if(de===undefined)break;d.p[de]--;falta--;ganho++}
+ while(falta>0){const de=Object.keys(d.p).filter(k=>!irmas(+k,t)&&d.p[k]>piso(d,k)).sort((a,b)=>d.p[b]-d.p[a])[0];if(de===undefined)break;d.p[de]--;falta--;ganho++}
  if(ganho)d.p[t]=antes+ganho;
  apura(d);return ganho;
 }
@@ -1534,16 +1581,17 @@ function membrosEm(i,t){
  return Math.round(socios(t)*parte(i,t)*POP[MAPA[i].n]/peso);
 }
 const meusBondes=()=>S.d.filter(d=>d.bd[S.eu]).length;
-const maxBondes=()=>Math.min(8,3+Math.floor(S.m/600));
-function formarBonde(){
- const d=S.d[sel];d.bd[S.eu]=1;avisa(`Bonde formado em ${MAPA[sel].n}: o domínio e os sócios crescem todo dia.`);
-}
+const maxBondes=()=>Math.min(8,3+Math.floor(S.m/600))+(ativo("bondes")?1:0);
+
 /* toda noite */
 function crescer(){
  let novos=0;
- S.d.forEach(d=>{for(const k in d.p){const t=+k,sede=d.sd[k]?1:0,bonde=d.bd[k]?1:0;if(!sede&&!bonde)continue;
-  const teto=t===S.eu?TETO_MEU:TETO_RIVAL;if(d.p[t]<teto)ganha(d,t,Math.min(sede*2+bonde,teto-d.p[t]));
-  const n=sede*3+bonde;if(t===S.eu){S.m+=n;novos+=n}else S.riv[t].m+=n}});
+ S.d.forEach((d,i)=>{for(const k in d.p){const t=+k,sede=d.sd[k]?1:0;let bonde=d.bd[k]?1:0,pico=0;
+  /* o bonde de vocês só anda com o frente liderando e o clima em pé */
+  if(t===S.eu&&bonde){const f=S.frentes[i];if(!f||!lidera(f)||f.animo<35)bonde=0;else pico=f.pico}
+  if(!sede&&!bonde)continue;
+  const teto=t!==S.eu?TETO_RIVAL:sede||pico?TETO_MEU:TETO_BONDE;if(d.p[t]<teto)ganha(d,t,Math.min(sede*2+bonde+pico,teto-d.p[t]));
+  const n=sede*3+bonde+pico*2;if(t===S.eu){S.m+=n;novos+=n}else S.riv[t].m+=n}});
  return novos;
 }
 
@@ -1560,7 +1608,7 @@ function quadroDominio(i){
  const d=S.d[i],pop=POP[MAPA[i].n],lista=Object.keys(d.p).map(Number).sort((a,b)=>d.p[b]-d.p[a]);
  const organizada=lista.reduce((a,t)=>a+membrosEm(i,t),0);
  const mostra=lista.slice(0,4);if(d.p[S.eu]&&!mostra.includes(S.eu))mostra[3]=S.eu;
- const outro=lista.find(t=>T[t].c!==T[lista[0]].c),disputa=outro===undefined?0:Math.round(d.p[outro]/d.p[lista[0]]*100);
+ const outro=lista.find(t=>!irmas(t,lista[0])),disputa=outro===undefined?0:Math.round(d.p[outro]/d.p[lista[0]]*100);
  const linhas=mostra.map(t=>`<div class="dl${t===S.eu?" eu":""}"><b>${esc(TS(t))}${d.sd[t]||(d.ds||[]).includes(t)?ic("home"):""}${d.bd[t]?ic("walk"):""}</b><div class="bar thin"><i style="width:${d.p[t]}%;background:${COR(t)}"></i></div><span><strong>${d.p[t]}%</strong> · ${mil(membrosEm(i,t))} sócios</span></div>`).join("");
  return`<div class="manda">${d.o<0?"Ninguém manda aqui ainda":`Quem manda: ${dot(d.o)}<b>${d.o===S.eu?"Vocês":TN(d.o)}</b> · ${CN(T[d.o].c)}`}</div>
  <div class="gente">${mil(organizada)} em organizada · ${mil(Math.max(0,pop-organizada))} sem organizada</div>${linhas}${lista.length>4?`<small>+${lista.length-4} torcida(s) com presença menor</small>`:""}
@@ -1599,9 +1647,11 @@ function painel(){
   add("walk","Caminhada conjunta",`R$ ${preco(50,15)} · moral e respeito`,()=>agir(preco(50,15),()=>{S.mo=clamp(S.mo+4);S.r=clamp(S.r+1);toast("Caminhada feita.")}),sem||S.cx<preco(50,15),"w",preco(50,15));
  }else{
   const p=parte(sel,S.eu),lid=lideres();
-  add("people","Reunião",p>=100?"Domínio máximo":!lid.length?"Ninguém disponível":`R$ ${preco(50,15)} · ${d.o>=0&&!meu?"toma espaço":"+domínio"}`,()=>agir(preco(50,15),reuniao),sem||!lid.length||S.cx<preco(50,15)||p>=100,"",p>=100||!lid.length?0:preco(50,15));
+  add("people","Reunião",p>=100?"Domínio máximo":!lid.length?"Ninguém disponível":`R$ ${preco(50,15)} · ${d.o>=0&&!meu?"toma espaço":"+domínio"}`,()=>agir(preco(50,15),()=>{reuniao();const f=S.frentes[sel];if(f)f.animo=Math.min(100,f.animo+40)}),sem||!lid.length||S.cx<preco(50,15)||p>=100,"",p>=100||!lid.length?0:preco(50,15));
   const temB=!!d.bd[S.eu],cheio=meusBondes()>=maxBondes(),trava=temB||p<15||cheio;
-  add("walk","Formar bonde",temB?"Já formado aqui":p<15?"Precisa de 15% aqui":cheio?`Limite de ${maxBondes()} bondes`:`R$ ${preco(120,50)} · cresce todo dia`,()=>agir(preco(120,50),formarBonde),sem||trava||S.cx<preco(120,50),"",trava?0:preco(120,50));
+  const fr=S.frentes[sel];
+  if(temB&&fr)add("walk",fr.pico?"Pico do bairro":"Bonde do bairro",`${frenteTxt(fr)} · clima ${fr.animo}%`,()=>gerenciaBairro(sel),false,"w"+(fr.animo<35||!lidera(fr)?" p":""));
+  else add("walk","Formar bonde",p<15?"Precisa de 15% aqui":cheio?`Limite de ${maxBondes()} bondes`:`R$ ${preco(120,50)} · escolha o frente`,()=>escolheFrente(sel,n=>agir(preco(120,50),()=>formarBonde(sel,n)),null,preco(120,50)),sem||trava||S.cx<preco(120,50),"",trava?0:preco(120,50));
   if(meu||d.o<0){
    add("horn","Recrutar",`R$ ${preco(80,40)} · +sócios`,()=>agir(preco(80,40),()=>{const n=pequena()?[rnd(3,6),rnd(7,11),rnd(14,20)][S.fund.deg]+Math.round(Math.max(10,p)/[30,20,15][S.fund.deg]):rnd(20,45)+Math.round(Math.max(10,p)/4);S.m+=n;avisa(`${n} novos sócios em ${nome}.`);if(S.crew.length<16&&rnd(1,100)<=30){const c=membro(S.crew.map(c=>c.n));S.crew.push(c);avisa(`${c.n} entrou para o bonde.`)}}),sem||S.cx<preco(80,40),"",preco(80,40));
    const cedo=!!S.fund&&S.fund.deg<1,temS=!!d.sd[S.eu],ehSede=sel===sedeDe(S.eu),perto_=!ehSede&&mesmaZona(sel,sedeDe(S.eu)),naoPode=cedo||temS||!meu||p<50||perto_;
@@ -2976,7 +3026,8 @@ const precoMat=t=>preco(MAT[t].preco,MAT[t].pequena);
 const fazendo=t=>S.conf.filter(c=>c.t===t).length;
 function confeccionar(t){
  const p=precoMat(t);if(S.fim||S.cx<p||S.mat[t]+fazendo(t)>=MAT[t].max)return;
- S.cx-=p;S.conf.push({t,d:MAT[t].dias});avisa(`${MAT[t].n} em confecção: fica pronta em ${MAT[t].dias} dia(s).`);save();tudo();
+ const dias=MAT[t].dias-(ativo("patrimonio")&&MAT[t].dias>1?1:0);
+ S.cx-=p;S.conf.push({t,d:dias});avisa(`${MAT[t].n} em confecção: fica pronta em ${dias} dia(s).`);save();tudo();
 }
 /* toda noite: o que está na costura anda um dia e os rivais refazem o que perderam */
 function diaMaterial(){
@@ -3022,13 +3073,13 @@ function tomaMaterial(rv,onde,leva){
  S.r=clamp(S.r-(t==="faixa"?10:6));S.mo=clamp(S.mo-(t==="faixa"?8:5));
  publica({de:rv,vitima:S.eu,t,onde});news(`${TNr(rv)} levou ${MAT[t].art} de vocês em ${onde}.`);return p;
 }
-/* derrota em emboscada: alguém do bonde pode voltar sem a camisa */
+/* derrota: alguém do bonde pode voltar sem a camisa */
 function tomaCamisa(rv,onde,dono){
  const p={t:"camisa",por:rv,onde,dono,dia:S.dia};S.perdas.push(p);S.r=clamp(S.r-4);S.mo=clamp(S.mo-4);
  publica({de:rv,vitima:S.eu,t:"camisa",onde,dono});news(`${TNr(rv)} ficou com a camisa do ${dono}.`);return p;
 }
 /* quem sai correndo com material na mão pode deixar alguma coisa para trás */
-function correria(rv,onde,leva){const p=temItens(leva)&&rnd(1,100)<=35?tomaMaterial(rv,onde,leva):null;if(p)toast(`Na correria, levaram ${nomeItem(p)} de vocês.`);return p}
+function correria(rv,onde,leva){const p=temItens(leva)&&rnd(1,100)<=CHANCE.correria?tomaMaterial(rv,onde,leva):null;if(p)toast(`Na correria, levaram ${nomeItem(p)} de vocês.`);return p}
 /* vitória contra quem está com algo seu: volta um item por vez, o mais importante primeiro */
 function recupera(rv){
  const k=["faixa","bandeira","camisa"].map(t=>S.perdas.findIndex(p=>p.por===rv&&p.t===t)).find(i=>i>=0);if(k===undefined)return null;
@@ -3036,12 +3087,15 @@ function recupera(rv){
  if(p.t!=="camisa"){S.mat[p.t]++;S.st.faixas=(S.st.faixas||0)+1}
  S.r=clamp(S.r+(p.t==="faixa"?12:p.t==="bandeira"?8:5));S.mo=clamp(S.mo+6);news(`Voltou para casa: ${nomeItem(p)}, das mãos de ${TNr(rv)}.`);return p;
 }
+/* camisa sai fácil numa briga; faixa e bandeira são bem guardadas e raramente mudam de mão */
+const CHANCE={camisa:{briga:55,emboscada:75},material:{briga:30,emboscada:40},perdeCamisa:{briga:35,emboscada:70},perdeMaterial:{briga:35,emboscada:45},correria:15};
+const sorteMat=(k,emboscada)=>rnd(1,100)<=CHANCE[k][emboscada?"emboscada":"briga"]-(k==="perdeMaterial"&&ativo("patrimonio")?10:0);
 /* vitória: o que o rival trouxe vira troféu de guerra */
 function captura(rv,eles,onde,emboscada){
  const novos=[],junta=t=>{const p={t,de:rv,onde,dia:S.dia,postado:false};S.trofeus.unshift(p);novos.push(p);S.st.trofeus=(S.st.trofeus||0)+1};
  const op=["faixa","bandeira"].filter(t=>eles[t]>0);
- if(op.length){const t=pick(op);junta(t);eles[t]=0;(S.rvSem[rv]=S.rvSem[rv]||{})[t]=12}
- if(emboscada&&rnd(1,100)<=30)junta("camisa");
+ if(op.length&&sorteMat("material",emboscada)){const t=pick(op);junta(t);eles[t]=0;(S.rvSem[rv]=S.rvSem[rv]||{})[t]=12}
+ if(sorteMat("camisa",emboscada))junta("camisa");
  return novos;
 }
 
@@ -3075,8 +3129,10 @@ function fotoSVG(p){
  if(p.t==="faixa")item=`<g transform="rotate(180 160 148)"><image href="${arteURL(p.vitima,"faixa")}" x="34" y="124" width="252" height="48" preserveAspectRatio="none"/><rect x="34" y="124" width="252" height="48" fill="none" stroke="#fff" stroke-width="3"/></g>`;
  else if(p.t==="bandeira")item=`<g stroke="#c9ced8" stroke-width="4"><path d="M88 106v78M232 106v78"/></g><g transform="rotate(180 160 145)"><image href="${arteURL(p.vitima,"bandeira")}" x="88" y="106" width="144" height="78" preserveAspectRatio="none"/><rect x="88" y="106" width="144" height="78" fill="none" stroke="#000b" stroke-width="2"/></g>`;
  else item=`<g transform="rotate(180 160 148)"><path d="M130 106l-34 18 11 26 15-5v55h76v-55l15 5 11-26-34-18c-4 11-15 18-30 18s-26-7-30-18z" fill="${cv}" stroke="#000b" stroke-width="3"/><text x="160" y="170" ${fonte} font-size="28" fill="${tv}">${sg}</text></g>`;
- const maos=p.t==="faixa"?[36,284]:p.t==="bandeira"?[88,232]:[108,212],pele=i=>visual("foto"+i).pele;
- return`<svg class="foto" viewBox="0 0 320 214" role="img" aria-label="Foto: ${esc(TNr(p.de))} com ${p.t==="camisa"?"a camisa":MAT[p.t].art} de ${esc(TNr(p.vitima))} de cabeça para baixo"><rect width="320" height="214" fill="#c9bfae"/><g stroke="#0002">${[20,46,72,98,124,150].map(y=>`<path d="M0 ${y}h320"/>`).join("")}</g><rect y="168" width="320" height="46" fill="#55565c"/><g opacity=".85" fill="${c}"><ellipse cx="54" cy="44" rx="40" ry="22"/><ellipse cx="268" cy="36" rx="34" ry="18"/></g><text x="160" y="34" ${fonte} font-size="26" fill="#15161c" opacity=".8">${esc(TS(p.de))}</text>${[46,103,160,217,274].map((x,i)=>gente2D(x,58+(i%2)*9,c,i)).join("")}${item}${maos.map((x,i)=>`<circle cx="${x}" cy="${p.t==="faixa"?126:p.t==="bandeira"?148:146}" r="8" fill="${pele(i)}" stroke="#000b" stroke-width="2"/>`).join("")}</svg>`;
+ const maos=p.t==="faixa"?[36,284]:p.t==="bandeira"?[88,232]:[122,198],pele=i=>visual("foto"+i).pele;
+ /* camisa: só dois, um de cada lado, segurando pela barra */
+ const turma=p.t==="camisa"?[[80,-1],[240,1]].map(([x,l],i)=>`<g stroke="#000b" stroke-width="2"><path d="M${x-18} 150v30h13v-30zM${x+5} 150v30h13v-30z" fill="#2b3a58"/></g>${gente2D(x,60,c,i,1.5)}<path d="M${x-l*20} 112L${160+l*40} 100" stroke="#000b" stroke-width="13" stroke-linecap="round"/><path d="M${x-l*20} 112L${160+l*40} 100" stroke="${c}" stroke-width="9" stroke-linecap="round"/>`).join(""):[46,103,160,217,274].map((x,i)=>gente2D(x,58+(i%2)*9,c,i)).join("");
+ return`<svg class="foto" viewBox="0 0 320 214" role="img" aria-label="Foto: ${esc(TNr(p.de))} com ${p.t==="camisa"?"a camisa":MAT[p.t].art} de ${esc(TNr(p.vitima))} de cabeça para baixo"><rect width="320" height="214" fill="#c9bfae"/><g stroke="#0002">${[20,46,72,98,124,150].map(y=>`<path d="M0 ${y}h320"/>`).join("")}</g><rect y="168" width="320" height="46" fill="#55565c"/><g opacity=".85" fill="${c}"><ellipse cx="54" cy="44" rx="40" ry="22"/><ellipse cx="268" cy="36" rx="34" ry="18"/></g><text x="160" y="34" ${fonte} font-size="26" fill="#15161c" opacity=".8">${esc(TS(p.de))}</text>${turma}${item}${maos.map((x,i)=>`<circle cx="${x}" cy="${p.t==="faixa"?126:p.t==="bandeira"?148:100}" r="8" fill="${pele(i)}" stroke="#000b" stroke-width="2"/>`).join("")}</svg>`;
 }
 const legendaPost=p=>p.de===S.eu?`${p.t==="camisa"?"A camisa":MAT[p.t].n} de ${TN(p.vitima)} agora é nossa. De cabeça pra baixo, como manda a arquibancada.`:`Olha o que ficou pra trás em ${esc(p.onde)}: ${p.t==="camisa"?`a camisa${p.dono?` do ${esc(p.dono)}`:""}`:MAT[p.t].art} de vocês.`;
 const postHTML=p=>`<div class="post"><div class="row">${brasao(p.de,30)}<div class="grow"><b>${TN(p.de)}</b><small>dia ${p.dia} · ${p.likes.toLocaleString("pt-BR")} curtidas</small></div></div>${fotoHTML(p)}<p>${legendaPost(p)}</p></div>`;
@@ -3118,7 +3174,7 @@ function telaMaterial(card,tit){
   botao(e,cheio?`Limite de ${m.max}`:`Confeccionar ${m.n.toLowerCase()}`,cheio?"":din(p),()=>confeccionar(t),cheio||S.cx<p||S.fim)});
  if(S.mat.faixa)card(faixaHTML());
  tit("Troféus de guerra");
- if(!S.trofeus.length)card(`<small>Nada na parede ainda. Vença quem estiver levando faixa ou bandeira em dia de jogo, ou ganhe uma emboscada.</small>`);
+ if(!S.trofeus.length)card(`<small>Nada na parede ainda. Camisa dá para tomar em qualquer briga vencida. Faixa e bandeira são bem mais difíceis: só com quem estiver levando, e nem sempre.</small>`);
  S.trofeus.slice(0,8).forEach(tr=>{const e=card(`<div class="row">${iconeMat(tr.t,COR(tr.de),40)}<div class="grow"><b>${tr.t==="camisa"?"Camisa":MAT[tr.t].n} · ${TN(tr.de)}</b><small>Dia ${tr.dia}, em ${esc(tr.onde)}${tr.postado?" · foto já postada":""}</small></div></div>`);
   if(!tr.postado)botao(e,"Postar foto de cabeça pra baixo","respeito, moral e sócios · calor +2",()=>{const r=postar(tr);if(r)mostraPost(r)},S.fim)});
  if(S.perdas.length){tit("Na mão dos rivais");
@@ -3494,13 +3550,13 @@ function irBairro(serve){
 function irPara(a){aba=a;app=null;escondido=false;$("#view").scrollTop=0;tudo()}
 
 /* ---------- celular ---------- */
-const APPS=[["noticias","paper","Notícias","#2f6db5"],["msgs","chat","Mensagens","#1f9e53"],["rede","camera","Rede","#b8336a"],["ranking","trofeu","Ranking","#5a4636"],
+const APPS=[["zap","chat","Zap","#1f9e53"],["diretoria","star","Diretoria","#6a4fa3"],["bairros","home","Bairros","#0f8b8d"],["noticias","paper","Notícias","#2f6db5"],["rede","camera","Rede","#b8336a"],["ranking","trofeu","Ranking","#5a4636"],
  ["trilhos","trem","Trilhos","#d9761a"],["material","flag","Material","#5b6069"],["bonde","people","Bonde","#86213f"],["banco","banco","Banco","#2f8f57"]];
-function mensagens(){const d=S.crew.find(c=>c.p),f=S.crew.find(c=>c.w);return[d&&`<b>Família do ${d.n}:</b> ele segue preso. Vão ajudar na defesa?`,f&&`<b>${f.n}:</b> tô de molho, mas já volto.`,S.h>=50&&"<b>Olheiro:</b> muita viatura perto da sede.",S.mo<40&&"<b>Geral:</b> o clima tá ruim, presidente."].filter(Boolean)}
 function selo(k){
  if(!S.crew.length)return 0;
  if(k==="noticias")return S.news.filter(n=>n.startsWith(`Dia ${S.dia}:`)||n.startsWith(`Dia ${S.dia-1}:`)).length;
- if(k==="msgs")return mensagens().length;
+ if(k==="zap")return pendentes().filter(vale).length;
+ if(k==="bairros")return Object.values(S.frentes).filter(f=>f.animo<35||!lidera(f)).length;
  if(k==="material")return comRivais().length;
  if(k==="bonde")return S.crew.filter(c=>!ok(c)).length;
  if(k==="banco")return S.div?"!":0;
@@ -3510,12 +3566,13 @@ function selo(k){
 function abreApp(k){
  if(k==="trilhos"){if(S.crew.length)trilhos();return}
  if(k==="bonde")return irPara("bonde");
+ if(k==="zap")zapAberto=null;
  aba="cel";app=k;escondido=false;$("#view").scrollTop=0;tudo();
 }
 function proximoJogo(){const jk=CAL[proxK()],falta=jk.dia-S.dia;return`${torneio(jk.comp)}: ${falta>0?`${tipoDia()} em ${falta} dia(s)`:`hoje tem ${tipoDia()}`}${S.susp?` · suspensa por ${S.susp} jogo(s)`:""}`}
 function telefone(){
  const P=$("#panel");
- P.innerHTML=`<div class="fone"><div class="hora">${dataDe(S.dia)}</div><div class="dono">${esc(TS(S.eu))} · ${din(S.cx)}</div><div class="prox">${proximoJogo()}</div><div class="apps"></div></div>`;
+ P.innerHTML=`<div class="fone"><div class="hora">${dataDe(S.dia)}</div><div class="dono">Pres. ${esc(S.pres)} · ${esc(TS(S.eu))} · ${din(S.cx)}</div><div class="prox">${proximoJogo()}</div><div class="apps"></div></div>`;
  const A=P.querySelector(".apps");
  APPS.forEach(([k,i,n,cor])=>{const v=selo(k),b=botao(A,`<i style="--c:${cor}">${ic(i)}${v?`<em>${v}</em>`:""}</i><span>${n}</span>`,"",()=>abreApp(k),false,"app");b.setAttribute("aria-label",v?`${n}: ${v}`:n)});
  P.scrollTop=0;
@@ -3525,7 +3582,7 @@ function telefone(){
 function montaNav(){
  const N=$("#nav");N.innerHTML="";
  const item=(on,icone,nome,fn,v,off)=>{const b=botao(N,`${ic(icone)}<span>${nome}</span>${v?`<em class="n">${v}</em>`:""}`,"",fn,off,on?"on":"");return b};
- item(["cel","mapa","bonde"].includes(aba),"phone","Celular",()=>irPara("cel"),selo("noticias")+selo("msgs"));
+ item(["cel","mapa","bonde"].includes(aba),"phone","Celular",()=>irPara("cel"),selo("noticias")+selo("zap"));
  const D=document.createElement("div");D.className="dia";N.append(D);
  const nova=S.fim&&S.fund&&S.fund.fimTemp,jogo=!S.fim&&ehJogo()&&!!meuJogoEm(proxK())&&!S.susp;
  botao(D,`${ic(S.fim?"trofeu":jogo?"ball":"sol")}<span>${nova?"Nova temporada":S.fim?"Jogar de novo":jogo?"Dia de jogo":"Passar o dia"}</span>`,S.fim?"":`Ações: ${S.ac} de 4`,
@@ -3539,6 +3596,7 @@ function montaNav(){
 /* ---------- primeiros passos (só em jogo novo) ---------- */
 const PASSOS=[
  ["Conhecer o seu bonde",()=>S.guia.bonde,()=>irPara("bonde")],
+ ["Responder o Zap da torcida",()=>S.guia.zap,()=>abreApp("zap")],
  ["Fazer uma reunião num bairro",()=>S.guia.reuniao,()=>irBairro(i=>S.d[i].o===S.eu&&parte(i,S.eu)<100)],
  ["Formar um bonde",()=>meusBondes()>0,()=>irBairro(i=>parte(i,S.eu)>=15&&!S.d[i].bd[S.eu])],
  ["Encomendar na loja",()=>S.loja.total>0||Object.values(S.loja.est).some(v=>v>0),()=>telaLoja(()=>tudo())],
@@ -3601,9 +3659,9 @@ function diaDeJogo(prox){
  if(S.susp)return jogoSuspenso(k,prox);
  const j=CAL[k],[a,b]=meuJogo,eu=T[S.eu].c,adv=a===eu?b:a,titulo=nomeJogo(j),local=estadio(a),fora=!!local.fora;
  const rv=torcidaDe(adv),destino=a,km=kmDe(destino),cidade=cidadeDe(destino),santos=destino===3,calmo=()=>rv==null||(S.fund&&S.fund.deg<1);
- let festa=0,risco=14,nota=40+(S.fund?.estilo==="bat"?10:0),gente=Math.round(S.m*.3),log=[],ficou=false,reps=[],socios=0,tipo=1,quantos=1,perigo=18;
+ let festa=0,risco=14,nota=40+(["bat","bairro"].includes(S.fund?.estilo)?10:0),gente=Math.round(S.m*.3),log=[],ficou=false,reps=[],socios=0,tipo=1,quantos=1,perigo=18;
  let leva=levaPadrao();const eles=rivalLeva(rv);
- const semBateria=!!S.fund&&S.fund.deg<1&&S.fund.estilo!=="bat",minimo=Math.min(20,S.m);
+ const semBateria=!!S.fund&&S.fund.deg<1&&!["bat","bairro"].includes(S.fund.estilo),minimo=Math.min(20,S.m);
  const forca_=()=>Math.round(72+Math.min(forcaT(rv),2500)/25+tempo()*.7);
  const topo=(e,meio="×")=>`<div class="stepper">${["Preparação",fora?"Estrada":"Viagem","Chegada","Arquibancada",fora?"Volta":"Saída","Resultado"].map((x,i)=>`<span class="${i===e?"on":i<e?"ok":""}">${x}</span>`).join("")}</div><div class="placar"><div class="vs"><div class="cl">${escudoClube(a)}<span>${CN(a)}</span></div><span class="x">${meio}</span><div class="cl">${escudoClube(b)}<span>${CN(b)}</span></div></div><small class="est">${titulo} · ${local.n} · ${local.b}</small></div>`;
 
@@ -3690,7 +3748,7 @@ function diaDeJogo(prox){
   if(!calmo()&&(comRival(rv)||rnd(1,100)<=risco))return encontro(2,"Emboscada!","apareceu no caminho.","Arredores do estádio",arq,"Recuar para dentro");
   log.push("Chegada sem confusão.");arq()};
  /* ---------- caravana ---------- */
- const preco1=v=>Math.round((preco(v[2],v[2]/2)+km*v[3]*preco(1,.6))/5)*5,porPessoa=2+Math.round(km/150),lugares=()=>VEICULOS[tipo][1]*quantos;
+ const preco1=v=>Math.round((preco(v[2],v[2]/2)+km*v[3]*preco(1,.6))*(ativo("caravana")?.85:1)/5)*5,porPessoa=2+Math.round(km/150),lugares=()=>VEICULOS[tipo][1]*quantos;
  /* cada sócio paga a própria vaga (rateio); a torcida cobre o resto do aluguel e banca os representantes.
     Quanto mais longe, menos sócio se anima. */
  const disposto=Math.min(S.m,Math.max(8,Math.round(S.m*(km>1500?.04:km>600?.08:.15))));
@@ -3782,6 +3840,331 @@ const ESTRADA=[
  ["Temporal na pista","Choveu tanto que o trânsito parou.",[["Puxar o samba no corredor",{mo:3},"A batucada começou dentro do ônibus.",6,"moral +3 · festa +6"],["Esperar a chuva passar",{},"Chegamos quietos.",0]]],
  ["Rifa na estrada","A viagem é longa e alguém propõe uma rifa.",[["Fazer a rifa",{cx:140,mo:2},"A rifa ajudou a pagar a viagem.",0,"+R$ 140 · moral +2"],["Deixar pra lá",{},"Cada um no seu canto.",0]]],
  ["Parada no posto","Uma turma que mora longe quer seguir com a caravana.",[["Abrir a porta",{m:8,h:1},"A caravana cresceu na estrada.",3,"+8 sócios · calor +1"],["Só quem é da casa",{mo:2},"Caravana fechada, só os nossos.",0,"moral +2"]]]];
+
+/* diretoria: o presidente é o jogador; os outros cargos saem do bonde e cada um dá uma vantagem */
+const CARGOS={
+ vice:["Vice-presidente","A moral não cai sozinha de um dia para o outro"],
+ geral:["Diretor geral","A renda do dia fica 10% maior"],
+ patrimonio:["Diretor de patrimônio","Confecção 1 dia mais rápida e mais difícil perder faixa ou bandeira"],
+ pista:["Diretor de pista","Bonde mais forte nas brigas (+8 de força)"],
+ caravana:["Diretor de caravana","Veículos da caravana 15% mais baratos"],
+ bondes:["Diretor de bondes","Os bondes esfriam mais devagar e cabe 1 bonde a mais"]};
+const porNome=n=>n?S.crew.find(c=>c.n===n):undefined;
+const cargoDe=n=>Object.keys(CARGOS).find(k=>S.dir[k]===n);
+const frenteDe=n=>Object.keys(S.frentes).find(i=>S.frentes[i].n===n);
+/* quem ainda não tem cargo nem lidera bairro */
+const semCargo=()=>S.crew.filter(c=>!cargoDe(c.n)&&frenteDe(c.n)===undefined);
+/* o cargo só vale com a pessoa solta, inteira e na cidade */
+const ativo=k=>{const c=porNome(S.dir&&S.dir[k]);return!!c&&ok(c)};
+const situacao=c=>c.p?`preso por ${c.p} dia(s)`:c.w?`ferido por ${c.w} dia(s)`:c.v?"na estrada":"disponível";
+const nivelTxt=c=>`${FUN[c.role]} · nível ${c.lv} · ${situacao(c)}`;
+const LOTE=24; /* teto do bonde contando quem foi recrutado para liderar */
+
+function recrutaLider(custo){
+ S.cx-=custo;const c=membro(S.crew.map(c=>c.n),"F",rnd(1,2));S.crew.push(c);S.m+=rnd(2,6);return c.n;
+}
+
+/* começo de jogo (e jogo salvo antigo): um frente em cada bonde e a diretoria montada com quem sobra */
+function iniciaDiretoria(){
+ S.dir={};S.frentes={};S.zap=S.zap||[];
+ S.d.forEach((d,i)=>{if(!d.bd[S.eu])return;const c=semCargo().sort((a,b)=>b.lv-a.lv)[0];S.frentes[i]=novaFrente(c?c.n:null)});
+ for(const k of ["vice","pista","bondes","geral","patrimonio","caravana"]){
+  const c=semCargo().sort((a,b)=>b.lv-a.lv)[0];if(!c||semCargo().length<=1&&Object.keys(S.dir).length>=3)break;S.dir[k]=c.n}
+}
+
+function nomear(k,volta){
+ const atual=S.dir[k],custo=preco(100,50),livres=semCargo();
+ modal(CARGOS[k][0],`<p><small>${CARGOS[k][1]}. Quem lidera bairro não acumula cargo.</small></p>`,[
+  ["Voltar",volta],
+  ...livres.map(c=>[c.n,()=>{S.dir[k]=c.n;avisa(`${c.n} assumiu como ${CARGOS[k][0].toLowerCase()}.`);save();tudo();volta&&volta()},nivelTxt(c)]),
+  ["Recrutar alguém de fora",()=>{const n=recrutaLider(custo);S.dir[k]=n;avisa(`${n} entrou já como ${CARGOS[k][0].toLowerCase()}.`);save();tudo();volta&&volta()},`${din(custo)} · entra no bonde`,S.cx<custo||S.crew.length>=LOTE||S.fim],
+  ...(atual?[["Deixar o cargo vago",()=>{delete S.dir[k];save();tudo();volta&&volta()}]]:[])]);
+ const b=$("#box").querySelector("button");b.className="";
+}
+
+function telaDiretoria(card,tit){
+ tit("Diretoria");
+ const p=card(`<div class="row"><div class="avatar" style="background:${COR(S.eu)};color:${tinta(COR(S.eu))}">${ic("star")}</div><div class="grow"><b>Presidente ${esc(S.pres)}</b><small>Você · ${TN(S.eu)}</small></div></div>`);
+ botao(p,"Mudar meu nome","",()=>{modal("Seu nome",`<input id="pn" maxlength="18" aria-label="Seu nome">`,[["Salvar",()=>{S.pres=$("#pn").value.trim()||S.pres;save();tudo()}],["Cancelar"]]);$("#pn").value=S.pres});
+ for(const k in CARGOS){
+  const[nome,bonus]=CARGOS[k],c=porNome(S.dir[k]),vale=ativo(k);
+  const e=card(`<div class="row"><div class="avatar" style="background:${c&&vale?COR(S.eu):"#3a414d"};color:${c&&vale?tinta(COR(S.eu)):"#fff"}">${c?esc(c.n.slice(0,2)):"—"}</div><div class="grow"><small class="cargo">${nome}</small><b>${c?esc(c.n):"Cargo vago"}</b><small>${bonus}</small>${c?`<span class="tag ${vale?"good":"bad"}">${vale?"em atividade":situacao(c)+" · sem efeito"}</span>`:""}</div></div>`);
+  botao(e,c?"Trocar":"Nomear","",()=>nomear(k),S.fim);
+ }
+}
+
+/* bondes de bairro: cada um tem um frente, esfria se ninguém cuidar e pode virar pico, com faixa e bandeira do bairro */
+const PICO_MIN=40,TETO_BONDE=45;
+const novaFrente=n=>({n,animo:100,pico:0,faixa:0,bandeira:0});
+/* preso, ferido ou na estrada continua de frente, mas não consegue liderar */
+const lidera=f=>{const c=porNome(f.n);return!!c&&ok(c)};
+const frenteTxt=f=>{const c=porNome(f.n);return!c?"Sem frente: o bonde não cresce":ok(c)?`Frente: ${esc(c.n)}`:`Frente: ${esc(c.n)} · ${situacao(c)}, sem liderar`};
+const barraAnimo=f=>{const v=f.animo;return`<div class="dl clima"><b>Clima</b><div class="bar thin"><i style="width:${v}%;background:${v>=70?"var(--good)":v>=35?"var(--acc)":"var(--bad)"}"></i></div><span>${v>=70?"firme":v>=35?"esfriando":"largado"}</span></div>`};
+
+function formarBonde(i,nome){
+ S.d[i].bd[S.eu]=1;S.frentes[i]=novaFrente(nome);avisa(`Bonde formado em ${MAPA[i].n}, com ${nome} de frente.`);
+}
+/* escolhe quem lidera: alguém do bonde sem cargo ou um recrutado no bairro */
+function escolheFrente(i,fim,volta,extra=0){
+ const custo=preco(100,50),livres=semCargo();
+ modal("Quem fica de frente?",`<p><small>A liderança do bonde em <b>${MAPA[i].n}</b>. Quem tem cargo na diretoria não acumula.</small></p>`,[
+  ["Voltar",volta],
+  ...livres.map(c=>[`Subir ${c.n}`,()=>fim(c.n),nivelTxt(c)]),
+  ["Recrutar alguém do bairro",()=>fim(recrutaLider(custo)),`${din(custo)} · entra no bonde já como frente`,S.cx<custo+extra||S.crew.length>=LOTE]]);
+ $("#box").querySelector("button").className="";
+}
+
+/* bonde desfeito em briga some daqui; o pico aguenta enquanto sobrar gente no bairro */
+function sincronizaBondes(){
+ for(const i in S.frentes){const f=S.frentes[i],d=S.d[i];if(d.bd[S.eu])continue;
+  if(f.pico&&parte(i,S.eu)>=20){d.bd[S.eu]=1;f.animo=Math.max(0,f.animo-25);continue}
+  delete S.frentes[i];avisa(f.pico?`O pico de ${MAPA[i].n} fechou: perdemos o bairro.`:`O bonde de ${MAPA[i].n} se desfez.`)}
+ S.d.forEach((d,i)=>{if(d.bd[S.eu]&&!S.frentes[i])S.frentes[i]=novaFrente(null)});
+}
+/* toda noite o clima cai; largado, o bonde perde domínio e acaba (o pico só encolhe) */
+function bondesDoDia(){
+ sincronizaBondes();
+ for(const i in S.frentes){const f=S.frentes[i],d=S.d[i];
+  f.animo=Math.max(0,f.animo-Math.max(1,(f.pico?3:5)-(ativo("bondes")?2:0)-(f.faixa?1:0)));
+  if(f.animo<35)perde(d,S.eu,f.pico?1:2);
+  if(f.pico&&f.bandeira)S.m+=1;
+  if(f.animo===0&&!f.pico){delete d.bd[S.eu];delete S.frentes[i];avisa(`O bonde de ${MAPA[i].n} se desfez por falta de cuidado.`)}
+  else if(f.animo>0&&f.animo<35&&f.animo>=30)avisa(`O bonde de ${MAPA[i].n} está largado: cole lá antes que acabe.`)}
+ sincronizaBondes();
+}
+
+function criarPico(i){
+ const f=S.frentes[i];f.pico=1;f.animo=100;ganha(S.d[i],S.eu,5);S.r=clamp(S.r+3);S.mo=clamp(S.mo+4);
+ avisa(`Pico aberto em ${MAPA[i].n}: o bonde tem onde se reunir.`);
+}
+function cuidar(i){S.frentes[i].animo=100;S.mo=clamp(S.mo+1);toast(`Você colou no bonde de ${MAPA[i].n}.`)}
+
+/* faixa e bandeira do bairro, com o nome da torcida e do lugar */
+const PANOS_BAIRRO={};
+function bannerBairro(i,tipo){
+ const cor=COR(S.eu),k=[i,tipo,cor,TNr(S.eu),TS(S.eu)].join("|");if(PANOS_BAIRRO[k])return PANOS_BAIRRO[k];
+ const faixa=tipo==="faixa",c=document.createElement("canvas"),W=c.width=faixa?640:420,H=c.height=faixa?160:260,g=c.getContext("2d"),t=tinta(cor),bairro_=MAPA[i].n.toUpperCase();
+ const fonte=px=>g.font=`900 ${px}px Bahnschrift,"Arial Narrow",Impact,sans-serif`;
+ g.fillStyle=cor;g.fillRect(0,0,W,H);g.strokeStyle=t;g.lineWidth=7;g.strokeRect(9,9,W-18,H-18);
+ g.textAlign="center";g.textBaseline="middle";g.fillStyle=t;
+ if(faixa){fonte(56);g.fillText(TNr(S.eu).toUpperCase(),W/2,60,W-56);g.fillRect(60,92,W-120,4);fonte(40);g.fillText(bairro_,W/2,125,W-56)}
+ else{fonte(112);g.fillText(TS(S.eu),W/2,92,W-56);g.fillRect(40,156,W-80,5);fonte(46);g.fillText(bairro_,W/2,192,W-56);fonte(22);g.fillText(TNr(S.eu).toUpperCase(),W/2,230,W-56)}
+ return PANOS_BAIRRO[k]=c.toDataURL();
+}
+
+function gerenciaBairro(i){
+ const f=S.frentes[i];if(!f){tudo();return}
+ const nome=MAPA[i].n,p=parte(i,S.eu),volta=()=>gerenciaBairro(i),sem=S.ac<1||S.fim;
+ const cv=preco(40,20),cp=preco(400,200),cf=preco(200,80),cb=preco(100,40);
+ const pano=(tipo,custo,bonus)=>[f[tipo]?`${tipo==="faixa"?"Faixa":"Bandeira"} do bairro pronta`:`Fazer ${tipo} do bairro`,()=>{S.cx-=custo;f[tipo]=1;S.mo=clamp(S.mo+3);avisa(`${tipo==="faixa"?"Faixa":"Bandeira"} de ${nome} pronta.`);save();tudo();volta()},f[tipo]?bonus:`${din(custo)} · ${bonus}`,!!f[tipo]||S.cx<custo||S.fim];
+ modal(`${f.pico?"Pico":"Bonde"} · ${nome}`,`<p><small>Domínio de vocês: <b>${p}%</b>. ${f.pico?"Com pico, o domínio cresce mais e o bonde junta mais gente.":`Sem pico, o bonde só leva o bairro até ${TETO_BONDE}%.`}</small></p><p>${frenteTxt(f)}</p>${barraAnimo(f)}${f.faixa?`<img class="panoimg" alt="Faixa de ${esc(nome)}" src="${bannerBairro(i,"faixa")}">`:""}${f.bandeira?`<img class="bandimg" alt="Bandeira de ${esc(nome)}" src="${bannerBairro(i,"bandeira")}">`:""}`,[
+  ["Colar no bonde",()=>{agir(cv,()=>cuidar(i));volta()},`${din(cv)} · 1 ação · clima volta ao máximo`,sem||S.cx<cv||f.animo>=100],
+  [porNome(f.n)?"Trocar o frente":"Colocar um frente",()=>escolheFrente(i,n=>{f.n=n;avisa(`${n} assumiu a frente em ${nome}.`);save();tudo();volta()},volta),porNome(f.n)?`hoje: ${esc(f.n)}`:"o bonde está sem liderança",S.fim],
+  ...(f.pico?[pano("faixa",cf,"o clima cai mais devagar"),pano("bandeira",cb,"+1 sócio por dia")]:[["Abrir um pico",()=>{agir(cp,()=>criarPico(i));volta()},p<PICO_MIN?`precisa de ${PICO_MIN}% no bairro`:`${din(cp)} · 1 ação`,sem||p<PICO_MIN||S.cx<cp]]),
+  ["Fechar",tudo]]);
+}
+
+/* aba Bairros do celular */
+function telaBairros(card,tit){
+ sincronizaBondes();
+ const ids=Object.keys(S.frentes).map(Number).sort((a,b)=>S.frentes[b].pico-S.frentes[a].pico||parte(b,S.eu)-parte(a,S.eu));
+ tit(`Bairros (${ids.length} de ${maxBondes()} bondes)`);
+ if(!ids.length)card("<small>Nenhum bonde ainda. No mapa, toque num bairro com 15% ou mais e escolha Formar bonde.</small>");
+ ids.forEach(i=>{const f=S.frentes[i];
+  const e=card(`<div class="row"><div class="grow"><b>${MAPA[i].n}</b><small>Domínio ${parte(i,S.eu)}%</small><small>${frenteTxt(f)}</small></div><span class="tag ${f.pico?"good":""}">${f.pico?"Pico":"Bonde"}</span></div>${barraAnimo(f)}`);
+  botao(e,"Gerenciar","frente, pico, faixa e bandeira",()=>gerenciaBairro(i));
+  botao(e,"Ver no mapa","",()=>irBairro(j=>j===i));
+ });
+}
+
+/* o Zap da torcida: diretores, sócios e frentes perguntam, e cada resposta vale moral, respeito, calor, caixa ou sócios.
+   Cada resposta é [texto, efeitos, réplica, ação no jogo, travada, dica] */
+const rvN=p=>TNr(p.rv),bN=p=>MAPA[p.i].n;
+const ZAPS={
+ bem_vindo:{cargo:"vice",m:()=>`Fechado, presidente ${S.pres}! A casa tá arrumada. Qual é o recado pra galera nesse começo?`,o:()=>[
+  ["Festa na arquibancada em primeiro lugar",{mo:6},"É isso! Vamos fazer barulho."],["Na pista ninguém dá as costas",{r:5,h:4},"Respeitado. O pessoal da pista gostou."],["Cuidar dos bairros e crescer",{m:12},"Boa. Vou passar pros frentes."]]},
+
+ /* festa na arquibancada */
+ mosaico:{cargo:"vice",m:()=>"Presidente, o próximo jogo pede mosaico. A galera precisa de papel, cola e tinta. Libera a grana?",o:()=>[
+  ["Libera tudo",{cx:-250,mo:8,r:3},"Fechou! Vai parar o estádio."],["Passa o chapéu na arquibancada",{cx:-60,mo:3},"Beleza, a vaquinha ajuda."],["Esse jogo vai sem mosaico",{mo:-5},"Pô... vão chiar."]]},
+ bateria:{cargo:"geral",m:()=>"Três surdos furados e o repique sem pele. Assim o canto morre no segundo tempo.",o:()=>[
+  ["Compra instrumento novo",{cx:-300,mo:10,r:2},"Agora sim! A bateria agradece."],["Conserta o que der",{cx:-90,mo:3},"Dá pra segurar mais um tempo."],["Se vira com o que tem",{mo:-6},"Aí complica, presidente."]]},
+ sinalizador:{cargo:"vice",m:()=>"Ideia da molecada: sinalizador na entrada do time. Fica lindo, mas a PM tá de olho. Solta?",o:()=>[
+  ["Solta!",{mo:6,r:4,h:10},"Vai ficar histórico... se não der ruim."],["Só bandeirinha e papel picado",{mo:2},"Fechado, sem susto."],["Nada que dê problema com a polícia",{h:-4,mo:-3},"Entendido. Alguns vão reclamar."]]},
+ canto:{cargo:"geral",m:()=>"Os moleques fizeram um canto novo, ficou brabo. Dá pra ensaiar na sede antes do jogo?",o:()=>[
+  ["Ensaio com churrasco",{cx:-130,mo:7,m:8},"Sede cheia! Até sócio novo apareceu."],["Ensaia na arquibancada mesmo",{mo:2},"Vamos puxando lá."],["Fica com os cantos de sempre",{mo:-3},"Tá bom..."]]},
+
+ /* pista */
+ provoca:{cargo:"pista",precisa:"rv",m:p=>`A rapaziada da ${rvN(p)} tá dizendo que a gente sumiu da pista. Vamos responder como?`,o:p=>[
+  ["Avisa que o bonde tá na rua",{r:5,h:6},"Recado dado. Fica esperto que vem troco.",()=>{S.odio[p.rv]=1}],["Responde com festa na arquibancada",{mo:4,r:1},"Classe. Deixa eles falarem."],["Ignora",{r:-3,h:-2},"Vão achar que é medo, mas beleza."]]},
+ novatos:{cargo:"pista",m:()=>"Tem uma turma nova querendo andar com o bonde. Chamo pra conhecer antes de soltar na rua?",o:()=>[
+  ["Chama, com regra: sem covardia",{m:10,r:2,h:1},"Entraram já sabendo como é."],["Só quem tem tempo de arquibancada",{mo:3},"Os antigos gostaram."],["Agora não",{mo:-2},"Vou segurar."]]},
+ ferro:{cargo:"pista",m:()=>"Presidente, tem gente querendo levar ferro pro jogo. Qual é a ordem?",o:()=>[
+  ["Quem levar tá fora da torcida",{h:-6,r:1,mo:-2},"Ordem dada. Na mão e olhe lá."],["Cada um sabe de si",{h:10,mo:2},"Isso vai chamar atenção..."],["Nada de arma e dobra os olheiros",{h:-2,r:3},"Pode deixar, organizado."]]},
+ viatura:{cargo:"pista",m:()=>"Olheiro avisou: caminho do estádio lotado de viatura. Mantém o trajeto?",o:()=>[
+  ["Muda o caminho",{h:-4,mo:-1},"Vamos por dentro."],["Mantém, a torcida é organizada",{h:5,r:3},"Fomos cantando na cara deles."],["Divide em grupos e vai de metrô",{cx:-40,h:-3},"Chegou todo mundo sem enquadro."]]},
+
+ /* emboscada */
+ estacao:{cargo:"pista",precisa:"rv",m:p=>`Fiquei sabendo que a ${rvN(p)} vai baldear na estação no dia do jogo. Quer que eu ponha gente de olho pra uma emboscada?`,o:p=>[
+  ["Põe o bonde de olho",{r:3,h:4},"Tão marcados. Confere a Agenda pra armar.",()=>{S.odio[p.rv]=1}],["Só observa e me conta",{mo:1},"Combinado, sou seu olho."],["Deixa passar, hoje é festa",{h:-4,r:-2},"Você manda."]]},
+ voltacasa:{cargo:"caravana",m:()=>"A molecada tá com medo de voltar sozinha depois do jogo, por causa de emboscada. O que a gente faz?",o:()=>[
+  ["Volta todo mundo junto, com o bonde",{mo:5,h:2},"Ninguém ficou pra trás."],["Paga um fretado pra volta",{cx:-180,mo:8,h:-2},"Todo mundo em casa. Os pais agradeceram."],["Cada um se vira",{mo:-8,r:-2},"Pegou muito mal."]]},
+
+ /* jogos */
+ ingresso:{cargo:"geral",m:()=>"O ingresso subiu de novo e os sócios tão cobrando ajuda.",o:()=>[
+  ["Ajuda os mais antigos",{cx:-220,mo:7,m:3},"Os velhos de arquibancada ficaram emocionados."],["Cobra o clube na rede social",{r:4,h:1},"Repercutiu!"],["Cada um paga o seu",{mo:-4},"Vão reclamar no grupo."]]},
+ concentra:{cargo:"geral",m:()=>"Onde a gente concentra no próximo jogo?",o:()=>[
+  ["Na sede, com churrasco",{cx:-150,mo:8},"Concentração cheia."],["No bar do bairro, cada um paga o seu",{mo:3},"Fechado, o dono do bar adorou."],["Direto no portão",{h:-2,mo:-1},"Vamos direto."]]},
+ clube:{cargo:"vice",m:()=>"A direção do clube pediu pra gente não protestar na próxima rodada. E aí?",o:()=>[
+  ["Aceita, em troca de ingressos",{m:12,r:-4},"Ingresso na mão, mas teve gente torcendo o nariz."],["Protesto é direito: faixa de cobrança",{r:5,h:4,mo:2},"A faixa saiu na TV."],["Marca uma conversa primeiro",{r:1},"Vou agendar."]]},
+
+ /* caravana */
+ temcaravana:{cargo:"caravana",m:()=>"A galera tá perguntando se vai ter caravana no próximo jogo fora. O que eu respondo?",o:()=>[
+  ["Vai ter, já vou ver o ônibus",{mo:5,r:1},"Lista abrindo!"],["Só se o rateio fechar o ônibus",{mo:1},"Vou puxar os nomes."],["Dessa vez não dá",{mo:-5},"Vai ter bico torto."]]},
+ parcela:{cargo:"caravana",m:()=>"Tem sócio novo querendo ir na caravana sem a grana toda. Parcela?",o:()=>[
+  ["Parcela pra ele",{cx:-80,mo:4,m:4},"Ganhamos um fiel."],["A torcida paga a vaga",{cx:-200,mo:7,m:6,r:2},"Essa história vai correr o bairro."],["Só à vista",{mo:-3,m:-2},"Ele desanimou."]]},
+ regra:{cargo:"caravana",m:()=>"Na última caravana teve gente passando do ponto na estrada. Coloco regra no próximo ônibus?",o:()=>[
+  ["Regra clara: aprontou, não viaja mais",{h:-5,r:2,mo:-2},"Ônibus comportado."],["Conversa numa boa",{h:-2,mo:1},"Deu uma melhorada."],["Caravana é festa, deixa",{mo:4,h:6},"A polícia rodoviária já conhece o ônibus."]]},
+
+ /* sede */
+ telhado:{cargo:"patrimonio",m:()=>"Choveu e o telhado da sede tá pingando em cima do material.",o:()=>[
+  ["Conserta direito",{cx:-350,mo:5,r:2},"Sede nova em folha."],["Lona e balde por enquanto",{cx:-60,mo:1},"Quebra o galho."],["Depois a gente vê",{mo:-5},"A bateria amanheceu molhada."]]},
+ barulho:{cargo:"patrimonio",m:()=>"Os vizinhos tão reclamando do ensaio na sede.",o:()=>[
+  ["Ensaio só até as 22h",{h:-5,mo:-2},"Sossegou."],["Leva cesta básica pros vizinhos",{cx:-150,h:-6,r:2,mo:2},"Agora até emprestam a tomada."],["Torcida é barulho, deixa reclamar",{h:6,mo:3},"Chamaram a polícia."]]},
+ escolinha:{cargo:"geral",m:()=>"Querem abrir a sede pra uma escolinha de bateria pra molecada do bairro. Pode?",o:()=>[
+  ["Abre, é o futuro da torcida",{cx:-100,m:14,mo:4,h:-3},"As mães do bairro amaram."],["Só pra filho de sócio",{m:4,mo:2},"Começa semana que vem."],["Sede é coisa séria",{mo:-2},"Fica pra depois."]]},
+
+ /* venda de material */
+ estamparia:{cargo:"patrimonio",m:()=>"A estamparia fez proposta pra um lote de camisa com a estampa nova. Como a gente toca?",o:()=>[
+  ["Vende por encomenda, com sinal",{cx:180,mo:1},"Sinal no caixa."],["Compra o lote e presenteia os antigos",{cx:-400,mo:10,r:3},"Todo mundo de camisa nova."],["Agora não",{mo:-2},"Aviso a estamparia."]]},
+ pirata:{cargo:"patrimonio",m:()=>"Tem barraca vendendo camisa falsa nossa na porta do estádio.",o:()=>[
+  ["Combina uma porcentagem com o dono",{cx:140,r:-1},"Fechou acordo."],["Promoção na nossa loja",{cx:-80,mo:4,m:5},"Fila na sede."],["Recolhe as camisas falsas",{r:4,h:5},"Deu bate-boca, mas acabou a farra."]]},
+ faixavelha:{cargo:"patrimonio",m:()=>"A faixa principal tá rasgando na emenda. Mando na costureira?",o:()=>[
+  ["Manda e capricha",{cx:-120,mo:3,r:2},"Voltou novinha."],["Remenda na sede mesmo",{mo:1},"Ficou meio torto, mas vai."],["Aguenta mais um jogo",{r:-2},"Rasgou mais um palmo..."]]},
+
+ /* família de quem está preso */
+ familia:{m:p=>`Presidente, aqui é a mãe do ${p.n}. Ele segue preso. A torcida vai ajudar com o advogado?`,o:p=>{const adv=preco(150,80);return[
+  ["Paga o advogado",{cx:-adv,mo:6},"Deus te abençoe. Ele sai hoje.",()=>{const c=porNome(p.n);if(c)c.p=0}],["Manda uma cesta e força",{cx:-60,mo:2},"Obrigada por lembrar dele."],["Não temos como agora",{mo:-7,r:-2},"Entendi. Ele achava que podia contar com vocês."]]}},
+
+ /* frentes de bairro */
+ esfria:{m:p=>`Presidente, o bonde aqui de ${bN(p)} tá esfriando. A molecada acha que a torcida esqueceu da gente.`,o:p=>[
+  ["Colo aí hoje",{cx:-40,mo:2},"Boa! Bonde animado de novo.",()=>{S.frentes[p.i].animo=100}],["Mando uma ajuda pro churrasco",{cx:-90},"Valeu, já dá pra juntar a turma.",()=>{const f=S.frentes[p.i];f.animo=Math.min(100,f.animo+40)}],["Depois eu vejo",{mo:-2},"Aí fica difícil segurar.",()=>{const f=S.frentes[p.i];f.animo=Math.max(0,f.animo-15)}]]},
+ tocaia:{m:p=>`Chegou a hora: o bonde da ${rvN(p)} vai passar aqui em ${bN(p)}. É no nosso quintal. Bora armar a emboscada?`,o:p=>[
+  ["Tô indo com a rapaziada",{},"Fechado, esperando na esquina.",()=>emboscadaNoBairro(p),S.ac<1||S.fim||!melhores().length,"1 ação · briga agora"],
+  ["Toca vocês daí",{},"",()=>bondeSozinho(p.i,p.rv,0),false,"o frente resolve sozinho"],
+  ["Segura, não é hora",{h:-3},"Tá bom... a galera queria.",()=>{const f=S.frentes[p.i];f.animo=Math.max(0,f.animo-10)}]]},
+ socorro:{m:p=>`Presidente, a ${rvN(p)} tá vindo pra cima de ${bN(p)}. Preciso de reforço!`,o:p=>{const meu=S.d[p.i].o===S.eu,marcado=S.ataques.some(a=>a.alvo===p.i);return[
+  meu&&!marcado?["Vamos defender em peso",{},"Chega junto! Te espero no fim do dia.",()=>{S.ataques.push({alvo:p.i,de:p.rv})},S.fim,"briga quando passar o dia"]
+   :["Vai a diretoria junto",{h:3},"",()=>bondeSozinho(p.i,p.rv,30),false,"chance bem maior"],
+  ["Manda reforço de fora",{cx:-90},"",()=>bondeSozinho(p.i,p.rv,18),false,"o bonde decide lá"],
+  ["Recolhe o material e não aparece",{r:-4,mo:-2},"Eles fizeram a festa aqui.",()=>{perde(S.d[p.i],S.eu,8);const f=S.frentes[p.i];f.animo=Math.max(0,f.animo-20)},false,"perde domínio"]]}},
+ pico:{m:p=>`${bN(p)} já fecha com a gente, ${parte(p.i,S.eu)}% de domínio. Dá pra abrir um pico aqui. Bora?`,o:p=>{const c=preco(400,200),ja=()=>!!S.frentes[p.i].pico;return[
+  ["Abre o pico",{cx:-c},"É nóis! O bonde agora tem casa.",()=>criarPico(p.i),ja()],
+  ["Vaquinha do bairro e a torcida paga metade",{cx:-Math.round(c/2),mo:-3},"Apertou o bolso da rapaziada, mas saiu.",()=>criarPico(p.i),ja()],
+  ["Ainda não",{},"Tá certo, vamos juntando.",()=>{const f=S.frentes[p.i];f.animo=Math.max(0,f.animo-5)}]]}},
+ faixabairro:{m:p=>`O pico de ${bN(p)} tá lotado. Bora fazer uma faixa com o nome do bairro?`,o:p=>{const c=preco(200,80);return[
+  ["Faz a faixa",{cx:-c,mo:3},"Ficou linda, o bairro inteiro tirou foto.",()=>{const f=S.frentes[p.i];f.faixa=1;f.animo=Math.min(100,f.animo+20)},!!S.frentes[p.i].faixa],
+  ["Mais pra frente",{},"Sem problema.",()=>{const f=S.frentes[p.i];f.animo=Math.max(0,f.animo-5)}]]}}};
+const DE_BAIRRO=["esfria","tocaia","socorro","pico","faixabairro"];
+const GERAIS=Object.keys(ZAPS).filter(k=>ZAPS[k].cargo&&k!=="bem_vindo");
+
+/* ---------- quem manda e quando ---------- */
+const rivaisDaCidade=()=>T.map((t,i)=>i).filter(i=>!amigo(i));
+function rivalDoBairro(i){const r=rivaisEm(i);if(r.length)return r[0];for(const j of MAPA[i].v){const o=S.d[j].o;if(o>=0&&!amigo(o))return o}return null}
+function remetente(cargo){
+ const c=porNome(S.dir[cargo]);if(c)return[c.n,CARGOS[cargo][0]];
+ const livres=S.crew.filter(x=>!x.p);return[(livres.length?pick(livres):pick(S.crew)).n,"Sócio da torcida"];
+}
+function chegaMsg(k,p,de,papel){
+ S.zap.unshift({id:(S.zid=(S.zid||0)+1),k,p,de,papel,dia:S.dia,r:null,rep:""});S.zap.length=Math.min(S.zap.length,40);
+}
+const pendentes=()=>(S.zap||[]).filter(z=>z.r===null);
+/* a mensagem perde o sentido se o bonde do bairro já acabou */
+const vale=z=>!DE_BAIRRO.includes(z.k)||!!S.frentes[z.p.i];
+function geral(){
+ const recentes=S.zap.slice(0,12).map(z=>z.k),ops=GERAIS.filter(k=>!recentes.includes(k)),k=pick(ops.length?ops:GERAIS),rv=rivaisDaCidade();
+ if(ZAPS[k].precisa&&!rv.length)return;
+ const mae=S.fund&&S.fund.mae;
+ chegaMsg(k,ZAPS[k].precisa?{rv:mae!=null&&rnd(0,1)?mae:pick(rv)}:{},...remetente(ZAPS[k].cargo));
+}
+function boasVindas(){
+ S.zap=[];if(!S.crew.length)return;
+ geral();chegaMsg("bem_vindo",{},...remetente("vice"));
+}
+/* chamado quando o dia vira */
+function diaZap(){
+ if(!S.crew.length)return;
+ /* quem fica sem resposta por 2 dias desiste, e isso pesa */
+ S.zap.forEach(z=>{if(z.r!==null||S.dia-z.dia<2)return;z.r=-1;if(!vale(z))return;S.mo=clamp(S.mo-2);const f=S.frentes[z.p.i];if(f&&DE_BAIRRO.includes(z.k))f.animo=Math.max(0,f.animo-10)});
+ const cabe=()=>pendentes().length<6,esperando=de=>pendentes().some(z=>z.de===de);
+ for(const chave in S.frentes){const i=+chave,f=S.frentes[i];if(!cabe()||!lidera(f)||esperando(f.n))continue;
+  const p=parte(i,S.eu),rv=rivalDoBairro(i);let k=null;
+  if(f.animo<50&&rnd(1,100)<=60)k="esfria";
+  else if(rnd(1,100)<=16){const op=[];if(!f.pico&&p>=PICO_MIN)op.push("pico","pico");if(rv!=null)op.push("tocaia","socorro");if(f.pico&&!f.faixa)op.push("faixabairro");if(op.length)k=pick(op)}
+  if(k)chegaMsg(k,{i,rv},f.n,`Frente · ${MAPA[i].n}`)}
+ /* família só chega de vez em quando, para não lotar o Zap */
+ const preso=!S.zap.some(z=>z.k==="familia"&&S.dia-z.dia<10)&&S.crew.find(c=>c.p>2&&!S.zap.some(z=>z.k==="familia"&&z.p.n===c.n));
+ if(preso&&cabe()&&rnd(1,100)<=40)chegaMsg("familia",{n:preso.n},`Mãe do ${preso.n}`,"Família");
+ if(cabe()&&rnd(1,100)<=75)geral();
+ if(cabe()&&rnd(1,100)<=20)geral();
+}
+
+/* ---------- responder ---------- */
+const dicaZap=ef=>[["mo","moral"],["r","respeito"],["h","calor"],["m","sócios"]].filter(([k])=>ef[k]).map(([k,n])=>`${n} ${ef[k]>0?"+":"−"}${Math.abs(ef[k])}`).concat(ef.cx?[`${ef.cx>0?"+":"−"}${din(Math.abs(ef.cx))}`]:[]).join(" · ");
+function emboscadaNoBairro(p){
+ const i=p.i,d=S.d[i],f=S.frentes[i];S.ac--;
+ briga({rival:p.rv,local:MAPA[i].n,emboscada:true,enemy:Math.round(inimigo(i,p.rv)*.85),ataque:v=>{if(v){desfalca(d,p.rv,25);ganha(d,S.eu,15);if(f)f.animo=100}else perde(d,S.eu,8)}},()=>{sincronizaBondes();save();tudo()});
+}
+/* o bonde do bairro resolve sem a diretoria; devolve o que aconteceu */
+function bondeSozinho(i,rv,ajuda){
+ const f=S.frentes[i],c=porNome(f.n),d=S.d[i];
+ const pct=chance(55+(c?forca(c):10)+parte(i,S.eu)*.5+ajuda,inimigo(i,rv)*.9);
+ if(rnd(1,100)<=pct){desfalca(d,rv,15);ganha(d,S.eu,8);S.mo=clamp(S.mo+4);S.r=clamp(S.r+3);S.h=clamp(S.h+4);f.animo=Math.min(100,f.animo+25);news(`O bonde de ${MAPA[i].n} botou a ${TNr(rv)} pra correr.`);return"Botamos eles pra correr, presidente!"}
+ perde(d,S.eu,10);S.mo=clamp(S.mo-4);S.h=clamp(S.h+5);let caiu="";
+ if(c&&rnd(1,100)<=35){if(rnd(0,1)){c.p=rnd(5,15);caiu=" Me levaram preso."}else{c.w=rnd(2,5);caiu=" Saí machucado."}}
+ news(`O bonde de ${MAPA[i].n} levou a pior contra a ${TNr(rv)}.`);return"Deu ruim, levamos a pior."+caiu;
+}
+function responde(id,k){
+ const z=S.zap.find(x=>x.id===id);if(!z||z.r!==null||!vale(z))return;
+ const[texto,ef,replica,acao]=ZAPS[z.k].o(z.p)[k];
+ z.r=k;z.eu=texto;z.rep=replica;z.ef=dicaZap(ef);
+ for(const a in ef)S[a]=a==="cx"||a==="m"?Math.max(0,S[a]+ef[a]):clamp(S[a]+ef[a]);
+ const r=acao&&acao();if(typeof r==="string")z.rep=r;
+ if(S.guia)S.guia.zap=1;
+ conquistas();save();tudo();
+}
+
+/* ---------- a tela, com cara de aplicativo de conversa ---------- */
+let zapAberto=null;
+const avatarZap=(nome,papel)=>`<div class="avatar" style="background:${papel==="Família"?"#7a5230":/^Frente/.test(papel)?COR(S.eu):"#2f6b4f"};color:${/^Frente/.test(papel)?tinta(COR(S.eu)):"#fff"}">${esc(nome.replace(/^Mãe do /,"").slice(0,2))}</div>`;
+function telaZap(card,tit){
+ const V=$("#view");
+ if(zapAberto!==null&&!S.zap.some(z=>z.de===zapAberto))zapAberto=null;
+ if(zapAberto===null){
+  tit("Zap da torcida");
+  if(!S.zap.length){card("<small>Nenhuma mensagem ainda. Passe o dia que o grupo chama.</small>");return}
+  const conversas=[...new Set(S.zap.map(z=>z.de))].map(de=>{const m=S.zap.filter(z=>z.de===de);return{de,m,n:m.filter(z=>z.r===null&&vale(z)).length}}).sort((a,b)=>(b.n>0)-(a.n>0)||b.m[0].id-a.m[0].id);
+  const L=document.createElement("div");L.className="zaplista";V.append(L);
+  conversas.forEach(c=>{const u=c.m[0],previa=u.r===null?ZAPS[u.k].m(u.p):u.r<0?"sem resposta":u.rep||u.eu;
+   botao(L,`${avatarZap(c.de,u.papel)}<span class="grow"><b>${esc(c.de)}</b><em>${esc(u.papel)}</em><span class="previa">${esc(previa)}</span></span><span class="lado">dia ${u.dia}${c.n?`<i>${c.n}</i>`:""}</span>`,"",()=>{zapAberto=c.de;V.scrollTop=0;tudo()},false,"conversa")});
+  return;
+ }
+ const m=S.zap.filter(z=>z.de===zapAberto).reverse();
+ const topo=document.createElement("div");topo.className="zaptopo";V.append(topo);
+ botao(topo,"‹","",()=>{zapAberto=null;V.scrollTop=0;tudo()},false,"ib").setAttribute("aria-label","Voltar às conversas");
+ topo.insertAdjacentHTML("beforeend",`${avatarZap(zapAberto,m.at(-1).papel)}<div class="grow"><b>${esc(zapAberto)}</b><small>${esc(m.at(-1).papel)}</small></div>`);
+ const C=document.createElement("div");C.className="zapchat";V.append(C);
+ m.forEach(z=>{
+  if(!vale(z)&&z.r===null)return;
+  C.insertAdjacentHTML("beforeend",`<div class="bolha">${esc(ZAPS[z.k].m(z.p))}<time>dia ${z.dia}</time></div>`);
+  if(z.r===null){const R=document.createElement("div");R.className="respostas";C.append(R);
+   ZAPS[z.k].o(z.p).forEach(([texto,ef,,,trava,aviso],k)=>{const sem=ef.cx<0&&S.cx<-ef.cx;
+    botao(R,esc(texto),[aviso,dicaZap(ef),sem?"falta dinheiro":""].filter(Boolean).join(" · ")||"sem custo",()=>responde(z.id,k),!!trava||sem)})}
+  else if(z.r<0)C.insertAdjacentHTML("beforeend",`<div class="aviso-zap">Você não respondeu a tempo · moral −2</div>`);
+  else C.insertAdjacentHTML("beforeend",`<div class="bolha eu">${esc(z.eu)}<time>✓✓</time></div>${z.rep?`<div class="bolha">${esc(z.rep)}</div>`:""}${z.ef?`<div class="aviso-zap">${esc(z.ef)}</div>`:""}`);
+ });
+ setTimeout(()=>{V.scrollTop=V.scrollHeight},0);
+}
 
 /* dados */
 const CL=[
@@ -3929,15 +4312,15 @@ svg.onwheel=e=>{e.preventDefault();zoom(e.deltaY>0?1.15:.87)};
 /* estado */
 let S=null,sel=null,aba="cel",visto=null;
 const save=()=>store.set(KEY,S);
-const vazio=()=>({bonde:null,emb:null,viagens:[],ver:3,camp:null,...matInicial(),...lojaInicial(),sede:null,eu:0,dia:1,ac:4,cx:0,m:0,mo:0,r:0,h:0,d:MAPA.map(bairro),dom:1,zv:2,plano:null,res:{},riv:T.map(t=>({m:t.m})),crew:[],up:{sede:0,bat:0,loja:0,jur:0},zl:{},ataques:[],news:[],div:0,tab:{},st:{brigas:0,festa:0},ach:[],fim:true});
+const vazio=()=>({pres:"Presidente",dir:{},frentes:{},zap:[],bonde:null,emb:null,viagens:[],ver:3,camp:null,...matInicial(),...lojaInicial(),sede:null,eu:0,dia:1,ac:4,cx:0,m:0,mo:0,r:0,h:0,d:MAPA.map(bairro),dom:1,zv:2,plano:null,res:{},riv:T.map(t=>({m:t.m})),crew:[],up:{sede:0,bat:0,loja:0,jur:0},zl:{},ataques:[],news:[],div:0,tab:{},st:{brigas:0,festa:0},ach:[],fim:true});
 const membro=(usados,role,lv)=>({n:pick(APE.filter(a=>!usados.includes(a)))||"Novato "+rnd(10,99),role:role||pick(Object.keys(FUN)),lv:lv||rnd(1,2),w:0,p:0});
-function novo(eu){
+function novo(eu,pres){
  T.length=BASE;casasReais();const t=T[eu],grande=t.c<4;S=vazio();passando=false;Object.assign(S,{eu,cx:grande?1800:1400,m:t.m,mo:72,r:grande?52:62,h:10,fim:false});
  ["F","F","F","F","O","P","B","Y","F","F"].forEach((r,i)=>S.crew.push(membro(S.crew.map(c=>c.n),r,i<3?2:1)));
- S.d=semeia();S.sede=sedesIniciais();novoCampeonato();gerarViagens();
- sel=idx(t.casa);aba="cel";app=null;S.guia={};mostraPainel(true);visto=null;news(`A temporada começou com o Paulistão. ${TNr(eu)} está na rua.`);save();tudo();visaoGeral();ajuda("Bem-vindo, presidente");
+ S.d=semeia();S.sede=sedesIniciais();novoCampeonato();gerarViagens();S.pres=pres||"Presidente";iniciaDiretoria();boasVindas();
+ sel=idx(t.casa);aba="cel";app=null;S.guia={};mostraPainel(true);visto=null;news(`A temporada começou com o Paulistão. ${TNr(eu)} está na rua.`);save();tudo();visaoGeral();ajuda("Bem-vindo, presidente "+esc(S.pres));
 }
-function ajuda(t){modal(t||"Como jogar",`<p><b>Mapa:</b> toque num distrito ou cidade e use as 4 ações do dia. O <b style="color:var(--acc)">contorno tracejado</b> mostra onde você alcança.</p><p><b>Domínio:</b> cada bairro mostra a % e os sócios de cada torcida. Manda quem tiver a maior %, a partir de ${LIDERA}%. Os habitantes são do Censo 2022 do IBGE.</p><p><b>Reunião:</b> os líderes juntam o bonde no bairro e ganham domínio. Líder de nível alto e subsede na zona rendem mais. Em área rival, rende menos.</p><p><b>Bonde formado e subsede:</b> no bairro, fazem a sua % e os sócios crescerem todo dia.</p><p><b>Sede:</b> toda torcida tem uma, num bairro que nenhuma rival consegue dominar. Dá para mudar de bairro pagando, e abrir subsede em outra zona. A loja vende camisa, regata, short, moletom, calça, boné e adesivo.</p><p><b>Estúdio (aba Torcida):</b> crie a faixa, a bandeira, o bandeirão, o mosaico e os cânticos, ou envie o seu desenho. No jogo, a torcida entra cantando e depois sobe o mosaico ou o bandeirão.</p><p><b>Trilhos:</b> vá de trem a bairros distantes. Só em dia de jogo os rivais vão de trem ao estádio e dá para emboscar: é preciso ${MIN_EMB}% no bairro da estação, ou mais de ${MIN_VIZINHO}% num bairro vizinho. O ataque surpresa enfraquece o rival, e a emboscada acontece quando você passa o dia.</p><p><b>Dinheiro:</b> cada território seu rende R$ 6 por dia e cada subsede mais R$ 40.</p><p><b>Zonas:</b> Central, Norte, Sul, Leste, Oeste Linha A, Oeste Linha B, Guarulhos e ABC. A torcida com o maior domínio somado numa zona ganha dinheiro a mais todo dia, desde que tenha pelo menos ${MIN_ZONA}; empate, ninguém ganha. Algumas cidades ficam fora.</p><p><b>Calor e Justiça:</b> brigas e confusão esquentam a polícia; o calor baixa um pouco todo dia, e a Ação social baixa mais. Com 60 pode ter batida. Com ${CALOR_SUSP}, a Justiça suspende a torcida dos jogos do seu clube: 2 jogos na primeira vez, 3 na segunda, e assim por diante até ${SUSP_MAX}.</p><p><b>Caravana:</b> jogo fora da Grande São Paulo pede estrada. Alugue o veículo, escolha os representantes do bonde, quantos sócios vão e o material. Viagens muito longas deixam os representantes fora por 1 ou 2 dias.</p><p><b>Material:</b> a torcida começa com 1 faixa, 1 bandeira e 1 bandeirão, e confecciona mais na aba Torcida. Levar material aumenta a festa e o perigo. Perdeu a briga, eles podem levar a faixa ou a bandeira; vença essa torcida para pegar de volta.</p><p><b>Troféus de guerra:</b> vença quem está com material em dia de jogo, ou ganhe uma emboscada, e poste a foto com o troféu de cabeça pra baixo. Quem perde uma emboscada pode voltar sem a camisa.</p><p><b>Caminhada e metrô:</b> nos jogos da Grande São Paulo a torcida vai de metrô, de ônibus fretado ou em caminhada, cantando pelo trajeto.</p><p><b>Bonde:</b> os integrantes que entram nas brigas, com a galera do local. Feridos e presos ficam fora.</p><p><b>Briga:</b> escolha quem vai e as armas. Arma dá força, mas chama a polícia e pode quebrar. Olheiro no bonde diminui o risco.</p><p><b>Agenda:</b> mostra o próximo jogo, o calendário e os jogos dos rivais, onde dá para marcar emboscada antes do dia (antecipada custa o triplo). Tem jogo a cada 3 dias: de janeiro a março o Paulistão, e de junho a dezembro o Brasileirão, com 38 rodadas.</p><p><b>Painel:</b> <b>Celular</b> abre notícias, mensagens, rede, ranking, trilhos, material, bonde e banco. <b>Torcida</b> tem a sede, o estúdio e as metas. <b>Passar o dia</b> fica sempre embaixo, com o botão amarelo para pular até o jogo. <b>Esconder</b> deixa só o mapa. Têm som as brigas, o metrô, a bateria e os cânticos.</p>${S.fund?"<p><b>Fundação:</b> suba os 4 degraus (aba Torcida). Churrasco e camisetas trazem dinheiro. Dá para atravessar território de quem é do mesmo clube.</p>":""}<p><small>⚔ no mapa é ataque marcado para o fim do dia. Calor 60 atrai batidas; ${CALOR_SUSP} suspende a torcida. Ficção.</small></p>`,[["Entendi"]])}
+function ajuda(t){modal(t||"Como jogar",`<p><b>Mapa:</b> toque num distrito ou cidade e use as 4 ações do dia. O <b style="color:var(--acc)">contorno tracejado</b> mostra onde você alcança.</p><p><b>Domínio:</b> cada bairro mostra a % e os sócios de cada torcida. Manda quem tiver a maior %, a partir de ${LIDERA}%. Os habitantes são do Censo 2022 do IBGE.</p><p><b>Reunião:</b> os líderes juntam o bonde no bairro e ganham domínio. Líder de nível alto e subsede na zona rendem mais. Em área rival, rende menos.</p><p><b>Bonde e pico:</b> ao formar um bonde você escolhe o frente do bairro. O clima cai com o tempo: cole lá (ou faça Reunião) senão o bonde se desfaz. Sem pico ele leva o bairro até ${TETO_BONDE}%. Com ${PICO_MIN}% dá para abrir um pico, que cresce mais e tem faixa e bandeira do bairro. Frente preso ou ferido não consegue liderar.</p><p><b>Diretoria:</b> você é o presidente. Vice, geral, patrimônio, pista, caravana e bondes dão vantagem enquanto a pessoa estiver solta e inteira.</p><p><b>Zap:</b> diretores, frentes e famílias mandam mensagem. A resposta vale moral, respeito, calor, caixa ou sócios. Sem resposta em 2 dias, a moral cai.</p><p><b>Sede:</b> toda torcida tem uma, num bairro que nenhuma rival consegue dominar. Dá para mudar de bairro pagando, e abrir subsede em outra zona. A loja vende camisa, regata, short, moletom, calça, boné e adesivo.</p><p><b>Estúdio (aba Torcida):</b> crie a faixa, a bandeira, o bandeirão, o mosaico e os cânticos, ou envie o seu desenho. No jogo, a torcida entra cantando e depois sobe o mosaico ou o bandeirão.</p><p><b>Trilhos:</b> vá de trem a bairros distantes. Só em dia de jogo os rivais vão de trem ao estádio e dá para emboscar: é preciso ${MIN_EMB}% no bairro da estação, ou mais de ${MIN_VIZINHO}% num bairro vizinho. O ataque surpresa enfraquece o rival, e a emboscada acontece quando você passa o dia.</p><p><b>Dinheiro:</b> cada território seu rende R$ 6 por dia e cada subsede mais R$ 40.</p><p><b>Zonas:</b> Central, Norte, Sul, Leste, Oeste Linha A, Oeste Linha B, Guarulhos e ABC. A torcida com o maior domínio somado numa zona ganha dinheiro a mais todo dia, desde que tenha pelo menos ${MIN_ZONA}; empate, ninguém ganha. Algumas cidades ficam fora.</p><p><b>Calor e Justiça:</b> brigas e confusão esquentam a polícia; o calor baixa um pouco todo dia, e a Ação social baixa mais. Com 60 pode ter batida. Com ${CALOR_SUSP}, a Justiça suspende a torcida dos jogos do seu clube: 2 jogos na primeira vez, 3 na segunda, e assim por diante até ${SUSP_MAX}.</p><p><b>Caravana:</b> jogo fora da Grande São Paulo pede estrada. Alugue o veículo, escolha os representantes do bonde, quantos sócios vão e o material. Viagens muito longas deixam os representantes fora por 1 ou 2 dias.</p><p><b>Material:</b> a torcida começa com 1 faixa, 1 bandeira e 1 bandeirão, e confecciona mais na aba Torcida. Levar material aumenta a festa e o perigo. Perdeu a briga, às vezes eles levam a faixa ou a bandeira; vença essa torcida para pegar de volta.</p><p><b>Troféus de guerra:</b> camisa dá para tomar em qualquer briga vencida (e mais ainda em emboscada). Faixa e bandeira são bem mais difíceis. Poste a foto com o troféu de cabeça pra baixo. Quem perde a briga pode voltar sem a camisa.</p><p><b>Caminhada e metrô:</b> nos jogos da Grande São Paulo a torcida vai de metrô, de ônibus fretado ou em caminhada, cantando pelo trajeto.</p><p><b>Bonde:</b> os integrantes que entram nas brigas, com a galera do local. Feridos e presos ficam fora.</p><p><b>Briga:</b> escolha quem vai e as armas. Arma dá força, mas chama a polícia e pode quebrar. Olheiro no bonde diminui o risco.</p><p><b>Agenda:</b> mostra o próximo jogo, o calendário e os jogos dos rivais, onde dá para marcar emboscada antes do dia (antecipada custa o triplo). Tem jogo a cada 3 dias: de janeiro a março o Paulistão, e de junho a dezembro o Brasileirão, com 38 rodadas.</p><p><b>Painel:</b> <b>Celular</b> abre Zap, diretoria, bairros, notícias, rede, ranking, trilhos, material, bonde e banco. <b>Torcida</b> tem a sede, o estúdio e as metas. <b>Passar o dia</b> fica sempre embaixo, com o botão amarelo para pular até o jogo. <b>Esconder</b> deixa só o mapa. Têm som as brigas, o metrô, a bateria e os cânticos.</p>${S.fund?"<p><b>Fundação:</b> suba os 4 degraus (aba Torcida). Churrasco e camisetas trazem dinheiro. Dá para atravessar território de quem é do mesmo clube.</p>":""}<p><small>⚔ no mapa é ataque marcado para o fim do dia. Calor 60 atrai batidas; ${CALOR_SUSP} suspende a torcida. Ficção.</small></p>`,[["Entendi"]])}
 function news(t){S.news.unshift(`Dia ${S.dia}: ${t}`);S.news.length=Math.min(S.news.length,30)}
 function toast(t){const c=$("#toasts"),d=document.createElement("div");d.textContent=t;c.append(d);while(c.children.length>3)c.firstChild.remove();setTimeout(()=>d.remove(),2800)}
 const avisa=t=>{news(t);toast(t)};
@@ -3952,7 +4335,9 @@ const confete=()=>{const box=$("#box"),cores=[COR(S.eu),"#ffcc29","#ffffff"];for
 
 /* regras */
 const meus=(i=S.eu)=>S.d.filter(x=>x.o===i).length;
-const amigo=i=>i===S.eu||T[i].c===T[S.eu].c;
+/* mesmo clube é amigo, menos a torcida de onde a dissidência saiu */
+const irmas=(a,b)=>T[a].c===T[b].c&&!(S&&S.fund&&S.fund.mae!=null&&(a===S.eu&&b===S.fund.mae||b===S.eu&&a===S.fund.mae));
+const amigo=i=>i===S.eu||irmas(i,S.eu);
 const perto=j=>S.d[j].o===S.eu||!!S.d[j].p[S.eu]||(!meus()&&j===idx(T[S.eu].casa))||MAPA[j].v.some(k=>S.d[k].o===S.eu)||(!!S.fund&&passagem().has(j))||(!!S.bonde&&ESTACOES[S.bonde].d===j);
 /* torcida fundada atravessa território amigo, senão podia ficar cercada sem ter para onde crescer */
 function passagem(){const visto=new Set(S.d.map((d,i)=>d.o===S.eu?i:-1).filter(i=>i>=0)),fila=[...visto],alcance=new Set();while(fila.length)for(const k of MAPA[fila.pop()].v){alcance.add(k);const o=S.d[k].o;if(!visto.has(k)&&o>=0&&amigo(o)){visto.add(k);fila.push(k)}}return alcance}
@@ -3971,9 +4356,10 @@ function checaZonas(){if(S.fim||!S.crew.length)return;S.zl=S.zl||{};for(const z 
  if(l===S.eu){avisa(`${z.n} é de vocês: +${din(z.v)} por dia.`)}else if(antes===S.eu)avisa(`Vocês perderam o domínio: ${z.n}${l>=0?` passou para ${TNr(l)}`:""}.`)}}
 const forca=c=>10+c.lv*6+(c.role==="F"?6:0)+(ARMAS[c.a]?.f||0);
 const inimigo=(i,t=S.d[i].o)=>Math.round(70+parte(i,t)*.8+Math.min(S.riv[t]?.m||500,2500)/25+tempo()*.7);
-const poder=ids=>Math.round(ids.reduce((a,k)=>a+forca(S.crew[k]),0)+S.mo*.3+S.r*.3);
+const poder=ids=>Math.round(ids.reduce((a,k)=>a+forca(S.crew[k]),0)+S.mo*.3+S.r*.3)+(ativo("pista")?8:0);
 const chance=(p,e)=>clamp(Math.max(8,Math.min(92,50+(p-e)*.45)));
-const rendaDia=()=>(S.fund?rendaF():Math.round(S.m*.015+S.d.reduce((a,d)=>a+(d.o===S.eu?6+d.s*40:0),0)+S.up.sede*40-70))+rendaZonas();
+const rendaBase=()=>(S.fund?rendaF():Math.round(S.m*.015+S.d.reduce((a,d)=>a+(d.o===S.eu?6+d.s*40:0),0)+S.up.sede*40-70))+rendaZonas();
+const rendaDia=()=>{const r=rendaBase();return ativo("geral")&&r>0?Math.round(r*1.1):r};
 const melhores=()=>S.crew.map((c,k)=>k).filter(k=>ok(S.crew[k])).sort((a,b)=>forca(S.crew[b])-forca(S.crew[a])).slice(0,10);
 const sinal=v=>(v>=0?"+":"−")+din(Math.abs(v));
 
@@ -4047,10 +4433,10 @@ function pagina(){
    botao(b,"Pegar R$ 1.000","empréstimo",()=>{S.cx+=1000;S.div+=1100;save();tudo()},S.div>0||S.fim||(!!S.fund&&S.fund.deg<2));
    if(S.fund&&S.fund.deg<2)b.insertAdjacentHTML("beforeend","<small>O banco só empresta a partir do degrau 3.</small>");
    botao(b,"Quitar dívida",din(S.div),()=>{S.cx-=S.div;S.div=0;save();tudo()},!S.div||S.cx<S.div);
-  }else if(app==="msgs"){
-   tit("Grupo de mensagens");
-   card([...mensagens(),`<b>Puxador:</b> ${S.susp?"suspensão é suspensão. Por enquanto, é no rádio.":ehJogo()&&meuJogoEm(proxK())?"hoje é dia! Ninguém falta.":"bora ensaiar pro próximo jogo."}`].map(m=>`<div class="msg">${m}</div>`).join(""));
-  }else if(app==="rede")telaRede(card,tit);
+  }else if(app==="zap")telaZap(card,tit);
+   else if(app==="diretoria")telaDiretoria(card,tit);
+   else if(app==="bairros")telaBairros(card,tit);
+   else if(app==="rede")telaRede(card,tit);
   else if(app==="material")telaMaterial(card,tit);
   else if(app==="ranking"){
    tit("Ranking das torcidas");card(ranking());
@@ -4060,7 +4446,8 @@ function pagina(){
   }
  }else{
    if(S.fund){tit("Sua fundação");card(`${arquibancada(S.fund.deg)}${pequena()?`<p><small>Para virar <b>${DEGRAUS[S.fund.deg+1]}</b>:</small></p>${listaReq()}<small>Toque num território seu no mapa para fazer churrasco ou vender camisetas.</small>`:"<p><small>Sua turma virou organizada. Agora é brigar pelo topo do ranking.</small></p>"}`)}
-  telaSedeGrupo(card,tit);
+  tit("Comando da torcida");{const c=card(`<small>Presidente ${esc(S.pres)}</small>`);botao(c,"Diretoria","cargos e quem ocupa cada um",()=>abreApp("diretoria"));botao(c,"Bairros","bondes, picos e frentes",()=>abreApp("bairros"))}
+    telaSedeGrupo(card,tit);
   telaEstudio(card,tit);
   telaMaterial(card,tit);
   tit("Zonas");
@@ -4104,12 +4491,12 @@ function briga({rival,local,enemy,ataque,so,max,jogo,emboscada},prox){
    else if(c.lv<5&&rnd(1,100)<=(venceu?30:10)){c.lv++;subiu.push(`${c.n} subiu para o nível ${c.lv}`)}
    if(c.a&&rnd(1,100)<=25){quebrou.push(`A arma de ${c.n} quebrou (${ARMAS[c.a].n})`);delete c.a}});
   const destaque=ids.filter(k=>L.dano[k]).sort((a,b)=>L.dano[b]-L.dano[a])[0];
-  const calor=rnd(3,6)+Math.min(3,Math.ceil(arm/2));S.h=clamp(S.h+calor);
+  const calor=Math.max(1,rnd(3,6)+Math.min(3,Math.ceil(arm/2))-(deBairro()?2:0));S.h=clamp(S.h+calor);
   let perdidos=[],ganhos=[],voltou=null;
   if(venceu){S.r=clamp(S.r+8);S.mo=clamp(S.mo+7);S.st.brigas++;voltou=recupera(rival);ganhos=captura(rival,jogo?jogo.eles:nada(),local,emboscada)}
   else{S.r=clamp(S.r-6);S.mo=clamp(S.mo-8);
-   const p=jogo&&tomaMaterial(rival,local,jogo.leva);if(p)perdidos.push(p);
-   if(emboscada&&ids.length&&rnd(1,100)<=70)perdidos.push(tomaCamisa(rival,local,S.crew[pick(ids)].n))}
+   const p=jogo&&sorteMat("perdeMaterial",emboscada)&&tomaMaterial(rival,local,jogo.leva);if(p)perdidos.push(p);
+   if(ids.length&&sorteMat("perdeCamisa",emboscada))perdidos.push(tomaCamisa(rival,local,S.crew[pick(ids)].n))}
   ataque&&ataque(venceu);news(`${venceu?"Vitória":"Derrota"} em ${local} contra ${TNr(rival)}.`);conquistas();save();tudo();
   const linhas=(lista,cls)=>lista.map(t=>`<li class="${cls}">${t}</li>`).join("");
   modal(venceu?"Vitória!":"Derrota",`<div class="row">${brasao(S.eu,48)}<div class="grow" style="text-align:center">${local}, contra ${TN(rival)}.<small>${L.policia?"A polícia chegou e encerrou a briga.":venceu?"O bonde deles debandou.":"Seu bonde teve que sair."}</small></div>${brasao(rival,48)}</div><p style="text-align:center">${venceu?"Respeito +8 · Moral +7":"Respeito −6 · Moral −8"} · Calor +${calor}</p><p style="text-align:center">Feridos: <b>${feridos.length}</b> · Presos: <b>${presos.length}</b></p><ul class="relato">${destaque!=null?`<li class="bom">${S.crew[destaque].n} foi o destaque da briga</li>`:""}${linhas(subiu,"bom")}${linhas(feridos,"mau")}${linhas(presos,"mau")}${linhas(quebrou,"")}</ul>${espolio(perdidos,ganhos,voltou)}`,botoesEspolio(ganhos,()=>prox(venceu,perdidos,ganhos)));
@@ -4175,16 +4562,17 @@ function fimDia(depois){
 }
 function virar(depois){
  const renda=rendaDia();S.cx+=renda;
- S.h=clamp(S.h-2-S.up.sede);S.mo=clamp(S.mo-(S.mo>60?2:0));S.r=clamp(S.r-(S.r>60?1:0));S.div=Math.round(S.div*1.02);
+ /* torcida de pista pequena fica marcada: o calor baixa mais devagar */
+ S.h=clamp(S.h-(S.fund&&S.fund.estilo==="pista"&&S.fund.deg<3?1:2)-S.up.sede);S.mo=clamp(S.mo-(S.mo>60&&!ativo("vice")?2:0));S.r=clamp(S.r-(S.r>60?1:0));S.div=Math.round(S.div*1.02);
  if(S.cx<0){S.cx=0;S.mo=clamp(S.mo-8)}
  S.crew.forEach(c=>{if(c.w)c.w--;if(c.p)c.p--;if(c.v)c.v--});
- rivais();diaMaterial();diaLoja();const novos=crescer();
- const segue=()=>{S.dia++;if(S.camp.comp==="P"&&S.dia>ULTIMO_P&&S.dia<=FIM)iniciaBrasileirao();S.ac=4;passando=false;S.bonde=null;gerarViagens();conquistas();
+ rivais();diaMaterial();diaLoja();const novos=crescer();bondesDoDia();
+ const segue=()=>{S.dia++;if(S.camp.comp==="P"&&S.dia>ULTIMO_P&&S.dia<=FIM)iniciaBrasileirao();S.ac=4;passando=false;S.bonde=null;gerarViagens();diaZap();conquistas();
   if(S.cx<=0&&S.mo<=10)return acabar("A torcida acabou","Sem dinheiro e sem moral, a diretoria se desfez.");
   if(S.dia>FIM){S.dia=FIM;if(S.fund)S.fund.fimTemp=true;return acabar("Fim da temporada",`Paulistão: <b>${CN(S.camp.campeao.P??tabela()[0])}</b><br>Brasileirão: <b>${CN(S.camp.campeao.B??tabela()[0])}</b><br>Estrelas: ${metas().filter(m=>m[1]).length} de 5.`,true)}
   const fecha=()=>{save();tudo();depois&&depois()};
   if(S.h>=CALOR_SUSP&&!S.susp){const n=suspende();save();tudo();return modal("Torcida suspensa",`<p>O calor passou do limite e a Justiça suspendeu a torcida por <b>${n} jogos</b> do seu clube.</p><p><small>Nesses jogos não tem estádio nem caravana. Na próxima punição são ${Math.min(SUSP_MAX,n+1)} jogos.</small></p>`,[["Continuar",fecha]])}
-  if(S.h>=60&&rnd(1,100)<=30){const p=Math.round(S.cx*.2);S.cx-=p;S.mo=clamp(S.mo-5);save();tudo();return modal("Batida policial",`<p>Levaram material da sede. Prejuízo de ${din(p)}.</p>`,[["Continuar",fecha]])}
+  if(S.h>=60&&!deBairro()&&rnd(1,100)<=30){const p=Math.round(S.cx*.2);S.cx-=p;S.mo=clamp(S.mo-5);save();tudo();return modal("Batida policial",`<p>Levaram material da sede. Prejuízo de ${din(p)}.</p>`,[["Continuar",fecha]])}
   if(rnd(1,100)<=15)return evento(fecha);
   fecha();if(!aberto()&&!depois)toast(`Dia ${S.dia}. Renda da noite: ${sinal(renda)}${novos?` · bondes: +${novos} sócios`:""}`)};
  ehJogo()?diaDeJogo(segue):segue();
@@ -4198,7 +4586,10 @@ function rivais(){
   if(rnd(1,100)<=3){const op=S.d.map((d,j)=>j).filter(j=>S.d[j].o>=0&&S.d[j].o!==i&&MAPA[j].v.some(v=>S.d[v].o===i));if(op.length)ganha(S.d[pick(op)],i,rnd(3,7))}
   if(rnd(1,100)<=2&&S.d.filter(d=>d.bd[i]).length<4){const op=S.d.filter(d=>d.o===i&&!d.bd[i]);if(op.length)pick(op).bd[i]=1}});
  ZONAS.forEach(z=>{const l=lider(z.k);if(l>=0&&l!==S.eu)S.riv[l].m+=3});
- if(S.dia>3&&!S.ataques.length&&rnd(1,100)<=(S.fund?[0,4,9,9][S.fund.deg]:9)+(S.fund&&S.fund.deg<1?0:S.raiva*3)){const op=[];S.d.forEach((d,j)=>{if(d.o===S.eu)MAPA[j].v.forEach(v=>{const o=S.d[v].o;if(o>=0&&!amigo(o))op.push({alvo:j,de:o})})});
+ const mae=S.fund?S.fund.mae:null;
+ if(mae!=null&&S.dia>3&&!S.ataques.length&&rnd(1,100)<=4){const op=S.d.map((d,j)=>j).filter(j=>S.d[j].o===S.eu);
+  if(op.length){const alvo=pick(op);S.ataques.push({alvo,de:mae});avisa(`${TNr(mae)} anunciou ataque em ${MAPA[alvo].n}: querem cobrar o racha.`)}}
+ if(S.dia>3&&!S.ataques.length&&rnd(1,100)<=(S.fund?[0,4,9,9][S.fund.deg]*(deBairro()?.5:1):9)+(S.fund&&S.fund.deg<1?0:S.raiva*3)){const op=[];S.d.forEach((d,j)=>{if(d.o===S.eu)MAPA[j].v.forEach(v=>{const o=S.d[v].o;if(o>=0&&!amigo(o))op.push({alvo:j,de:o})})});
   if(op.length){const bravos=op.filter(o=>S.odio[o.de]),a=pick(bravos.length&&rnd(0,2)?bravos:op);S.ataques.push(a);avisa(`${TNr(a.de)} anunciou ataque em ${MAPA[a.alvo].n}.`)}}
 }
 
@@ -4216,13 +4607,25 @@ function evento(prox){
 
 /* nomes e menus */
 function acabar(t,h,festa){S.fim=true;passando=false;save();tudo();modal(t,`<p>${h}</p>${ranking()}`,[...(S.fund&&S.fund.fimTemp?[["Próxima temporada",proximaTemporada]]:[]),["Jogar de novo",()=>escolher()],["Ver o mapa"]]);if(festa)confete()}
+/* nome digitado na tela de início, para não precisar escrever de novo ao voltar */
+let nomePres="";
+const avisoTroca=()=>S.crew.length&&!S.fim?`<p class="perigo">Começar de novo apaga a temporada atual.</p>`:"";
 function escolher(){
  const voltar=S.crew.length?[["Voltar",null]]:[];
- modal("Escolha sua torcida",`<p><small>Clubes e torcidas são fictícios.${S.crew.length&&!S.fim?" Escolher uma torcida apaga a temporada atual.":""}</small></p><div id="esc"></div>`,[["✏️ Editar nomes e cores",()=>editar(escolher)],...voltar]);
+ modal("Como você quer começar?",`${avisoTroca()}<div id="esc" class="inicio"></div><p><small>Clubes e torcidas são fictícios.</small></p>`,[["✏️ Editar nomes e cores",()=>editar(escolher)],...voltar]);
  const box=$("#box"),h2=box.querySelector("h2");
  h2.insertAdjacentHTML("beforebegin",`<div class="logo"><h1>Quebrada</h1><p>a cidade é sua</p></div>`);
- const ed=box.querySelector(":scope>button");ed.className="";
- const E=$("#esc");botao(E,`<span class="mais">+</span><div class="grow"><b>Fundar sua torcida</b><small>Comece do zero: nome, escudo, cores e bairro ou cidade</small></div>`,"",()=>fundar(),false,"torc fundar");ORDEM_CL.forEach((ci,pos)=>{const c=CL[ci],h=document.createElement("div");h.className="clube";h.innerHTML=`${pos+1}º · ${CN(ci)}<span>${T.reduce((s,t)=>s+(t.c===ci&&!t.fund?t.m:0),0).toLocaleString("pt-BR")} torcedores</span>`;E.append(h);T.forEach((t,i)=>{if(t.c!==ci||t.fund)return;const grande=t.c<4;botao(E,`${brasao(i,40)}<div class="grow"><b>${TN(i)}</b><small>Base: ${t.casa} · ${t.m} sócios</small><small>Começa com ${din(grande?1800:1400)} · respeito ${grande?52:62}</small></div>`,"",()=>{$("#ov").classList.remove("on");novo(i)},false,"torc")})});
+ box.querySelectorAll(":scope>button").forEach(b=>b.className="");
+ const E=$("#esc"),via=(icone,titulo,sub,fn)=>botao(E,`<i>${ic(icone)}</i><b>${titulo}</b><small>${sub}</small>`,"",()=>{$("#ov").classList.remove("on");fn()},false,"via");
+ via("flag","Escolha sua torcida","Assuma a presidência de uma torcida que já é grande na arquibancada",telaEscolha);
+ via("fire","Fundar sua torcida","Comece do zero: nome, escudo, cores, bairro e o jeito da turma",fundar);
+ box.scrollTop=0;
+}
+function telaEscolha(){
+ modal("Escolha sua torcida",`${avisoTroca()}<label for="pn">Seu nome (presidente)</label><input id="pn" maxlength="18" placeholder="Como vão te chamar"><p><small>Toque na torcida que você vai presidir.</small></p><div id="esc"></div>`,[["Voltar",escolher]]);
+ const box=$("#box");box.querySelector(":scope>button").className="";
+ $("#pn").value=nomePres;$("#pn").oninput=e=>nomePres=e.target.value;
+ const E=$("#esc");ORDEM_CL.forEach((ci,pos)=>{const c=CL[ci],h=document.createElement("div");h.className="clube";h.innerHTML=`${pos+1}º · ${CN(ci)}<span>${T.reduce((s,t)=>s+(t.c===ci&&!t.fund?t.m:0),0).toLocaleString("pt-BR")} torcedores</span>`;E.append(h);T.forEach((t,i)=>{if(t.c!==ci||t.fund)return;const grande=t.c<4;botao(E,`${brasao(i,40)}<div class="grow"><b>${TN(i)}</b><small>Base: ${t.casa} · ${t.m} sócios</small><small>Começa com ${din(grande?1800:1400)} · respeito ${grande?52:62}</small></div>`,"",()=>{$("#ov").classList.remove("on");novo(i,nomePres.trim())},false,"torc")})});
  box.scrollTop=0;
 }
 function editar(volta){
@@ -4270,6 +4673,8 @@ if(S&&S.crew&&!S.mat){Object.assign(S,matInicial());if(S.faixa){S.mat.faixa=0;S.
 if(S&&S.crew&&!S.loja)Object.assign(S,lojaInicial());
 if(S&&S.crew&&S.crew.length&&!S.sede){migraSedes();save()}
 if(S&&S.sede){casasReais();T[S.eu].casa=MAPA[S.sede[S.eu]].n}
+/* jogo salvo antes da diretoria: monta os cargos e os frentes com o bonde que já existe */
+if(S&&S.crew&&S.crew.length&&!S.dir){S.pres="Presidente";iniciaDiretoria();boasVindas();save()}
 precarrega();
 if(S&&S.fim&&S.h>=90&&S.crew.length&&S.dia<=FIM){S.fim=false;suspende();save()}
 if(S){tudo();visaoGeral()}else{S=vazio();tudo();visaoGeral();escolher()}
